@@ -1,0 +1,38 @@
+{
+  "images" : [
+    {
+      "filename" : "synapsee_S-macOS-Default-1024x1024@1x.png 20-05-23-753.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "1024x1024"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "synapsee_S-iOS-Dark-1024x1024@1x.png 20-05-23-767.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "1024x1024"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "tinted"
+        }
+      ],
+      "filename" : "synapsee_S-iOS-ClearLight-1024x1024@1x.png 20-05-23-761.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "1024x1024"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

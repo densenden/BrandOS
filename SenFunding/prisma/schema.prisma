@@ -1,0 +1,158 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  Admin
+  TeamUser
+  Licensee
+  Viewer
+}
+
+enum RegionType {
+  postal_code_range
+  city
+  state
+}
+
+enum PostStatus {
+  draft
+  published
+  archived
+}
+
+enum PostCategory {
+  foerderung      // Funding programs & news
+  technologie     // Technology & development
+  fallstudie      // Case studies
+  ratgeber        // Guides & best practices
+  aktuelles       // News & updates
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String?
+  role      UserRole @default(Viewer)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Licensee relationships
+  licenseeLeads     Lead[]       @relation("LicenseeLeads")
+  licenseeCustomers Customer[]   @relation("LicenseeCustomers")
+  userRegions       UserRegion[]
+
+  // Blog posts
+  blogPosts         BlogPost[]   @relation("BlogPosts")
+
+  @@map("users")
+}
+
+model Region {
+  id         String      @id @default(uuid())
+  name       String
+  type       RegionType
+  definition String // JSON or text for postal codes, cities, states
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  userRegions UserRegion[]
+
+  @@index([name])
+  @@index([type])
+  @@map("regions")
+}
+
+model UserRegion {
+  id         String   @id @default(uuid())
+  userId     String
+  regionId   String
+  assignedAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  region Region @relation(fields: [regionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, regionId])
+  @@index([userId])
+  @@index([regionId])
+  @@map("user_regions")
+}
+
+model Lead {
+  id         String    @id @default(uuid())
+  name       String
+  company    String?
+  email      String?
+  phone      String?
+  notes      String?
+  status     String    @default("new") // new, contacted, workshop, order
+  licenseeId String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  licensee User? @relation("LicenseeLeads", fields: [licenseeId], references: [id], onDelete: SetNull)
+
+  @@index([licenseeId])
+  @@index([status])
+  @@map("leads")
+}
+
+model Customer {
+  id         String    @id @default(uuid())
+  name       String
+  company    String?
+  email      String?
+  phone      String?
+  postalCode String?
+  city       String?
+  status     String    @default("active")
+  revenue    Decimal?  @db.Decimal(10, 2)
+  licenseeId String?
+  assignedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  licensee User? @relation("LicenseeCustomers", fields: [licenseeId], references: [id], onDelete: SetNull)
+
+  @@index([licenseeId])
+  @@index([status])
+  @@index([postalCode])
+  @@index([city])
+  @@map("customers")
+}
+
+model BlogPost {
+  id             String       @id @default(uuid())
+  title          String
+  slug           String       @unique
+  excerpt        String       @db.Text
+  content        String       @db.Text
+  featuredImage  String?      // URL to featured image
+  authorId       String?
+  authorName     String       @default("SenFunding Team")
+  status         PostStatus   @default(draft)
+  category       PostCategory @default(aktuelles)
+  tags           String[]     // Array of tag strings
+  publishedAt    DateTime?
+  readTimeMin    Int?         // Estimated read time in minutes
+  viewCount      Int          @default(0)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  author         User?        @relation("BlogPosts", fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([slug])
+  @@index([status])
+  @@index([category])
+  @@index([publishedAt])
+  @@index([authorId])
+  @@map("blog_posts")
+}
