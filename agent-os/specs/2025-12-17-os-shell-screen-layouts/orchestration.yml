@@ -1,0 +1,30 @@
+task_groups:
+  - name: Project Initialization & Design System
+    claude_code_subagent: design-system-engineer
+    standards:
+      - all
+  - name: Persistent Chrome (Top Bar, Dock, Sidebar)
+    claude_code_subagent: ui-architect
+    standards:
+      - all
+  - name: Horizontal Screen Navigation
+    claude_code_subagent: react-expert
+    standards:
+      - all
+  - name: Screen Content Implementation
+    claude_code_subagent: react-expert
+    standards:
+      - all
+  - name: Modal Editor Shell
+    claude_code_subagent: react-expert
+    additional_subagent: aria-controller
+    standards:
+      - all
+  - name: Microanimations & Final Polish
+    claude_code_subagent: motion-designer
+    standards:
+      - all
+  - name: Test Review & Gap Analysis
+    claude_code_subagent: implementation-verifier
+    standards:
+      - all
