@@ -53,3 +53,25 @@ window.getComputedStyle = (element: Element) => {
     },
   } as CSSStyleDeclaration;
 };
+
+// Mock Next.js navigation
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({
+    push: vi.fn(),
+    replace: vi.fn(),
+    prefetch: vi.fn(),
+    back: vi.fn(),
+    forward: vi.fn(),
+  }),
+  usePathname: () => "/home",
+  useSearchParams: () => new URLSearchParams(),
+}));
+
+// Mock framer-motion to avoid animation timing issues in tests
+vi.mock("framer-motion", async () => {
+  const actual = await vi.importActual("framer-motion");
+  return {
+    ...actual,
+    AnimatePresence: ({ children }: { children: React.ReactNode }) => children,
+  };
+});

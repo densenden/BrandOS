@@ -2,11 +2,11 @@
 
 ## Phase 1: OS Shell + Navigation
 
-1. [ ] Horizontal Screen Navigation — Implement swipe and keyboard navigation between horizontal screens with smooth transitions and momentum scrolling `M`
-2. [ ] App Homescreen Grid — Create the main homescreen displaying app icons in a grid layout with long-press preview functionality `S`
-3. [ ] File Layer UI — Build the file browser interface for Brand Intelligence documents (Values, Narrative, Tone, VisualCodes, Governance) `M`
-4. [ ] Modal Editor Shell — Implement the modal dialog system for viewing and editing documents with frosted glass backdrop `S`
-5. [ ] Global Navigation Bar — Create persistent top bar with current "space" title, sync status, and dock icons `S`
+1. [x] Horizontal Screen Navigation — Implement swipe and keyboard navigation between horizontal screens with smooth transitions and momentum scrolling `M`
+2. [x] App Homescreen Grid — Create the main homescreen displaying app icons in a grid layout with long-press preview functionality `S`
+3. [x] File Layer UI — Build the file browser interface for Brand Intelligence documents (Values, Narrative, Tone, VisualCodes, Governance) `M`
+4. [x] Modal Editor Shell — Implement the modal dialog system for viewing and editing documents with frosted glass backdrop `S`
+5. [x] Global Navigation Bar — Create persistent top bar with current "space" title, sync status, and dock icons `S`
 
 ## Phase 2: Brand Intelligence + Versioning
 
