@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { springs } from "@/lib/motion";
+import { Badge } from "@/components/ui/badge";
 import type { ImpactNodeType, AppStatus, RulesetStatus } from "@/types";
 
 /**
@@ -77,6 +78,10 @@ interface ImpactNodeProps {
   isHighlighted?: boolean;
   /** Whether any node is currently hovered (for dimming) */
   isDimmed?: boolean;
+  /** Whether to show "Just edited" badge */
+  showJustEdited?: boolean;
+  /** Tab index for keyboard navigation */
+  tabIndex?: number;
   /** Click handler */
   onClick?: () => void;
   /** Mouse enter handler for hover detection */
@@ -127,6 +132,8 @@ export function ImpactNode({
   status,
   isHighlighted = false,
   isDimmed = false,
+  showJustEdited = false,
+  tabIndex = 0,
   onClick,
   onMouseEnter,
   onMouseLeave,
@@ -185,6 +192,7 @@ export function ImpactNode({
         className
       )}
       type="button"
+      tabIndex={tabIndex}
       aria-label={`${name}, ${type}, status: ${status}`}
     >
       <div className="flex items-center gap-2.5">
@@ -209,10 +217,18 @@ export function ImpactNode({
         </div>
 
         {/* Name and status */}
-        <div className="flex-1 min-w-0">
-          <span className="text-xs font-medium text-foreground truncate block">
+        <div className="flex-1 min-w-0 flex items-center gap-1.5">
+          <span className="text-xs font-medium text-foreground truncate">
             {name}
           </span>
+          {showJustEdited && (
+            <Badge
+              variant="secondary"
+              className="text-[10px] px-1.5 py-0 bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-200 flex-shrink-0"
+            >
+              Just edited
+            </Badge>
+          )}
         </div>
 
         {/* Status dot */}

@@ -18,7 +18,7 @@ import type {
 
 /**
  * Core apps for the App Grid (Screen 1 - Home)
- * 3 main apps + system apps
+ * 4 main apps + system apps
  */
 export const mockApps: AppItem[] = [
   {
@@ -44,6 +44,14 @@ export const mockApps: AppItem[] = [
     icon: "Layout",
     status: "needs-review" as AppStatus,
     dependencies: ["VisualCodes.md", "Tone.md"],
+  },
+  {
+    id: "pdf-export",
+    name: "PDF Export",
+    description: "Convert Markdown to branded PDFs. Transform documents into professionally styled PDF files using Studio Sen visual identity.",
+    icon: "FileDown",
+    status: "synced" as AppStatus,
+    dependencies: ["VisualCodes.md"],
   },
   {
     id: "settings",
@@ -72,14 +80,14 @@ export const mockApps: AppItem[] = [
 ];
 
 /**
- * Get only the 3 core apps (Ask Brand, Brand Writing, Template Studio)
+ * Get only the 4 core apps (Ask Brand, Brand Writing, Template Studio, PDF Export)
  */
-export const coreApps = mockApps.slice(0, 3);
+export const coreApps = mockApps.slice(0, 4);
 
 /**
  * Get system apps (Settings, Sync, History)
  */
-export const systemApps = mockApps.slice(3);
+export const systemApps = mockApps.slice(4);
 
 /**
  * Brand Intelligence files (Screen 2)
@@ -91,7 +99,7 @@ export const mockFiles: FileItem[] = [
     filename: "Values.md",
     description: "Core brand values and principles that guide all decisions",
     version: "v2.3.0",
-    lastUpdated: new Date("2024-12-15T10:30:00Z"),
+    lastUpdated: new Date("2026-01-08T10:30:00Z"),
     icon: "Heart",
   },
   {
@@ -99,7 +107,7 @@ export const mockFiles: FileItem[] = [
     filename: "Narrative.md",
     description: "Brand story, origin, and positioning in the market",
     version: "v1.8.0",
-    lastUpdated: new Date("2024-12-10T14:45:00Z"),
+    lastUpdated: new Date("2025-12-28T14:45:00Z"),
     icon: "BookOpen",
   },
   {
@@ -107,7 +115,7 @@ export const mockFiles: FileItem[] = [
     filename: "Tone.md",
     description: "Voice, tone, and language guidelines for all communications",
     version: "v3.1.0",
-    lastUpdated: new Date("2024-12-18T09:15:00Z"),
+    lastUpdated: new Date("2026-01-18T09:15:00Z"),
     icon: "MessageCircle",
   },
   {
@@ -115,7 +123,7 @@ export const mockFiles: FileItem[] = [
     filename: "VisualCodes.md",
     description: "Visual identity rules including colors, typography, and spacing",
     version: "v2.0.0",
-    lastUpdated: new Date("2024-12-12T16:20:00Z"),
+    lastUpdated: new Date("2026-01-12T16:20:00Z"),
     icon: "Palette",
   },
   {
@@ -123,7 +131,7 @@ export const mockFiles: FileItem[] = [
     filename: "Governance.md",
     description: "Usage policies, approval workflows, and compliance rules",
     version: "v1.5.0",
-    lastUpdated: new Date("2024-12-08T11:00:00Z"),
+    lastUpdated: new Date("2025-12-22T11:00:00Z"),
     icon: "Shield",
   },
 ];
@@ -423,7 +431,7 @@ export const mockVersionHistory: Record<string, DocumentVersion[]> = {
       content: mockDocumentContent.values,
       changeSummary: "Refined sustainability commitment language",
       author: "Michael Park",
-      createdAt: new Date("2024-12-15T10:30:00Z"),
+      createdAt: new Date("2026-01-08T10:30:00Z"),
     },
     {
       id: "values-v2.2.0",
@@ -432,7 +440,7 @@ export const mockVersionHistory: Record<string, DocumentVersion[]> = {
       content: mockDocumentContent.values.replace("Environmental responsibility", "Environmental stewardship"),
       changeSummary: "Updated community section with new investment goals",
       author: "Sarah Chen",
-      createdAt: new Date("2024-11-28T14:20:00Z"),
+      createdAt: new Date("2025-12-28T14:20:00Z"),
     },
     {
       id: "values-v2.1.0",
@@ -441,7 +449,7 @@ export const mockVersionHistory: Record<string, DocumentVersion[]> = {
       content: mockDocumentContent.values.replace("four foundational values", "three core values"),
       changeSummary: "Added innovation as fourth core value",
       author: "Alex Rivera",
-      createdAt: new Date("2024-10-15T09:45:00Z"),
+      createdAt: new Date("2025-12-17T09:45:00Z"),
     },
   ],
   narrative: [
@@ -450,9 +458,9 @@ export const mockVersionHistory: Record<string, DocumentVersion[]> = {
       documentId: "narrative",
       versionNumber: "v1.8.0",
       content: mockDocumentContent.narrative,
-      changeSummary: "Updated market positioning for Q1 2025",
+      changeSummary: "Updated market positioning for Q1 2026",
       author: "Alex Rivera",
-      createdAt: new Date("2024-12-10T14:45:00Z"),
+      createdAt: new Date("2025-12-28T14:45:00Z"),
     },
     {
       id: "narrative-v1.7.0",
@@ -461,7 +469,7 @@ export const mockVersionHistory: Record<string, DocumentVersion[]> = {
       content: mockDocumentContent.narrative.replace("2019", "2020"),
       changeSummary: "Expanded future vision section",
       author: "Jordan Lee",
-      createdAt: new Date("2024-09-22T11:30:00Z"),
+      createdAt: new Date("2025-12-19T11:30:00Z"),
     },
   ],
   tone: [
@@ -472,7 +480,7 @@ export const mockVersionHistory: Record<string, DocumentVersion[]> = {
       content: mockDocumentContent.tone,
       changeSummary: "Added guidelines for social media voice variations",
       author: "Sarah Chen",
-      createdAt: new Date("2024-12-18T09:15:00Z"),
+      createdAt: new Date("2026-01-18T09:15:00Z"),
     },
     {
       id: "tone-v3.0.0",
@@ -481,7 +489,7 @@ export const mockVersionHistory: Record<string, DocumentVersion[]> = {
       content: mockDocumentContent.tone.replace("## Channel Variations", "## Platform Guidelines"),
       changeSummary: "Major rewrite of tone guidelines for clarity",
       author: "Emma Davis",
-      createdAt: new Date("2024-11-05T16:00:00Z"),
+      createdAt: new Date("2026-01-05T16:00:00Z"),
     },
     {
       id: "tone-v2.5.0",
@@ -490,7 +498,7 @@ export const mockVersionHistory: Record<string, DocumentVersion[]> = {
       content: mockDocumentContent.tone.replace("confident but approachable", "professional yet friendly"),
       changeSummary: "Added words to avoid section",
       author: "Michael Park",
-      createdAt: new Date("2024-08-12T10:15:00Z"),
+      createdAt: new Date("2025-12-20T10:15:00Z"),
     },
   ],
   "visual-codes": [
@@ -501,7 +509,7 @@ export const mockVersionHistory: Record<string, DocumentVersion[]> = {
       content: mockDocumentContent["visual-codes"],
       changeSummary: "Added dark mode color palette specifications",
       author: "Emma Davis",
-      createdAt: new Date("2024-12-12T16:20:00Z"),
+      createdAt: new Date("2026-01-12T16:20:00Z"),
     },
     {
       id: "visual-codes-v1.9.0",
@@ -510,7 +518,7 @@ export const mockVersionHistory: Record<string, DocumentVersion[]> = {
       content: mockDocumentContent["visual-codes"].replace("### Dark Mode Adaptations", ""),
       changeSummary: "Updated typography scale for accessibility",
       author: "Sarah Chen",
-      createdAt: new Date("2024-10-30T13:45:00Z"),
+      createdAt: new Date("2025-12-30T13:45:00Z"),
     },
   ],
   governance: [
@@ -521,7 +529,7 @@ export const mockVersionHistory: Record<string, DocumentVersion[]> = {
       content: mockDocumentContent.governance,
       changeSummary: "Added AI content disclosure requirements",
       author: "Jordan Lee",
-      createdAt: new Date("2024-12-08T11:00:00Z"),
+      createdAt: new Date("2025-12-22T11:00:00Z"),
     },
     {
       id: "governance-v1.4.0",
@@ -530,7 +538,7 @@ export const mockVersionHistory: Record<string, DocumentVersion[]> = {
       content: mockDocumentContent.governance.replace("### AI Content Guidelines", ""),
       changeSummary: "Clarified approval workflow tiers",
       author: "Alex Rivera",
-      createdAt: new Date("2024-09-15T09:30:00Z"),
+      createdAt: new Date("2025-12-17T09:30:00Z"),
     },
   ],
 };
@@ -545,7 +553,7 @@ export const mockRulesets: RulesetItem[] = [
     name: "Tone Ruleset",
     type: "Language Rules",
     sourceDocuments: ["Tone.md", "Values.md"],
-    lastCompiled: new Date("2024-12-18T09:20:00Z"),
+    lastCompiled: new Date("2026-01-18T09:20:00Z"),
     status: "compiled" as RulesetStatus,
   },
   {
@@ -553,7 +561,7 @@ export const mockRulesets: RulesetItem[] = [
     name: "Visual Ruleset",
     type: "Design Rules",
     sourceDocuments: ["VisualCodes.md"],
-    lastCompiled: new Date("2024-12-12T16:25:00Z"),
+    lastCompiled: new Date("2026-01-12T16:25:00Z"),
     status: "compiled" as RulesetStatus,
   },
   {
@@ -561,7 +569,7 @@ export const mockRulesets: RulesetItem[] = [
     name: "Prompt Library Specs",
     type: "AI Prompts",
     sourceDocuments: ["Tone.md", "Values.md", "Narrative.md"],
-    lastCompiled: new Date("2024-12-10T15:00:00Z"),
+    lastCompiled: new Date("2025-12-28T15:00:00Z"),
     status: "stale" as RulesetStatus,
   },
   {
@@ -584,31 +592,31 @@ export let mockChangelog: ChangelogEntry[] = [
     documentName: "Tone.md",
     changeType: "updated",
     summary: "Added guidelines for social media voice variations",
-    timestamp: new Date("2024-12-18T09:15:00Z"),
+    timestamp: new Date("2026-01-18T09:15:00Z"),
     author: "Sarah Chen",
   },
   {
     id: "change-2",
-    documentName: "Values.md",
-    changeType: "updated",
-    summary: "Refined sustainability commitment language",
-    timestamp: new Date("2024-12-15T10:30:00Z"),
-    author: "Michael Park",
-  },
-  {
-    id: "change-3",
     documentName: "VisualCodes.md",
     changeType: "updated",
     summary: "Added dark mode color palette specifications",
-    timestamp: new Date("2024-12-12T16:20:00Z"),
+    timestamp: new Date("2026-01-12T16:20:00Z"),
     author: "Emma Davis",
+  },
+  {
+    id: "change-3",
+    documentName: "Values.md",
+    changeType: "updated",
+    summary: "Refined sustainability commitment language",
+    timestamp: new Date("2026-01-08T10:30:00Z"),
+    author: "Michael Park",
   },
   {
     id: "change-4",
     documentName: "Narrative.md",
     changeType: "updated",
-    summary: "Updated market positioning for Q1 2025",
-    timestamp: new Date("2024-12-10T14:45:00Z"),
+    summary: "Updated market positioning for Q1 2026",
+    timestamp: new Date("2025-12-28T14:45:00Z"),
     author: "Alex Rivera",
   },
   {
@@ -616,7 +624,7 @@ export let mockChangelog: ChangelogEntry[] = [
     documentName: "Governance.md",
     changeType: "updated",
     summary: "Added AI content disclosure requirements",
-    timestamp: new Date("2024-12-08T11:00:00Z"),
+    timestamp: new Date("2025-12-22T11:00:00Z"),
     author: "Jordan Lee",
   },
 ];
@@ -626,7 +634,7 @@ export let mockChangelog: ChangelogEntry[] = [
  */
 export const mockConnectedApps = coreApps.map((app) => ({
   ...app,
-  lastUpdate: new Date("2024-12-18T09:20:00Z"),
+  lastUpdate: new Date("2026-01-18T09:20:00Z"),
   affectedByLastChange: app.dependencies.includes("Tone.md"),
 }));
 

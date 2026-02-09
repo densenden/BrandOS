@@ -14,7 +14,8 @@
  * - Impact Graph visualization toggle
  * - App sync status section
  */
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FileCode,
@@ -68,11 +69,32 @@ const statusConfig: Record<
   },
 };
 
-export default function TranslationPage() {
+function TranslationPageContent() {
+  const searchParams = useSearchParams();
   const [selectedRulesetId, setSelectedRulesetId] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [showImpactGraph, setShowImpactGraph] = useState(false);
   const [compilingRulesets, setCompilingRulesets] = useState<Set<string>>(new Set());
+  const [highlightedDocument, setHighlightedDocument] = useState<string | null>(null);
+
+  /**
+   * Handle edited param from return navigation
+   */
+  useEffect(() => {
+    const edited = searchParams.get("edited");
+    if (edited) {
+      // Auto-expand Impact Graph to show the highlight
+      setShowImpactGraph(true);
+      setHighlightedDocument(edited);
+      // Clean up URL
+      window.history.replaceState(null, "", "/translation");
+      // Clear highlight after 5 seconds
+      const timer = setTimeout(() => {
+        setHighlightedDocument(null);
+      }, 5000);
+      return () => clearTimeout(timer);
+    }
+  }, [searchParams]);
 
   // Get count of stale apps for notification
   const staleAppsCount = Object.values(mockAppSyncData).filter(
@@ -203,14 +225,22 @@ export default function TranslationPage() {
 
           return (
             <motion.div key={ruleset.id} variants={staggerItem}>
-              <motion.button
+              <motion.div
                 variants={cardHoverVariants}
                 initial="rest"
                 whileHover="hover"
                 transition={transitions.fast}
                 onClick={() => openRulesetModal(ruleset.id)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openRulesetModal(ruleset.id);
+                  }
+                }}
+                role="button"
+                tabIndex={0}
                 className={cn(
-                  "glass-primary rounded-xl p-4 w-full text-left",
+                  "glass-primary rounded-xl p-4 w-full text-left cursor-pointer",
                   "transition-[border-color] duration-150",
                   "hover:border-primary/40",
                   "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
@@ -293,7 +323,7 @@ export default function TranslationPage() {
                     {isCompiling ? "Compiling..." : "Recompile"}
                   </Button>
                 </div>
-              </motion.button>
+              </motion.div>
             </motion.div>
           );
         })}
@@ -340,7 +370,10 @@ export default function TranslationPage() {
               <h2 className="text-sm font-medium text-foreground mb-4">
                 Dependency Flow
               </h2>
-              <ImpactGraph onRulesetClick={openRulesetModal} />
+              <ImpactGraph
+                onRulesetClick={openRulesetModal}
+                highlightedDocument={highlightedDocument}
+              />
             </div>
           </motion.div>
         )}
@@ -376,6 +409,32 @@ export default function TranslationPage() {
         onClose={closeRulesetModal}
         onRecompile={handleRecompileFromModal}
       />
+    </main>
+  );
+}
+
+export default function TranslationPage() {
+  return (
+    <Suspense fallback={<TranslationPageSkeleton />}>
+      <TranslationPageContent />
+    </Suspense>
+  );
+}
+
+function TranslationPageSkeleton() {
+  return (
+    <main className="min-h-screen flex flex-col items-center py-8 px-4 md:px-8">
+      <div className="text-center mb-8 max-w-lg">
+        <h1 className="text-2xl font-light mb-3">Translation Layer</h1>
+        <p className="text-sm text-muted-foreground leading-relaxed">
+          Where brand becomes executable rules.
+        </p>
+      </div>
+      <div className="w-full max-w-[800px] grid grid-cols-1 md:grid-cols-2 gap-4">
+        {[1, 2, 3, 4].map((i) => (
+          <div key={i} className="glass-primary rounded-xl p-4 h-32 animate-pulse" />
+        ))}
+      </div>
     </main>
   );
 }

@@ -16,22 +16,23 @@
 9. [ ] Change Summary Enforcement — Require human-readable change summaries on every save for audit trail `S`
 10. [ ] Basic Impact Preview — Show dependent documents and consuming apps before committing changes `M`
 
-## Phase 3: Translation Layer + Impact Graph
+### Phase 3: Translation Layer + Impact Graph
 
 11. [ ] Translation Layer Compiler — Build server-side compilation of brand docs into machine-readable rulesets (`tone_rules`, `visual_rules`, `prompt_specs`, `template_tokens`) `L`
 12. [ ] Dependency Graph Data Model — Implement `brand_dependencies` table tracking relationships (document→ruleset, ruleset→app) `M`
-13. [ ] Impact Graph Visualization — Create interactive visualization showing change propagation paths `L`
+13. [/] Impact Graph Visualization — Create interactive visualization showing change propagation paths `L` (Navigation & UI implemented)
 14. [ ] App Sync Status System — Implement `app_sync_status` table with badges (synced/needs_review/compiling/error) and Supabase Realtime updates `M`
 15. [ ] Ruleset API Endpoints — Build `POST /api/brand/compile` and `GET /api/apps/:app_key/sync` endpoints `M`
 
-## Phase 4: Core Applications (5 Apps)
+## Phase 4: Core Applications (6 Apps)
 
 16. [ ] Brand Context Provider — Create shared React context providing rulesets to all apps with subscription to updates `M`
-17. [ ] **Ask Brand** — Build chat UI with frosted panel, right rail (Sources + Rule hits), RAG over `brand_document_versions` `L`
-18. [ ] **Brand Changelog + Impact** — Implement persistent right sidebar showing latest doc edits, impact cards, preview links `M`
-19. [ ] **Brand-Safe Writing** — Build split view (Draft/Output), diff toggle, rationale chips linked to tone rules `L`
-20. [ ] **Template Studio** — Create template type selector (gamma_deck, web_section, linkedin_post), parameter inputs, Gamma API integration for deck generation, JSON/Markdown/PDF/PPTX export `L`
-21. [ ] **Brand Health Intelligence** — Build dashboard with system health, adoption metrics, and text-based drift signals `M`
+17. [/] **Ask Brand** — Build chat UI with frosted panel, RAG over `brand_document_versions` `L` (Basic UI Shell + Mock Data Implemented)
+18. [ ] **Brand Changelog + Impact** — Implement persistent right sidebar showing latest doc edits `M`
+19. [/] **Brand-Safe Writing** — Build split view (Draft/Output), diff toggle, rationale chips `L` (Basic UI Shell Implemented)
+20. [/] **Template Studio** — Create template type selector, parameter inputs, Gamma API integration `L` (Basic UI Shell Implemented)
+21. [/] **PDF Export** — Branded PDF generation from markdown with live preview `L` (Setup Complete)
+22. [ ] **Brand Health Intelligence** — Build dashboard with system health, adoption metrics `M`
 
 ## Phase 5: Governance & Enterprise (3 Apps)
 

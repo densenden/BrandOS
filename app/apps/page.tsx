@@ -11,14 +11,17 @@
  * - "Affected by last change" indicator
  * - Cards larger than AppGridItem with more detail
  * - Click navigates to the app route
+ * - Hash navigation support for highlighting from Impact Graph
  */
-import React from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
+import { useHashNavigation } from "@/hooks/useHashNavigation";
 import Link from "next/link";
 import {
   MessageSquare,
   PenTool,
   Layout,
+  FileDown,
   ExternalLink,
   Bell,
   LucideIcon,
@@ -36,6 +39,7 @@ const iconMap: Record<string, LucideIcon> = {
   MessageSquare,
   PenTool,
   Layout,
+  FileDown,
 };
 
 /**
@@ -45,6 +49,7 @@ const routeMap: Record<string, string> = {
   "ask-brand": "/apps/ask-brand",
   "brand-writing": "/apps/writing",
   "template-studio": "/apps/templates",
+  "pdf-export": "/apps/pdf-export",
 };
 
 /**
@@ -77,7 +82,42 @@ const statusConfig: Record<AppStatus, {
   },
 };
 
+/**
+ * Pulse animation for highlighted cards
+ */
+const pulseVariants = {
+  initial: {
+    scale: 1,
+    boxShadow: "0 0 0 0 hsl(var(--primary) / 0.4)",
+  },
+  pulse: {
+    scale: [1, 1.02, 1],
+    boxShadow: [
+      "0 0 0 0 hsl(var(--primary) / 0.4)",
+      "0 0 0 8px hsl(var(--primary) / 0)",
+      "0 0 0 0 hsl(var(--primary) / 0)",
+    ],
+    transition: {
+      duration: 2,
+      ease: "easeOut" as const,
+    },
+  },
+};
+
 export default function AppsPage() {
+  const [highlightedAppId, setHighlightedAppId] = useState<string | null>(null);
+
+  // Handle hash navigation from Impact Graph
+  const handleHighlight = useCallback((id: string) => {
+    setHighlightedAppId(id);
+    // Clear highlight after animation completes
+    setTimeout(() => {
+      setHighlightedAppId(null);
+    }, 2000);
+  }, []);
+
+  useHashNavigation({ onHighlight: handleHighlight });
+
   return (
     <main className="min-h-screen flex flex-col items-center py-8 px-4 md:px-8">
       {/* Header */}
@@ -106,23 +146,28 @@ export default function AppsPage() {
           const status = statusConfig[app.status];
           const route = routeMap[app.id];
 
+          const isHighlighted = highlightedAppId === app.id;
+
           return (
             <motion.div
               key={app.id}
+              id={app.id}
               variants={staggerItem}
             >
               <Link href={route} className="block">
                 <motion.div
-                  variants={cardHoverVariants}
-                  initial="rest"
-                  whileHover="hover"
+                  variants={isHighlighted ? pulseVariants : cardHoverVariants}
+                  initial={isHighlighted ? "initial" : "rest"}
+                  animate={isHighlighted ? "pulse" : undefined}
+                  whileHover={isHighlighted ? undefined : "hover"}
                   transition={transitions.fast}
                   className={cn(
                     "glass-primary rounded-xl p-6 w-full text-left",
                     "transition-[border-color] duration-150",
                     "hover:border-primary/40",
                     "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                    "outline-none cursor-pointer"
+                    "outline-none cursor-pointer",
+                    isHighlighted && "ring-2 ring-primary/50"
                   )}
                 >
                   <div className="flex items-start gap-4">

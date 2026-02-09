@@ -46,7 +46,7 @@ export interface AppSyncData {
  */
 const toneRulesetOutput = {
   version: "3.1.0",
-  compiledAt: "2024-12-18T09:20:00Z",
+  compiledAt: "2026-01-18T09:20:00Z",
   rules: {
     voiceAttributes: {
       primary: ["confident", "approachable", "expert"],
@@ -78,7 +78,7 @@ const toneRulesetOutput = {
  */
 const visualRulesetOutput = {
   version: "2.0.0",
-  compiledAt: "2024-12-12T16:25:00Z",
+  compiledAt: "2026-01-12T16:25:00Z",
   rules: {
     colorPalette: {
       primary: { hex: "#6B3E52", name: "Studio Sen Mauve" },
@@ -117,7 +117,7 @@ const visualRulesetOutput = {
  */
 const promptLibraryOutput = {
   version: "1.7.0",
-  compiledAt: "2024-12-10T15:00:00Z",
+  compiledAt: "2025-12-28T15:00:00Z",
   prompts: {
     askBrand: {
       systemPrompt: "You are a brand expert for Studio Sen...",
@@ -192,64 +192,64 @@ export const mockCompiledRulesets: Record<string, CompiledRulesetData> = {
     rulesetId: "tone-ruleset",
     compiledOutput: JSON.stringify(toneRulesetOutput, null, 2),
     compilationLogs: [
-      { timestamp: new Date("2024-12-18T09:20:00Z"), level: "info", message: "Starting compilation of Tone Ruleset" },
-      { timestamp: new Date("2024-12-18T09:20:01Z"), level: "info", message: "Parsing Tone.md (v3.1.0)" },
-      { timestamp: new Date("2024-12-18T09:20:02Z"), level: "info", message: "Parsing Values.md (v2.3.0)" },
-      { timestamp: new Date("2024-12-18T09:20:03Z"), level: "info", message: "Extracting voice attributes" },
-      { timestamp: new Date("2024-12-18T09:20:04Z"), level: "info", message: "Building vocabulary rules" },
-      { timestamp: new Date("2024-12-18T09:20:05Z"), level: "info", message: "Generating channel variations" },
-      { timestamp: new Date("2024-12-18T09:20:06Z"), level: "info", message: "Compilation complete. Generated 4 rule categories." },
+      { timestamp: new Date("2026-01-18T09:20:00Z"), level: "info", message: "Starting compilation of Tone Ruleset" },
+      { timestamp: new Date("2026-01-18T09:20:01Z"), level: "info", message: "Parsing Tone.md (v3.1.0)" },
+      { timestamp: new Date("2026-01-18T09:20:02Z"), level: "info", message: "Parsing Values.md (v2.3.0)" },
+      { timestamp: new Date("2026-01-18T09:20:03Z"), level: "info", message: "Extracting voice attributes" },
+      { timestamp: new Date("2026-01-18T09:20:04Z"), level: "info", message: "Building vocabulary rules" },
+      { timestamp: new Date("2026-01-18T09:20:05Z"), level: "info", message: "Generating channel variations" },
+      { timestamp: new Date("2026-01-18T09:20:06Z"), level: "info", message: "Compilation complete. Generated 4 rule categories." },
     ],
     previousOutput: JSON.stringify(previousToneRulesetOutput, null, 2),
     versionHash: "tone-v3.1.0-a7b3c9",
-    compiledAt: new Date("2024-12-18T09:20:00Z"),
+    compiledAt: new Date("2026-01-18T09:20:00Z"),
   },
   "visual-ruleset": {
     rulesetId: "visual-ruleset",
     compiledOutput: JSON.stringify(visualRulesetOutput, null, 2),
     compilationLogs: [
-      { timestamp: new Date("2024-12-12T16:25:00Z"), level: "info", message: "Starting compilation of Visual Ruleset" },
-      { timestamp: new Date("2024-12-12T16:25:01Z"), level: "info", message: "Parsing VisualCodes.md (v2.0.0)" },
-      { timestamp: new Date("2024-12-12T16:25:02Z"), level: "info", message: "Extracting color palette" },
-      { timestamp: new Date("2024-12-12T16:25:03Z"), level: "info", message: "Processing dark mode adaptations" },
-      { timestamp: new Date("2024-12-12T16:25:04Z"), level: "info", message: "Building typography rules" },
-      { timestamp: new Date("2024-12-12T16:25:05Z"), level: "info", message: "Generating glass effect tokens" },
-      { timestamp: new Date("2024-12-12T16:25:06Z"), level: "info", message: "Compilation complete. Generated 5 rule categories." },
+      { timestamp: new Date("2026-01-12T16:25:00Z"), level: "info", message: "Starting compilation of Visual Ruleset" },
+      { timestamp: new Date("2026-01-12T16:25:01Z"), level: "info", message: "Parsing VisualCodes.md (v2.0.0)" },
+      { timestamp: new Date("2026-01-12T16:25:02Z"), level: "info", message: "Extracting color palette" },
+      { timestamp: new Date("2026-01-12T16:25:03Z"), level: "info", message: "Processing dark mode adaptations" },
+      { timestamp: new Date("2026-01-12T16:25:04Z"), level: "info", message: "Building typography rules" },
+      { timestamp: new Date("2026-01-12T16:25:05Z"), level: "info", message: "Generating glass effect tokens" },
+      { timestamp: new Date("2026-01-12T16:25:06Z"), level: "info", message: "Compilation complete. Generated 5 rule categories." },
     ],
     previousOutput: null,
     versionHash: "visual-v2.0.0-c9d5e1",
-    compiledAt: new Date("2024-12-12T16:25:00Z"),
+    compiledAt: new Date("2026-01-12T16:25:00Z"),
   },
   "prompt-library": {
     rulesetId: "prompt-library",
     compiledOutput: JSON.stringify(promptLibraryOutput, null, 2),
     compilationLogs: [
-      { timestamp: new Date("2024-12-10T15:00:00Z"), level: "info", message: "Starting compilation of Prompt Library" },
-      { timestamp: new Date("2024-12-10T15:00:01Z"), level: "info", message: "Parsing Tone.md (v3.0.0)" },
-      { timestamp: new Date("2024-12-10T15:00:02Z"), level: "info", message: "Parsing Values.md (v2.2.0)" },
-      { timestamp: new Date("2024-12-10T15:00:03Z"), level: "info", message: "Parsing Narrative.md (v1.7.0)" },
-      { timestamp: new Date("2024-12-10T15:00:04Z"), level: "warn", message: "Tone.md has been updated since last sync - ruleset may be stale" },
-      { timestamp: new Date("2024-12-10T15:00:05Z"), level: "info", message: "Generating system prompts" },
-      { timestamp: new Date("2024-12-10T15:00:06Z"), level: "info", message: "Compilation complete with warnings. 1 source document needs recompilation." },
+      { timestamp: new Date("2025-12-28T15:00:00Z"), level: "info", message: "Starting compilation of Prompt Library" },
+      { timestamp: new Date("2025-12-28T15:00:01Z"), level: "info", message: "Parsing Tone.md (v3.0.0)" },
+      { timestamp: new Date("2025-12-28T15:00:02Z"), level: "info", message: "Parsing Values.md (v2.2.0)" },
+      { timestamp: new Date("2025-12-28T15:00:03Z"), level: "info", message: "Parsing Narrative.md (v1.7.0)" },
+      { timestamp: new Date("2025-12-28T15:00:04Z"), level: "warn", message: "Tone.md has been updated since last sync - ruleset may be stale" },
+      { timestamp: new Date("2025-12-28T15:00:05Z"), level: "info", message: "Generating system prompts" },
+      { timestamp: new Date("2025-12-28T15:00:06Z"), level: "info", message: "Compilation complete with warnings. 1 source document needs recompilation." },
     ],
     previousOutput: null,
     versionHash: "prompt-v1.7.0-d0e6f2",
-    compiledAt: new Date("2024-12-10T15:00:00Z"),
+    compiledAt: new Date("2025-12-28T15:00:00Z"),
   },
   "template-tokens": {
     rulesetId: "template-tokens",
     compiledOutput: JSON.stringify(templateTokensOutput, null, 2),
     compilationLogs: [
-      { timestamp: new Date("2024-12-08T14:00:00Z"), level: "info", message: "Starting compilation of Template Tokens" },
-      { timestamp: new Date("2024-12-08T14:00:01Z"), level: "info", message: "Parsing VisualCodes.md" },
-      { timestamp: new Date("2024-12-08T14:00:02Z"), level: "info", message: "Parsing Tone.md" },
-      { timestamp: new Date("2024-12-08T14:00:03Z"), level: "info", message: "Extracting color tokens" },
-      { timestamp: new Date("2024-12-08T14:00:04Z"), level: "error", message: "Parse error in VisualCodes.md at line 127: Invalid section format in 'Logo Usage'" },
-      { timestamp: new Date("2024-12-08T14:00:05Z"), level: "error", message: "Compilation failed. Partial output available." },
+      { timestamp: new Date("2025-12-20T14:00:00Z"), level: "info", message: "Starting compilation of Template Tokens" },
+      { timestamp: new Date("2025-12-20T14:00:01Z"), level: "info", message: "Parsing VisualCodes.md" },
+      { timestamp: new Date("2025-12-20T14:00:02Z"), level: "info", message: "Parsing Tone.md" },
+      { timestamp: new Date("2025-12-20T14:00:03Z"), level: "info", message: "Extracting color tokens" },
+      { timestamp: new Date("2025-12-20T14:00:04Z"), level: "error", message: "Parse error in VisualCodes.md at line 127: Invalid section format in 'Logo Usage'" },
+      { timestamp: new Date("2025-12-20T14:00:05Z"), level: "error", message: "Compilation failed. Partial output available." },
     ],
     previousOutput: null,
     versionHash: "template-error",
-    compiledAt: new Date("2024-12-08T14:00:00Z"),
+    compiledAt: new Date("2025-12-20T14:00:00Z"),
   },
 };
 
@@ -260,13 +260,13 @@ export const mockAppSyncData: Record<string, AppSyncData> = {
   "ask-brand": {
     appId: "ask-brand",
     syncStatus: "synced",
-    lastSynced: new Date("2024-12-18T09:25:00Z"),
+    lastSynced: new Date("2026-01-18T09:25:00Z"),
     dependentRulesets: ["tone-ruleset", "prompt-library"],
   },
   "brand-writing": {
     appId: "brand-writing",
     syncStatus: "stale",
-    lastSynced: new Date("2024-12-15T14:00:00Z"),
+    lastSynced: new Date("2026-01-08T14:00:00Z"),
     dependentRulesets: ["tone-ruleset"],
   },
   "template-studio": {

@@ -15,10 +15,13 @@
  * - Change summary dialog before save
  */
 import React, { useState, useEffect, useCallback, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { ArrowLeft, GitBranch } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useNavigationSource } from "@/hooks/useNavigationSource";
 import { MarkdownEditor } from "./MarkdownEditor";
 import { MarkdownPreview } from "./MarkdownPreview";
 import { VersionHistoryList } from "./VersionHistoryList";
@@ -64,6 +67,9 @@ function getDraftKey(documentId: string): string {
  * DocumentEditor - Main editor component with Edit/Preview/History tabs.
  */
 export function DocumentEditor({ file, onClose, onSaveSuccess }: DocumentEditorProps) {
+  const router = useRouter();
+  const { isFromImpactGraph, getBackUrl, clearSource } = useNavigationSource();
+
   // Tab state
   const [activeTab, setActiveTab] = useState<EditorTab>("edit");
 
@@ -334,6 +340,21 @@ export function DocumentEditor({ file, onClose, onSaveSuccess }: DocumentEditorP
       {/* Header with tabs */}
       <div className="flex items-center justify-between px-6 py-4 border-b border-border/50">
         <div className="flex items-center gap-3">
+          {/* Back button when navigated from Impact Graph */}
+          {isFromImpactGraph && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                clearSource();
+                router.push(getBackUrl(file.filename));
+              }}
+              className="h-7 text-xs gap-1 -ml-2"
+            >
+              <ArrowLeft className="w-3 h-3" />
+              Back
+            </Button>
+          )}
           <h2 className="text-lg font-medium text-foreground">{currentFile.filename}</h2>
           <Badge variant="outline" className="text-[10px] px-1.5 py-0 font-mono">
             {currentFile.version}
@@ -341,6 +362,13 @@ export function DocumentEditor({ file, onClose, onSaveSuccess }: DocumentEditorP
           {isDirty && (
             <Badge variant="secondary" className="text-[10px] px-1.5 py-0">
               Unsaved
+            </Badge>
+          )}
+          {/* Source context badge */}
+          {isFromImpactGraph && (
+            <Badge variant="outline" className="text-[10px] px-1.5 py-0 gap-1">
+              <GitBranch className="w-3 h-3" />
+              From: Impact Graph
             </Badge>
           )}
         </div>

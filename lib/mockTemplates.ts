@@ -49,8 +49,8 @@ export const mockTemplates: Template[] = [
     description: "Onboarding email for new clients or team members",
     category: "email",
     usageCount: 45,
-    createdAt: new Date("2024-11-15"),
-    updatedAt: new Date("2024-12-10"),
+    createdAt: new Date("2025-12-17"),
+    updatedAt: new Date("2026-01-05"),
     content: `# Welcome to Studio Sen
 
 Dear [Name],
@@ -83,8 +83,8 @@ The Studio Sen Team`,
     description: "Regular project status update for stakeholders",
     category: "email",
     usageCount: 32,
-    createdAt: new Date("2024-10-20"),
-    updatedAt: new Date("2024-12-15"),
+    createdAt: new Date("2025-12-19"),
+    updatedAt: new Date("2026-01-10"),
     content: `# Project Update: [Project Name]
 
 Hi [Name],
@@ -125,8 +125,8 @@ Best,
     description: "Template for requesting feedback from clients or partners",
     category: "email",
     usageCount: 18,
-    createdAt: new Date("2024-11-01"),
-    updatedAt: new Date("2024-12-08"),
+    createdAt: new Date("2025-12-20"),
+    updatedAt: new Date("2026-01-03"),
     content: `# We'd Love Your Feedback
 
 Hi [Name],
@@ -158,8 +158,8 @@ The Studio Sen Team`,
     description: "Social media post for new product or feature launches",
     category: "social",
     usageCount: 28,
-    createdAt: new Date("2024-11-10"),
-    updatedAt: new Date("2024-12-12"),
+    createdAt: new Date("2025-12-22"),
+    updatedAt: new Date("2026-01-12"),
     content: `**Introducing [Product Name]**
 
 We've been working on something special, and it's finally here.
@@ -181,8 +181,8 @@ Available now. Link in bio.
     description: "Insightful post sharing industry expertise",
     category: "social",
     usageCount: 22,
-    createdAt: new Date("2024-10-25"),
-    updatedAt: new Date("2024-12-05"),
+    createdAt: new Date("2025-12-25"),
+    updatedAt: new Date("2025-12-30"),
     content: `Here's what we've learned about [Topic]:
 
 [Key insight or observation]
@@ -205,8 +205,8 @@ What's your experience with this? Share your thoughts below.
     description: "Authentic peek into the team or process",
     category: "social",
     usageCount: 35,
-    createdAt: new Date("2024-11-05"),
-    updatedAt: new Date("2024-12-18"),
+    createdAt: new Date("2025-12-24"),
+    updatedAt: new Date("2026-01-18"),
     content: `A glimpse into how we work at Studio Sen:
 
 [Photo/Video context]
@@ -230,8 +230,8 @@ Every project is a team effort, and we love what we do.
     description: "Introduction to brand identity and guidelines",
     category: "presentation",
     usageCount: 15,
-    createdAt: new Date("2024-09-15"),
-    updatedAt: new Date("2024-12-01"),
+    createdAt: new Date("2025-12-17"),
+    updatedAt: new Date("2025-12-27"),
     content: `# Brand Overview
 
 ## Slide 1: Title
@@ -278,8 +278,8 @@ Brand Guidelines & Identity Overview
     description: "Proposal deck for new projects or initiatives",
     category: "presentation",
     usageCount: 24,
-    createdAt: new Date("2024-10-01"),
-    updatedAt: new Date("2024-12-10"),
+    createdAt: new Date("2025-12-18"),
+    updatedAt: new Date("2026-01-05"),
     content: `# Project Proposal
 
 ## Slide 1: Title
@@ -336,8 +336,8 @@ Key components:
     description: "Brief template for creative projects",
     category: "document",
     usageCount: 42,
-    createdAt: new Date("2024-08-20"),
-    updatedAt: new Date("2024-12-15"),
+    createdAt: new Date("2025-12-17"),
+    updatedAt: new Date("2026-01-10"),
     content: `# Creative Brief
 
 ## Project Overview
@@ -405,8 +405,8 @@ Key components:
     description: "Structured template for capturing meeting discussions",
     category: "document",
     usageCount: 56,
-    createdAt: new Date("2024-09-01"),
-    updatedAt: new Date("2024-12-18"),
+    createdAt: new Date("2025-12-17"),
+    updatedAt: new Date("2026-01-18"),
     content: `# Meeting Notes
 
 **Date:** [Date]
@@ -459,8 +459,8 @@ Key components:
     description: "Template for showcasing project success stories",
     category: "document",
     usageCount: 19,
-    createdAt: new Date("2024-10-15"),
-    updatedAt: new Date("2024-12-12"),
+    createdAt: new Date("2025-12-21"),
+    updatedAt: new Date("2026-01-12"),
     content: `# Case Study: [Project Name]
 
 ## Client Overview

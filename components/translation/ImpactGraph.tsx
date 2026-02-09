@@ -14,7 +14,7 @@
  * - Click navigation to related pages
  * - Responsive layout (stacked on mobile)
  */
-import React, { useState, useCallback, useRef, useEffect } from "react";
+import React, { useState, useCallback, useRef, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { ImpactNode } from "./ImpactNode";
@@ -22,11 +22,14 @@ import { mockFiles, mockRulesets, coreApps, getImpactItems } from "@/lib/mockDat
 import { mockAppSyncData } from "@/lib/mockCompiledRulesets";
 import { staggerContainer, staggerItem, transitions } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { useImpactGraphKeyboard } from "@/hooks/useImpactGraphKeyboard";
 import type { ImpactNodeType, ImpactGraphConnection, AppSyncStatus } from "@/types";
 
 interface ImpactGraphProps {
   /** Handler when a ruleset is clicked */
   onRulesetClick?: (rulesetId: string) => void;
+  /** Document filename to highlight (for return navigation) */
+  highlightedDocument?: string | null;
   /** Additional class names */
   className?: string;
 }
@@ -77,7 +80,7 @@ function getAppSyncStatus(appId: string): AppSyncStatus {
   return mockAppSyncData[appId]?.syncStatus || "synced";
 }
 
-export function ImpactGraph({ onRulesetClick, className }: ImpactGraphProps) {
+export function ImpactGraph({ onRulesetClick, highlightedDocument, className }: ImpactGraphProps) {
   const router = useRouter();
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
   const [connections] = useState<ImpactGraphConnection[]>(buildConnections);
@@ -85,6 +88,68 @@ export function ImpactGraph({ onRulesetClick, className }: ImpactGraphProps) {
   const [linePositions, setLinePositions] = useState<
     Array<{ x1: number; y1: number; x2: number; y2: number; id: string }>
   >([]);
+
+  /**
+   * Build node positions for keyboard navigation
+   */
+  const nodePositions = useMemo(() => {
+    const positions: Array<{ id: string; column: number; row: number }> = [];
+
+    // Documents (column 0)
+    mockFiles.forEach((file, index) => {
+      positions.push({ id: file.filename, column: 0, row: index });
+    });
+
+    // Rulesets (column 1)
+    mockRulesets.forEach((ruleset, index) => {
+      positions.push({ id: ruleset.id, column: 1, row: index });
+    });
+
+    // Apps (column 2)
+    coreApps.forEach((app, index) => {
+      positions.push({ id: app.id, column: 2, row: index });
+    });
+
+    return positions;
+  }, []);
+
+  /**
+   * Handle node activation from keyboard
+   */
+  const handleNodeActivate = useCallback(
+    (nodeId: string) => {
+      // Check if it's a document
+      const isDocument = mockFiles.some((f) => f.filename === nodeId);
+      if (isDocument) {
+        const slug = nodeId.replace(".md", "").toLowerCase();
+        router.push(`/intelligence?open=${slug}&from=impact-graph`);
+        return;
+      }
+
+      // Check if it's a ruleset
+      const isRuleset = mockRulesets.some((r) => r.id === nodeId);
+      if (isRuleset) {
+        onRulesetClick?.(nodeId);
+        return;
+      }
+
+      // Check if it's an app
+      const isApp = coreApps.some((a) => a.id === nodeId);
+      if (isApp) {
+        router.push(`/apps#${nodeId}`);
+      }
+    },
+    [router, onRulesetClick]
+  );
+
+  /**
+   * Keyboard navigation hook
+   */
+  const { focusedNodeId, handleKeyDown, getNodeTabIndex } = useImpactGraphKeyboard({
+    nodes: nodePositions,
+    onActivate: handleNodeActivate,
+    containerRef: containerRef as React.RefObject<HTMLElement>,
+  });
 
   /**
    * Get connected node IDs for a given node
@@ -123,15 +188,33 @@ export function ImpactGraph({ onRulesetClick, className }: ImpactGraphProps) {
   );
 
   /**
-   * Check if a node is connected to the hovered node
+   * Check if a node is connected to the hovered or highlighted document
    */
   const isNodeHighlighted = useCallback(
     (nodeId: string): boolean => {
-      if (!hoveredNode) return false;
-      const connectedNodes = getConnectedNodes(hoveredNode);
-      return connectedNodes.has(nodeId);
+      // Check for hover highlighting
+      if (hoveredNode) {
+        const connectedNodes = getConnectedNodes(hoveredNode);
+        return connectedNodes.has(nodeId);
+      }
+      // Check for return navigation highlighting
+      if (highlightedDocument) {
+        const connectedNodes = getConnectedNodes(highlightedDocument);
+        return connectedNodes.has(nodeId);
+      }
+      return false;
     },
-    [hoveredNode, getConnectedNodes]
+    [hoveredNode, highlightedDocument, getConnectedNodes]
+  );
+
+  /**
+   * Check if a node should show "Just edited" badge
+   */
+  const isJustEdited = useCallback(
+    (nodeId: string): boolean => {
+      return highlightedDocument === nodeId;
+    },
+    [highlightedDocument]
   );
 
   /**
@@ -139,14 +222,15 @@ export function ImpactGraph({ onRulesetClick, className }: ImpactGraphProps) {
    */
   const isConnectionHighlighted = useCallback(
     (conn: ImpactGraphConnection): boolean => {
-      if (!hoveredNode) return false;
-      const connectedNodes = getConnectedNodes(hoveredNode);
+      const activeNode = hoveredNode || highlightedDocument;
+      if (!activeNode) return false;
+      const connectedNodes = getConnectedNodes(activeNode);
       return (
-        (connectedNodes.has(conn.sourceId) || conn.sourceId.includes(hoveredNode)) &&
+        (connectedNodes.has(conn.sourceId) || conn.sourceId.includes(activeNode)) &&
         connectedNodes.has(conn.targetId)
       );
     },
-    [hoveredNode, getConnectedNodes]
+    [hoveredNode, highlightedDocument, getConnectedNodes]
   );
 
   /**
@@ -212,13 +296,13 @@ export function ImpactGraph({ onRulesetClick, className }: ImpactGraphProps) {
   }, [calculateLinePositions]);
 
   /**
-   * Handle document click - navigate to intelligence page
+   * Handle document click - navigate to intelligence page with source context
    */
   const handleDocumentClick = useCallback(
     (docFilename: string) => {
       // Extract document slug from filename
       const slug = docFilename.replace(".md", "").toLowerCase();
-      router.push(`/intelligence?open=${slug}`);
+      router.push(`/intelligence?open=${slug}&from=impact-graph`);
     },
     [router]
   );
@@ -237,6 +321,9 @@ export function ImpactGraph({ onRulesetClick, className }: ImpactGraphProps) {
     <div
       ref={containerRef}
       className={cn("relative w-full", className)}
+      onKeyDown={handleKeyDown}
+      role="grid"
+      aria-label="Impact graph showing dependencies between documents, rulesets, and apps"
     >
       {/* SVG Connection Lines */}
       <svg
@@ -267,7 +354,7 @@ export function ImpactGraph({ onRulesetClick, className }: ImpactGraphProps) {
               initial={{ pathLength: 0, opacity: 0 }}
               animate={{
                 pathLength: 1,
-                opacity: hoveredNode ? (highlighted ? 1 : 0.2) : 0.6,
+                opacity: (hoveredNode || highlightedDocument) ? (highlighted ? 1 : 0.2) : 0.6,
               }}
               transition={{ duration: 0.5, delay: index * 0.05 }}
             />
@@ -294,8 +381,10 @@ export function ImpactGraph({ onRulesetClick, className }: ImpactGraphProps) {
                 name={file.filename}
                 type="document"
                 status="active"
-                isHighlighted={isNodeHighlighted(file.filename)}
+                isHighlighted={isNodeHighlighted(file.filename) || focusedNodeId === file.filename}
                 isDimmed={hoveredNode !== null && !isNodeHighlighted(file.filename)}
+                showJustEdited={isJustEdited(file.filename)}
+                tabIndex={getNodeTabIndex(file.filename)}
                 onClick={() => handleDocumentClick(file.filename)}
                 onMouseEnter={() => setHoveredNode(file.filename)}
                 onMouseLeave={() => setHoveredNode(null)}
@@ -321,8 +410,9 @@ export function ImpactGraph({ onRulesetClick, className }: ImpactGraphProps) {
                 name={ruleset.name}
                 type="ruleset"
                 status={ruleset.status}
-                isHighlighted={isNodeHighlighted(ruleset.id)}
+                isHighlighted={isNodeHighlighted(ruleset.id) || focusedNodeId === ruleset.id}
                 isDimmed={hoveredNode !== null && !isNodeHighlighted(ruleset.id)}
+                tabIndex={getNodeTabIndex(ruleset.id)}
                 onClick={() => onRulesetClick?.(ruleset.id)}
                 onMouseEnter={() => setHoveredNode(ruleset.id)}
                 onMouseLeave={() => setHoveredNode(null)}
@@ -360,8 +450,9 @@ export function ImpactGraph({ onRulesetClick, className }: ImpactGraphProps) {
                   name={app.name}
                   type="app"
                   status={displayStatus}
-                  isHighlighted={isNodeHighlighted(app.id)}
+                  isHighlighted={isNodeHighlighted(app.id) || focusedNodeId === app.id}
                   isDimmed={hoveredNode !== null && !isNodeHighlighted(app.id)}
+                  tabIndex={getNodeTabIndex(app.id)}
                   onClick={() => handleAppClick(app.id)}
                   onMouseEnter={() => setHoveredNode(app.id)}
                   onMouseLeave={() => setHoveredNode(null)}
