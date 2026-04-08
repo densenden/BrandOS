@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSGVO-Center LMS — Trainings BW</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <link rel="stylesheet" href="../shared/layout.css">
+  <link rel="stylesheet" href="../shared/components.css">
+</head>
+<body data-portal="lms" data-page="dsgvo-center" data-role="Administrator" data-initials="MB">
+<script src="../shared/shell.js"></script>
+<main class="bw-content">
+  <nav class="bw-breadcrumb"><a href="teilnehmer-dashboard.html">Dashboard</a><span class="bw-breadcrumb-sep">/</span><span>DSGVO-Center</span></nav>
+  <div class="bw-page-header">
+    <h1>DSGVO-Center — LMS</h1>
+    <p>Datenschutz · Betroffenenrechte · Einwilligungen · Exportanfragen</p>
+  </div>
+
+  <div class="bw-grid-2" style="margin-bottom:32px;">
+    <!-- Verantwortlicher -->
+    <div class="bw-card">
+      <div class="bw-card-header"><div class="bw-card-title">Verarbeitungsverantwortlicher</div></div>
+      <div style="display:grid;grid-template-columns:160px 1fr;gap:8px 12px;font-size:14px;">
+        <span style="color:var(--bw-text-muted);">Verantwortlicher</span><span>GDDC GmbH, Kiel</span>
+        <span style="color:var(--bw-text-muted);">Rechtsgrundlage</span><span>Art. 6 Abs. 1 lit. b DSGVO</span>
+        <span style="color:var(--bw-text-muted);">Datenschutzkontakt</span><span>datenschutz@gddc-sh.de</span>
+        <span style="color:var(--bw-text-muted);">Serverstandort</span><span>Deutschland · ISO 27001-RZ</span>
+        <span style="color:var(--bw-text-muted);">Lernfortschritt</span><span>Pseudonymisiert gespeichert</span>
+        <span style="color:var(--bw-text-muted);">Supervisor-KPIs</span><span>Aggregiert, anonymisiert (Art. 89)</span>
+        <span style="color:var(--bw-text-muted);">Zertifikate</span><span>Personenbezogen · Aufbewahrung bis Vertragsende</span>
+      </div>
+    </div>
+
+    <!-- Löschkonzept -->
+    <div class="bw-card">
+      <div class="bw-card-header"><div class="bw-card-title">Löschfristen LMS</div></div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:8px 0;border-bottom:1px solid var(--bw-border);">
+          <span>Teilnehmerkonten</span><span style="font-family:var(--gddc-font-mono);font-size:12px;color:var(--bw-text-muted);">12 Monate nach Vertragsende</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:8px 0;border-bottom:1px solid var(--bw-border);">
+          <span>Lernfortschritt / Logs</span><span style="font-family:var(--gddc-font-mono);font-size:12px;color:var(--bw-text-muted);">6 Monate nach Kursabschluss</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:8px 0;border-bottom:1px solid var(--bw-border);">
+          <span>Zertifikate</span><span style="font-family:var(--gddc-font-mono);font-size:12px;color:var(--bw-text-muted);">Bis Vertragsende + 2 Jahre</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:8px 0;border-bottom:1px solid var(--bw-border);">
+          <span>Testergebnisse</span><span style="font-family:var(--gddc-font-mono);font-size:12px;color:var(--bw-text-muted);">6 Monate</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:8px 0;">
+          <span>Supervisor-KPIs (anon.)</span><span style="font-family:var(--gddc-font-mono);font-size:12px;color:var(--bw-text-muted);">Bis Vertragsende</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Betroffenenrechte -->
+  <section class="bw-section">
+    <h2 style="font-size:15px;font-weight:560;margin-bottom:16px;">Betroffenenrechte (Self-Service)</h2>
+    <div class="bw-grid-3">
+      <div class="bw-card bw-card-sm">
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--bw-text-muted);margin-bottom:8px;">Art. 15 DSGVO</div>
+        <div style="font-size:14px;font-weight:540;margin-bottom:8px;">Auskunftsrecht</div>
+        <div style="font-size:13px;color:var(--bw-text-muted);margin-bottom:12px;">Alle gespeicherten personenbezogenen Lern- und Nutzungsdaten exportieren (JSON/PDF).</div>
+        <button class="bw-btn bw-btn-outline bw-btn-sm">Export anfordern</button>
+      </div>
+      <div class="bw-card bw-card-sm">
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--bw-text-muted);margin-bottom:8px;">Art. 17 DSGVO</div>
+        <div style="font-size:14px;font-weight:540;margin-bottom:8px;">Recht auf Löschung</div>
+        <div style="font-size:13px;color:var(--bw-text-muted);margin-bottom:12px;">Konto und alle Lernfortschrittsdaten löschen. Prüfung durch Admin innerhalb von 30 Tagen.</div>
+        <button class="bw-btn bw-btn-outline bw-btn-sm">Löschung beantragen</button>
+      </div>
+      <div class="bw-card bw-card-sm">
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--bw-text-muted);margin-bottom:8px;">Art. 20 DSGVO</div>
+        <div style="font-size:14px;font-weight:540;margin-bottom:8px;">Datenübertragbarkeit</div>
+        <div style="font-size:13px;color:var(--bw-text-muted);margin-bottom:12px;">Lernfortschritt und Zertifikate in maschinenlesbarem Format (JSON, SCORM-kompatibel).</div>
+        <button class="bw-btn bw-btn-outline bw-btn-sm">Daten exportieren</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offene Anfragen -->
+  <section class="bw-section">
+    <h2 style="font-size:15px;font-weight:560;margin-bottom:16px;">Offene Datenschutz-Anfragen</h2>
+    <div class="bw-table-wrap">
+      <table class="bw-table">
+        <thead><tr><th>Datum</th><th>Art</th><th>Bearbeiter</th><th>Status</th><th>Frist</th><th>Aktionen</th></tr></thead>
+        <tbody>
+          <tr><td style="font-family:var(--gddc-font-mono);font-size:12px;">05.04.2026</td><td>Art. 15 Export</td><td style="font-size:12px;color:var(--bw-text-muted);">k.mueller (anonymisiert)</td><td><span class="bw-badge bw-badge-warning">In Bearbeitung</span></td><td style="font-family:var(--gddc-font-mono);font-size:12px;">05.05.2026</td><td><button class="bw-btn bw-btn-ghost bw-btn-sm">Bearbeiten</button></td></tr>
+          <tr><td style="font-family:var(--gddc-font-mono);font-size:12px;">01.03.2026</td><td>Art. 17 Löschung</td><td style="font-size:12px;color:var(--bw-text-muted);">t.example (anonymisiert)</td><td><span class="bw-badge bw-badge-success">Abgeschlossen</span></td><td style="font-family:var(--gddc-font-mono);font-size:12px;">01.04.2026</td><td><button class="bw-btn bw-btn-ghost bw-btn-sm">Details</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Einwilligungen -->
+  <section class="bw-section">
+    <h2 style="font-size:15px;font-weight:560;margin-bottom:16px;">Einwilligungsstatus</h2>
+    <div class="bw-card">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div><div style="font-size:14px;font-weight:520;">Datenschutzerklärung akzeptiert</div><div style="font-size:12px;color:var(--bw-text-muted);">Pflicht bei Registrierung · Art. 6 Abs. 1 lit. b</div></div>
+          <span class="bw-badge bw-badge-success">47 / 47</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div><div style="font-size:14px;font-weight:520;">Anonymisierte Statistikauswertung</div><div style="font-size:12px;color:var(--bw-text-muted);">Optional · Art. 6 Abs. 1 lit. a (Einwilligung)</div></div>
+          <span class="bw-badge bw-badge-info">39 / 47</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div><div style="font-size:14px;font-weight:520;">Zertifikat-Weitergabe an Auftraggeber Bw</div><div style="font-size:12px;color:var(--bw-text-muted);">Vertraglich · Art. 6 Abs. 1 lit. b</div></div>
+          <span class="bw-badge bw-badge-success">47 / 47</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="../shared/shell-end.js"></script>
+<script src="../shared/nav.js"></script>
+</body>
+</html>

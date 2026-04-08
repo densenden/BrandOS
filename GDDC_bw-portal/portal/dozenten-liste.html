@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dozentenverwaltung — Trainings BW</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <link rel="stylesheet" href="../shared/layout.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <!--
+    BESCHREIBUNG (§8 CLAUDE.md)
+    Zweck: CRUD-Verwaltung aller GDDC-Dozenten inkl. Qualifikationsnachweise und Ablauf-Tracking.
+    Anforderung: Anlage D zur LB, A 1.1.1.7 Muss-Feature §4.1 Abs. 1.
+    Rollen: Administrator (alle Aktionen), Projektleitung GDDC (CRUD), Dozent (nur eigener Datensatz), Bw-Prüfer/Beobachter (nur Lesen).
+    Kernfunktionen: Dozentenliste mit Suche/Filter, Qualifikations-Ampel, CRUD-Aktionen, Mail-Trigger bei Änderungen, SHA-256-Nachweise.
+    DSGVO/Sicherheit: Nur qualifikationsrelevante Daten, Löschung nach Vertragsende + 12 Monate, Art. 6 Abs. 1 lit. b.
+    Mail-Trigger: Neuer Dozent, Dozent geändert, Qualifikationsnachweis hochgeladen, Zertifikat läuft ab.
+    Plus-Features: SHA-256-Signatur je Upload, Export CSV/PDF, Ablauf-Frühwarnung 90/60/30 Tage.
+  -->
+</head>
+<body data-portal="portal" data-page="dozenten-liste" data-role="Administrator" data-initials="MB">
+<script src="../shared/shell.js"></script>
+<main class="bw-content">
+
+      <!-- Breadcrumb -->
+      <nav class="bw-breadcrumb"><a href="dashboard.html">Dashboard</a><span class="bw-breadcrumb-sep">/</span><span>Dozenten</span></nav>
+
+      <!-- Page Header -->
+      <div class="bw-page-header">
+        <div class="bw-page-header-row">
+          <div>
+            <h1>Dozentenverwaltung</h1>
+            <p>14 Dozenten · 1 abgelaufen · 3 laufen bald ab</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="bw-btn bw-btn-ghost bw-btn-sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              CSV-Export
+            </button>
+            <a href="dozenten-upload.html" class="bw-btn bw-btn-primary bw-btn-sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              Dozent anlegen
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter-Leiste -->
+      <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+        <div class="bw-search-wrap" style="flex:1;min-width:200px;max-width:360px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"/></svg>
+          <input type="search" class="bw-search-input" placeholder="Name, Qualifikation suchen…">
+        </div>
+        <div class="bw-select-wrap" style="min-width:160px;">
+          <select class="bw-select" style="padding-right:28px;">
+            <option value="">Qualifikation: Alle</option>
+            <option>STS-01</option>
+            <option>STS-02</option>
+            <option>A2 / LufABw</option>
+            <option>LBA</option>
+          </select>
+        </div>
+        <div class="bw-select-wrap" style="min-width:160px;">
+          <select class="bw-select" style="padding-right:28px;">
+            <option value="">Status: Alle</option>
+            <option>Aktiv</option>
+            <option>Ablauf &lt; 30 Tage</option>
+            <option>Abgelaufen</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Dozenten-Tabelle -->
+      <div class="bw-table-wrap">
+        <table class="bw-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Qualifikationen</th>
+              <th>STS-01</th>
+              <th>STS-02</th>
+              <th>LufABw / LBA</th>
+              <th>Nächster Ablauf</th>
+              <th>Status</th>
+              <th>Aktionen</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div style="font-weight:530;color:var(--bw-text);">Max Muster</div>
+                <div style="font-size:12px;color:var(--bw-text-muted);">max.muster@gddc-sh.de</div>
+              </td>
+              <td>STS-01 · STS-02 · LufABw</td>
+              <td><span class="bw-badge bw-badge-success">Gültig</span></td>
+              <td><span class="bw-badge bw-badge-success">Gültig</span></td>
+              <td><span class="bw-badge bw-badge-success">Gültig</span></td>
+              <td style="font-family:var(--gddc-font-mono);font-size:13px;">15.03.2027</td>
+              <td><span class="bw-badge bw-badge-success">Aktiv</span></td>
+              <td class="bw-table-actions">
+                <a href="dozenten-detail.html" class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm" title="Details">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                </a>
+                <a href="dozenten-upload.html" class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm" title="Nachweis hochladen">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div style="font-weight:530;color:var(--bw-text);">Anna Musterfrau</div>
+                <div style="font-size:12px;color:var(--bw-text-muted);">a.musterfrau@gddc-sh.de</div>
+              </td>
+              <td>STS-01 · A2</td>
+              <td><span class="bw-badge bw-badge-success">Gültig</span></td>
+              <td><span class="bw-badge bw-badge-neutral">N/A</span></td>
+              <td><span class="bw-badge bw-badge-success">Gültig</span></td>
+              <td style="font-family:var(--gddc-font-mono);font-size:13px;">07.05.2026</td>
+              <td><span class="bw-badge bw-badge-warning">Läuft ab (29 T)</span></td>
+              <td class="bw-table-actions">
+                <a href="dozenten-detail.html" class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm" title="Details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg></a>
+                <a href="dozenten-upload.html" class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm" title="Nachweis hochladen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg></a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div style="font-weight:530;color:var(--bw-text);">Klaus Demo</div>
+                <div style="font-size:12px;color:var(--bw-text-muted);">k.demo@gddc-sh.de</div>
+              </td>
+              <td>STS-01 · STS-02</td>
+              <td><span class="bw-badge bw-badge-danger">Abgelaufen</span></td>
+              <td><span class="bw-badge bw-badge-danger">Abgelaufen</span></td>
+              <td><span class="bw-badge bw-badge-neutral">N/A</span></td>
+              <td style="font-family:var(--gddc-font-mono);font-size:13px;color:var(--bw-danger);">01.04.2026</td>
+              <td><span class="bw-badge bw-badge-danger">Abgelaufen</span></td>
+              <td class="bw-table-actions">
+                <a href="dozenten-detail.html" class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm" title="Details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg></a>
+                <a href="dozenten-upload.html" class="bw-btn bw-btn-danger-outline bw-btn-icon bw-btn-sm" title="Nachweis erneuern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg></a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div style="font-weight:530;color:var(--bw-text);">Sandra Lehmann</div>
+                <div style="font-size:12px;color:var(--bw-text-muted);">s.lehmann@gddc-sh.de</div>
+              </td>
+              <td>STS-01</td>
+              <td><span class="bw-badge bw-badge-success">Gültig</span></td>
+              <td><span class="bw-badge bw-badge-neutral">N/A</span></td>
+              <td><span class="bw-badge bw-badge-neutral">N/A</span></td>
+              <td style="font-family:var(--gddc-font-mono);font-size:13px;">22.11.2026</td>
+              <td><span class="bw-badge bw-badge-success">Aktiv</span></td>
+              <td class="bw-table-actions">
+                <a href="dozenten-detail.html" class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm" title="Details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg></a>
+                <a href="dozenten-upload.html" class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm" title="Nachweis hochladen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg></a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div style="font-weight:530;color:var(--bw-text);">Thomas Beispiel</div>
+                <div style="font-size:12px;color:var(--bw-text-muted);">t.beispiel@gddc-sh.de</div>
+              </td>
+              <td>STS-01 · STS-02 · LufABw · LBA</td>
+              <td><span class="bw-badge bw-badge-success">Gültig</span></td>
+              <td><span class="bw-badge bw-badge-success">Gültig</span></td>
+              <td><span class="bw-badge bw-badge-success">Gültig</span></td>
+              <td style="font-family:var(--gddc-font-mono);font-size:13px;">08.08.2027</td>
+              <td><span class="bw-badge bw-badge-success">Aktiv</span></td>
+              <td class="bw-table-actions">
+                <a href="dozenten-detail.html" class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm" title="Details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg></a>
+                <a href="dozenten-upload.html" class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm" title="Nachweis hochladen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg></a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:12px;font-size:12px;color:var(--bw-text-muted);">Zeige 5 von 14 Dozenten · <a href="#">Alle anzeigen</a></div>
+
+    </main>
+<script src="../shared/shell-end.js"></script>
+<script src="../shared/nav.js"></script>
+</body>
+</html>

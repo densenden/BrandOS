@@ -1,0 +1,155 @@
+/* BW-Theme Overrides — Trainings BW Portal
+   Behörden-Kontext: Light Only, reduzierte Effekte, Akzent #1F4FBF */
+
+:root {
+  /* === Primärfarben === */
+  --bw-accent:        #1F4FBF;
+  --bw-accent-hover:  #1A43A3;
+  --bw-accent-soft:   #E7EEFB;
+  --bw-accent-rgb:    31, 79, 191;
+
+  /* === Hintergründe & Oberflächen === */
+  --bw-bg:            #FFFFFF;
+  --bw-surface:       #F7F8FA;
+  --bw-surface-2:     #EEF0F4;
+  --bw-border:        #D9DDE3;
+  --bw-border-strong: #B8BFC9;
+
+  /* === Text === */
+  --bw-text:          #111318;
+  --bw-text-muted:    #5C6370;
+  --bw-text-subtle:   #8A909C;
+
+  /* === Semantische Farben === */
+  --bw-success:       #1F8A47;
+  --bw-success-soft:  #E6F4EC;
+  --bw-warning:       #B26A00;
+  --bw-warning-soft:  #FFF3E0;
+  --bw-danger:        #B42318;
+  --bw-danger-soft:   #FDECEA;
+  --bw-info:          #1F4FBF;
+  --bw-info-soft:     #E7EEFB;
+
+  /* === Workflow-Status === */
+  --status-neu:        #1F4FBF;
+  --status-neu-soft:   #E7EEFB;
+  --status-geaendert:  #B26A00;
+  --status-geaendert-soft: #FFF3E0;
+  --status-geprueft:   #6A3FBF;
+  --status-geprueft-soft:  #F0EBFB;
+  --status-freigabe:   #1F8A47;
+  --status-freigabe-soft:  #E6F4EC;
+
+  /* === Layout === */
+  --bw-topbar-height:     64px;
+  --bw-sidebar-width:     256px;
+  --bw-sidebar-collapsed: 64px;
+  --bw-content-max:       1440px;
+  --bw-content-pad:       32px;
+  --bw-section-gap:       48px;
+  --bw-card-radius:       16px;
+  --bw-btn-radius:        8px;
+  --bw-input-radius:      8px;
+
+  /* === Schatten (dezent, kein Glassmorphism) === */
+  --bw-shadow-xs: 0 1px 2px rgba(0,0,0,.06);
+  --bw-shadow:    0 1px 2px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.04);
+  --bw-shadow-md: 0 2px 4px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.06);
+
+  /* === Typografie (BW-Overrides) === */
+  --gddc-h1-size:   44px;
+  --gddc-h2-size:   30px;
+  --gddc-h3-size:   20px;
+  --gddc-body-size: 17px;
+  --gddc-h1-weight: 560;
+  --gddc-h2-weight: 550;
+
+  /* === Animationen (nur subtil) === */
+  --bw-transition: 150ms ease;
+  --bw-transition-fast: 100ms ease;
+}
+
+/* === Reset & Base === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--gddc-font-family);
+  font-size: var(--gddc-body-size);
+  font-weight: var(--gddc-body-weight);
+  line-height: var(--gddc-body-line-height);
+  color: var(--bw-text);
+  background: var(--bw-bg);
+  font-variation-settings: 'wdth' var(--gddc-font-width);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--gddc-font-family);
+  color: var(--bw-text);
+  font-variation-settings: 'wdth' var(--gddc-font-width);
+}
+
+h1 {
+  font-size: var(--gddc-h1-size);
+  font-weight: var(--gddc-h1-weight);
+  line-height: var(--gddc-h1-line-height);
+  letter-spacing: var(--gddc-h1-letter-spacing);
+}
+
+h2 {
+  font-size: var(--gddc-h2-size);
+  font-weight: var(--gddc-h2-weight);
+  line-height: var(--gddc-h2-line-height);
+  letter-spacing: var(--gddc-h2-letter-spacing);
+}
+
+h3 {
+  font-size: var(--gddc-h3-size);
+  font-weight: var(--gddc-h3-weight);
+  line-height: var(--gddc-h3-line-height);
+  letter-spacing: var(--gddc-h3-letter-spacing);
+}
+
+p {
+  font-size: var(--gddc-body-size);
+  line-height: var(--gddc-body-line-height);
+  color: var(--bw-text);
+}
+
+a {
+  color: var(--bw-accent);
+  text-decoration: none;
+  transition: color var(--bw-transition);
+}
+
+a:hover {
+  color: var(--bw-accent-hover);
+  text-decoration: underline;
+}
+
+code, pre, .mono {
+  font-family: var(--gddc-font-mono);
+  font-size: var(--gddc-mono-size);
+}
+
+/* === Scrollbar === */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bw-border-strong); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--bw-text-muted); }
+
+/* === Focus === */
+:focus-visible {
+  outline: 2px solid var(--bw-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

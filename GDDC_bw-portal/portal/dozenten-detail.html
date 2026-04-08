@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dozent: Max Muster — Trainings BW</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <link rel="stylesheet" href="../shared/layout.css">
+  <link rel="stylesheet" href="../shared/components.css">
+</head>
+<body data-portal="portal" data-page="dozenten-liste" data-role="Administrator" data-initials="MB">
+<script src="../shared/shell.js"></script>
+<main class="bw-content">
+      <nav class="bw-breadcrumb"><a href="dashboard.html">Dashboard</a><span class="bw-breadcrumb-sep">/</span><a href="dozenten-liste.html">Dozenten</a><span class="bw-breadcrumb-sep">/</span><span>Max Muster</span></nav>
+
+      <div class="bw-page-header">
+        <div class="bw-page-header-row">
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div style="width:56px;height:56px;background:var(--bw-accent-soft);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;color:var(--bw-accent);flex-shrink:0;">MM</div>
+            <div>
+              <h1>Max Muster</h1>
+              <p>max.muster@gddc-sh.de · Dozent seit 12.01.2024</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <a href="dozenten-upload.html" class="bw-btn bw-btn-outline bw-btn-sm">Nachweis hochladen</a>
+            <button class="bw-btn bw-btn-primary bw-btn-sm">Bearbeiten</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bw-grid-2" style="margin-bottom:48px;">
+        <!-- Stammdaten -->
+        <div class="bw-card">
+          <div class="bw-card-header"><div class="bw-card-title">Stammdaten</div></div>
+          <div style="display:grid;grid-template-columns:140px 1fr;gap:10px 16px;font-size:14px;">
+            <span style="color:var(--bw-text-muted);">Vollname</span><span>Max Muster</span>
+            <span style="color:var(--bw-text-muted);">E-Mail</span><span>max.muster@gddc-sh.de</span>
+            <span style="color:var(--bw-text-muted);">Telefon</span><span>+49 431 000-0001</span>
+            <span style="color:var(--bw-text-muted);">Einheit</span><span>GDDC GmbH, Kiel</span>
+            <span style="color:var(--bw-text-muted);">Rolle im System</span><span>Dozent</span>
+            <span style="color:var(--bw-text-muted);">Angelegt am</span><span style="font-family:var(--gddc-font-mono);font-size:13px;">12.01.2024</span>
+            <span style="color:var(--bw-text-muted);">Letzte Änderung</span><span style="font-family:var(--gddc-font-mono);font-size:13px;">07.04.2026</span>
+          </div>
+        </div>
+
+        <!-- Mail-Log -->
+        <div class="bw-card">
+          <div class="bw-card-header"><div class="bw-card-title">Versendete Benachrichtigungen</div></div>
+          <ul class="bw-timeline">
+            <li class="bw-timeline-item">
+              <div class="bw-timeline-dot success"></div>
+              <div class="bw-timeline-time">07.04.2026 · 16:44</div>
+              <div class="bw-timeline-text">[Trainings BW] Neuer Nachweis: STS-01-Zertifikat.pdf</div>
+            </li>
+            <li class="bw-timeline-item">
+              <div class="bw-timeline-dot accent"></div>
+              <div class="bw-timeline-time">12.01.2024 · 09:00</div>
+              <div class="bw-timeline-text">[Trainings BW] Neuer Dozent: Max Muster → BAIUDBw</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Qualifikationsnachweise -->
+      <section class="bw-section">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <h2 style="font-size:16px;font-weight:560;">Qualifikationsnachweise</h2>
+          <a href="dozenten-upload.html" class="bw-btn bw-btn-primary bw-btn-sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            Nachweis hochladen
+          </a>
+        </div>
+        <div class="bw-table-wrap">
+          <table class="bw-table">
+            <thead>
+              <tr>
+                <th>Dokument</th>
+                <th>Typ</th>
+                <th>Ausgestellt am</th>
+                <th>Gültig bis</th>
+                <th>SHA-256</th>
+                <th>Status</th>
+                <th>Aktionen</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>STS-01-Zertifikat_2024.pdf</td>
+                <td>STS-01</td>
+                <td style="font-family:var(--gddc-font-mono);font-size:12px;">12.01.2024</td>
+                <td style="font-family:var(--gddc-font-mono);font-size:12px;">15.03.2027</td>
+                <td style="font-family:var(--gddc-font-mono);font-size:11px;color:var(--bw-text-muted);">a3f8…e91c</td>
+                <td><span class="bw-badge bw-badge-success">Gültig</span></td>
+                <td class="bw-table-actions">
+                  <button class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm" title="Herunterladen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg></button>
+                </td>
+              </tr>
+              <tr>
+                <td>STS-02-Bescheinigung_2024.pdf</td>
+                <td>STS-02</td>
+                <td style="font-family:var(--gddc-font-mono);font-size:12px;">15.03.2024</td>
+                <td style="font-family:var(--gddc-font-mono);font-size:12px;">15.03.2027</td>
+                <td style="font-family:var(--gddc-font-mono);font-size:11px;color:var(--bw-text-muted);">7b2d…44ae</td>
+                <td><span class="bw-badge bw-badge-success">Gültig</span></td>
+                <td class="bw-table-actions">
+                  <button class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm" title="Herunterladen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg></button>
+                </td>
+              </tr>
+              <tr>
+                <td>LufABw-Berechtigung_2022.pdf</td>
+                <td>LufABw</td>
+                <td style="font-family:var(--gddc-font-mono);font-size:12px;">04.06.2022</td>
+                <td style="font-family:var(--gddc-font-mono);font-size:12px;">04.06.2027</td>
+                <td style="font-family:var(--gddc-font-mono);font-size:11px;color:var(--bw-text-muted);">c1a0…f320</td>
+                <td><span class="bw-badge bw-badge-success">Gültig</span></td>
+                <td class="bw-table-actions">
+                  <button class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm" title="Herunterladen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+<script src="../shared/shell-end.js"></script>
+<script src="../shared/nav.js"></script>
+</body>
+</html>

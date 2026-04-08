@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mail-Vorschau: Zertifikat läuft ab</title>
+  <style>
+    body { margin: 0; padding: 0; background: #F0F2F5; font-family: Arial, Helvetica, sans-serif; }
+    .preview-bar { background: #B26A00; color: #fff; padding: 10px 24px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .preview-bar strong { font-size: 13px; }
+    .email-wrap { max-width: 620px; margin: 32px auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+    .email-header { background: #B26A00; padding: 24px 32px; }
+    .email-header-title { color: #fff; font-size: 20px; font-weight: bold; margin-top: 16px; }
+    .email-header-sub { color: rgba(255,255,255,.8); font-size: 13px; margin-top: 4px; }
+    .email-body { padding: 32px; }
+    .email-body p { font-size: 14px; line-height: 1.7; color: #222; margin: 0 0 16px; }
+    .warning-box { background: #FFF4E0; border: 1px solid #F0C060; border-left: 4px solid #B26A00; border-radius: 8px; padding: 16px 20px; margin: 20px 0; }
+    .warning-box .warning-title { font-weight: bold; font-size: 14px; color: #B26A00; margin-bottom: 8px; }
+    .email-detail-box { background: #F7F8FA; border: 1px solid #D9DDE3; border-radius: 8px; padding: 20px; margin: 20px 0; }
+    .email-detail-row { display: flex; gap: 12px; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #EEF0F4; }
+    .email-detail-row:last-child { border-bottom: none; }
+    .email-detail-label { min-width: 160px; color: #5C6370; }
+    .email-detail-value { color: #111318; font-weight: 500; }
+    .countdown { text-align: center; padding: 20px; background: #B26A00; border-radius: 8px; color: #fff; margin: 16px 0; }
+    .countdown-num { font-size: 48px; font-weight: 800; display: block; }
+    .countdown-label { font-size: 14px; opacity: .85; }
+    .email-cta { display: inline-block; margin: 8px 0 20px; background: #B26A00; color: #fff; text-decoration: none; padding: 12px 24px; border-radius: 6px; font-size: 14px; font-weight: bold; }
+    .email-footer { border-top: 1px solid #EEF0F4; padding: 20px 32px; font-size: 11px; color: #888; line-height: 1.6; }
+    .email-footer a { color: #1F4FBF; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<div class="preview-bar">
+  <div><strong>Mail-Vorschau</strong> — Event: Zertifikat läuft ab (30 Tage)</div>
+  <div>Trigger: Cron-Job täglich · Empfänger: PL GDDC + betroffener Dozent</div>
+</div>
+
+<div class="email-wrap">
+  <div class="email-header">
+    <div style="color:#fff;font-size:18px;font-weight:800;letter-spacing:.02em;">TRAININGS BW</div>
+    <div class="email-header-title">Qualifikationsnachweis läuft ab</div>
+    <div class="email-header-sub">Ablauferinnerung — 30 Tage verbleibend</div>
+  </div>
+
+  <div class="email-body">
+    <p>Sehr geehrte Frau Breitmoser,</p>
+    <p>eine Ihrer Qualifikationen läuft in Kürze ab. Bitte leiten Sie die Verlängerung rechtzeitig ein, um die Lehrbefugnis aufrechtzuerhalten.</p>
+
+    <div class="countdown">
+      <span class="countdown-num">30</span>
+      <span class="countdown-label">Tage bis zum Ablauf</span>
+    </div>
+
+    <div class="warning-box">
+      <div class="warning-title">Handlungsbedarf: Verlängerung erforderlich</div>
+      <p style="margin:0;font-size:13px;">Nach Ablauf des Nachweises ist der Einsatz als Dozentin für betroffene Kurse nicht mehr gestattet. Bitte reichen Sie den erneuerten Nachweis im Portal ein.</p>
+    </div>
+
+    <div class="email-detail-box">
+      <div class="email-detail-row">
+        <span class="email-detail-label">Dozentin</span>
+        <span class="email-detail-value">Sandra Breitmoser (DOZ-002)</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Dokumenttyp</span>
+        <span class="email-detail-value">LufABw-Zulassung</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Aktuelle Gültigkeit</span>
+        <span class="email-detail-value">bis 09.05.2026</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Ausstellende Behörde</span>
+        <span class="email-detail-value">Luftfahrtamt der Bundeswehr (LufABw)</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Erinnerungsstufe</span>
+        <span class="email-detail-value">30-Tage-Erinnerung (weitere: 60 d, 90 d gesendet)</span>
+      </div>
+    </div>
+
+    <p>Laden Sie den erneuerten Nachweis direkt im Portal hoch:</p>
+    <a href="https://bw-portal.gddc-sh.de/portal/dozenten-upload.html?id=DOZ-002&typ=LufABw" class="email-cta">Nachweis hochladen →</a>
+
+    <p style="font-size:13px;color:#5C6370;">Bei Fragen wenden Sie sich an Ihre zuständige Projektleitung bei GDDC: <a href="mailto:portal@gddc-sh.de" style="color:#1F4FBF;">portal@gddc-sh.de</a></p>
+  </div>
+
+  <div class="email-footer">
+    <strong>Trainings BW · German Dynamic Drone Center GmbH</strong><br>
+    Verantwortlicher: GDDC GmbH, Kiel · Datenschutzkontakt: <a href="mailto:datenschutz@gddc-sh.de">datenschutz@gddc-sh.de</a><br>
+    Diese E-Mail wird automatisch versendet. Bitte antworten Sie nicht auf diese Nachricht.<br>
+    Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. Erinnerungs-Mails: deaktivierbar in den Benachrichtigungs-Einstellungen.<br>
+    <a href="#">Datenschutzerklärung</a> · <a href="#">Impressum</a> · <a href="#">Benachrichtigungen verwalten</a>
+  </div>
+</div>
+
+</body>
+</html>

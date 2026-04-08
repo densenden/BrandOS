@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mail-Vorschau: Rollenänderung</title>
+  <style>
+    body { margin: 0; padding: 0; background: #F0F2F5; font-family: Arial, Helvetica, sans-serif; }
+    .preview-bar { background: #1F4FBF; color: #fff; padding: 10px 24px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .preview-bar strong { font-size: 13px; }
+    .email-wrap { max-width: 620px; margin: 32px auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+    .email-header { background: #1F4FBF; padding: 24px 32px; }
+    .email-header-title { color: #fff; font-size: 20px; font-weight: bold; margin-top: 16px; }
+    .email-header-sub { color: rgba(255,255,255,.8); font-size: 13px; margin-top: 4px; }
+    .email-body { padding: 32px; }
+    .email-body p { font-size: 14px; line-height: 1.7; color: #222; margin: 0 0 16px; }
+    .email-detail-box { background: #F7F8FA; border: 1px solid #D9DDE3; border-radius: 8px; padding: 20px; margin: 20px 0; }
+    .email-detail-row { display: flex; gap: 12px; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #EEF0F4; }
+    .email-detail-row:last-child { border-bottom: none; }
+    .email-detail-label { min-width: 160px; color: #5C6370; }
+    .email-detail-value { color: #111318; font-weight: 500; }
+    .role-change { display: flex; align-items: center; gap: 12px; background: #F0F7FF; border-radius: 8px; padding: 16px 20px; margin: 16px 0; }
+    .role-old { padding: 6px 14px; background: #EEF0F4; border-radius: 999px; font-size: 13px; font-weight: bold; color: #5C6370; }
+    .role-arrow { font-size: 18px; color: #1F4FBF; }
+    .role-new { padding: 6px 14px; background: #1F4FBF; border-radius: 999px; font-size: 13px; font-weight: bold; color: #fff; }
+    .info-box { background: #E7EEFB; border-radius: 8px; padding: 14px 18px; font-size: 13px; margin: 16px 0; line-height: 1.6; }
+    .email-cta { display: inline-block; margin: 8px 0 20px; background: #1F4FBF; color: #fff; text-decoration: none; padding: 12px 24px; border-radius: 6px; font-size: 14px; font-weight: bold; }
+    .email-footer { border-top: 1px solid #EEF0F4; padding: 20px 32px; font-size: 11px; color: #888; line-height: 1.6; }
+    .email-footer a { color: #1F4FBF; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<div class="preview-bar">
+  <div><strong>Mail-Vorschau</strong> — Event: Rollenänderung</div>
+  <div>Trigger: Administrator · Empfänger: betroffener User + Admin-Log</div>
+</div>
+
+<div class="email-wrap">
+  <div class="email-header">
+    <div style="color:#fff;font-size:18px;font-weight:800;letter-spacing:.02em;">TRAININGS BW</div>
+    <div class="email-header-title">Ihre Zugriffsrechte wurden geändert</div>
+    <div class="email-header-sub">Sicherheitsbenachrichtigung — bitte prüfen</div>
+  </div>
+
+  <div class="email-body">
+    <p>Sehr geehrter Herr Klebinger,</p>
+    <p>Ihre Zugriffsrechte im Informationsportal Trainings BW wurden von einem Administrator geändert. Bitte prüfen Sie die Änderung und wenden Sie sich an den Support, falls Sie diese Änderung nicht erwartet haben.</p>
+
+    <div class="role-change">
+      <span class="role-old">Teilnehmer (LMS)</span>
+      <span class="role-arrow">→</span>
+      <span class="role-new">Dozent</span>
+    </div>
+
+    <div class="email-detail-box">
+      <div class="email-detail-row">
+        <span class="email-detail-label">Betroffener Account</span>
+        <span class="email-detail-value">t.klebinger@gddc-sh.de</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Vorherige Rolle</span>
+        <span class="email-detail-value">Teilnehmer (LMS-Zugang)</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Neue Rolle</span>
+        <span class="email-detail-value">Dozent (Portal + LMS)</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Geändert am</span>
+        <span class="email-detail-value">08.04.2026 · 14:00 Uhr</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Geändert von</span>
+        <span class="email-detail-value">M. Brandt (Administrator, GDDC)</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">IP-Adresse (anon.)</span>
+        <span class="email-detail-value">93.xxx.xxx.12 (DE)</span>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>Was ändert sich für Sie?</strong><br>
+      Als Dozent haben Sie nun Zugriff auf Gruppenmanagement, Teilnehmerfortschritte, Seminarunterlagen und das Informationsportal. Ihr Passwort bleibt unverändert.
+    </div>
+
+    <a href="https://bw-portal.gddc-sh.de/portal/dashboard.html" class="email-cta">Zum Portal anmelden →</a>
+
+    <p style="font-size:13px;color:#5C6370;">Falls Sie diese Änderung nicht erwartet haben, kontaktieren Sie sofort: <a href="mailto:support@gddc-sh.de" style="color:#1F4FBF;">support@gddc-sh.de</a></p>
+  </div>
+
+  <div class="email-footer">
+    <strong>Trainings BW · German Dynamic Drone Center GmbH</strong><br>
+    Verantwortlicher: GDDC GmbH, Kiel · Datenschutzkontakt: <a href="mailto:datenschutz@gddc-sh.de">datenschutz@gddc-sh.de</a><br>
+    Diese E-Mail wird automatisch versendet. Bitte antworten Sie nicht auf diese Nachricht.<br>
+    Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. Sicherheits-Mails sind nicht deaktivierbar.<br>
+    <a href="#">Datenschutzerklärung</a> · <a href="#">Impressum</a> · <a href="#">Portal-Login</a>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STS-01 Praxis v3 — Feinkonzept — Trainings BW</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <link rel="stylesheet" href="../shared/layout.css">
+  <link rel="stylesheet" href="../shared/components.css">
+</head>
+<body data-portal="portal" data-page="feinkonzepte-kanban" data-role="Projektleitung GDDC" data-initials="MB">
+<script src="../shared/shell.js"></script>
+<main class="bw-content">
+      <nav class="bw-breadcrumb"><a href="dashboard.html">Dashboard</a><span class="bw-breadcrumb-sep">/</span><a href="feinkonzepte-kanban.html">Feinkonzepte</a><span class="bw-breadcrumb-sep">/</span><span>STS-01 Praxis v3</span></nav>
+
+      <div class="bw-page-header">
+        <div class="bw-page-header-row">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <span class="bw-badge bw-badge-geprueft">Geprüft</span>
+              <span style="font-size:13px;font-family:var(--gddc-font-mono);color:var(--bw-text-muted);">Version 3.0</span>
+            </div>
+            <h1>STS-01 Praxis v3 — Bodentraining EFKW</h1>
+            <p>Eingereicht von Anna Musterfrau · 08.04.2026</p>
+          </div>
+          <!-- Status-Aktions-Buttons (je nach Rolle) -->
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="bw-btn bw-btn-ghost bw-btn-sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+              Ändern (Bw-Prüfer)
+            </button>
+            <button class="bw-btn bw-btn-success bw-btn-sm" onclick="alert('Demo: Freigabe erteilt — Mail wird versandt.')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Freigabe erteilen
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bw-grid-2" style="margin-bottom:32px;">
+        <!-- Beschreibung -->
+        <div class="bw-card">
+          <div class="bw-card-header"><div class="bw-card-title">Beschreibung</div></div>
+          <p style="font-size:14px;line-height:1.6;margin-bottom:16px;">Überarbeitung des Praxis-Feinkonzepts für STS-01 mit Anpassung des Bodentrainings am Einheitsflugsicherheitskontrollwerk (EFKW). Neue Checklisten für Vor-/Nachflugkontrolle, aktualisierte Sicherheitsunterweisung gemäß LuftVO 2024 §21g.</p>
+          <div style="display:grid;grid-template-columns:130px 1fr;gap:8px 16px;font-size:13px;">
+            <span style="color:var(--bw-text-muted);">Kategorie</span><span>STS-01 Praxis</span>
+            <span style="color:var(--bw-text-muted);">Erstellt</span><span style="font-family:var(--gddc-font-mono);font-size:12px;">15.03.2026</span>
+            <span style="color:var(--bw-text-muted);">Letzte Änderung</span><span style="font-family:var(--gddc-font-mono);font-size:12px;">08.04.2026</span>
+            <span style="color:var(--bw-text-muted);">Bearbeiter</span><span>Anna Musterfrau</span>
+            <span style="color:var(--bw-text-muted);">Referenz</span><span style="font-family:var(--gddc-font-mono);font-size:12px;">FK-2026-003</span>
+          </div>
+        </div>
+
+        <!-- Mail-Trigger-Info -->
+        <div class="bw-card">
+          <div class="bw-card-header"><div class="bw-card-title">Mail-Trigger dieses Konzepts</div></div>
+          <ul class="bw-timeline">
+            <li class="bw-timeline-item">
+              <div class="bw-timeline-dot accent"></div>
+              <div class="bw-timeline-time">08.04.2026 · 09:14</div>
+              <div class="bw-timeline-text">[Trainings BW] Feinkonzept geprüft: STS-01 Praxis v3 → PL GDDC</div>
+            </li>
+            <li class="bw-timeline-item">
+              <div class="bw-timeline-dot" style="background:var(--status-geaendert);"></div>
+              <div class="bw-timeline-time">02.04.2026 · 14:22</div>
+              <div class="bw-timeline-text">[Trainings BW] Feinkonzept geändert: STS-01 Praxis v3 → Prüfer Bw</div>
+            </li>
+            <li class="bw-timeline-item">
+              <div class="bw-timeline-dot" style="background:var(--status-neu);"></div>
+              <div class="bw-timeline-time">15.03.2026 · 11:05</div>
+              <div class="bw-timeline-text">[Trainings BW] Neues Feinkonzept: STS-01 Praxis v3 → Prüfer Bw</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Versionshistorie -->
+      <section class="bw-section">
+        <h2 style="font-size:15px;font-weight:560;margin-bottom:16px;">Versionshistorie</h2>
+        <div class="bw-table-wrap">
+          <table class="bw-table">
+            <thead>
+              <tr><th>Version</th><th>Datum</th><th>Status</th><th>Bearbeiter</th><th>Änderung</th></tr>
+            </thead>
+            <tbody>
+              <tr><td style="font-family:var(--gddc-font-mono);">v3.0</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">08.04.2026</td><td><span class="bw-badge bw-badge-geprueft">Geprüft</span></td><td>A. Musterfrau</td><td style="font-size:13px;">Kommentare BAIUDBw eingearbeitet, Checkliste aktualisiert</td></tr>
+              <tr><td style="font-family:var(--gddc-font-mono);">v2.0</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">02.04.2026</td><td><span class="bw-badge bw-badge-geaendert">Geändert</span></td><td>A. Musterfrau</td><td style="font-size:13px;">Abschnitt 3 überarbeitet nach Rückmeldung</td></tr>
+              <tr><td style="font-family:var(--gddc-font-mono);">v1.0</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">15.03.2026</td><td><span class="bw-badge bw-badge-neu">Neu</span></td><td>A. Musterfrau</td><td style="font-size:13px;">Ersteinreichung</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Kommentar-Thread -->
+      <section class="bw-section">
+        <h2 style="font-size:15px;font-weight:560;margin-bottom:16px;">Kommentare</h2>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px;">
+          <div style="background:var(--bw-surface);border:1px solid var(--bw-border);border-radius:12px;padding:14px 16px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+              <div style="width:28px;height:28px;background:var(--bw-accent-soft);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--bw-accent);">BW</div>
+              <span style="font-size:13px;font-weight:540;">Bw-Prüfer (Auftraggeber)</span>
+              <span style="font-size:11px;color:var(--bw-text-muted);margin-left:auto;">08.04.2026 · 08:50</span>
+            </div>
+            <p style="font-size:13px;color:var(--bw-text);line-height:1.5;">Abschnitt 4 (Sicherheitsabstände) bitte nach DIN VDE 0105 überarbeiten. Sonst gut.</p>
+          </div>
+          <div style="background:var(--bw-surface);border:1px solid var(--bw-border);border-radius:12px;padding:14px 16px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+              <div style="width:28px;height:28px;background:var(--status-geprueft-soft);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--status-geprueft);">AM</div>
+              <span style="font-size:13px;font-weight:540;">Anna Musterfrau (GDDC PL)</span>
+              <span style="font-size:11px;color:var(--bw-text-muted);margin-left:auto;">08.04.2026 · 09:12</span>
+            </div>
+            <p style="font-size:13px;color:var(--bw-text);line-height:1.5;">Danke — Abschnitt 4 wurde in v3.0 aktualisiert. DIN VDE Referenz ergänzt.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-end;">
+          <textarea class="bw-textarea" placeholder="Kommentar hinzufügen…" style="flex:1;min-height:64px;"></textarea>
+          <button class="bw-btn bw-btn-primary bw-btn-sm" style="align-self:flex-end;">Senden</button>
+        </div>
+      </section>
+
+    </main>
+<script src="../shared/shell-end.js"></script>
+<script src="../shared/nav.js"></script>
+</body>
+</html>

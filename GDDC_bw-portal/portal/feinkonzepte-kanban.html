@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feinkonzepte — Trainings BW</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <link rel="stylesheet" href="../shared/layout.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <!--
+    BESCHREIBUNG (§8 CLAUDE.md)
+    Zweck: 4-Status-Workflow für Feinkonzepte mit Versionshistorie und automatischem Mailversand.
+    Anforderung: Anlage D zur LB, A 1.1.1.7 Muss-Feature §4.1 Abs. 2.
+    Rollen: PL GDDC (einreichen, ändern), Bw-Prüfer (prüfen, freigeben), Bw-Beobachter (nur Lesen), Auditor (Lesen).
+    Kernfunktionen: Kanban-Board Neu/Geändert/Geprüft/Freigabe, Statuswechsel per Button, Versionshistorie, Kommentare.
+    DSGVO: Keine personenbezogenen Daten, Audit-Trail für Freigaben.
+    Mail-Trigger: Je Statuswechsel eine automatische Benachrichtigung an relevante Stakeholder.
+  -->
+</head>
+<body data-portal="portal" data-page="feinkonzepte-kanban" data-role="Projektleitung GDDC" data-initials="MB">
+<script src="../shared/shell.js"></script>
+<main class="bw-content">
+      <nav class="bw-breadcrumb"><a href="dashboard.html">Dashboard</a><span class="bw-breadcrumb-sep">/</span><span>Feinkonzepte</span></nav>
+
+      <div class="bw-page-header">
+        <div class="bw-page-header-row">
+          <div>
+            <h1>Feinkonzepte</h1>
+            <p>4-Status-Workflow: Neu → Geändert → Geprüft → Freigabe · 8 Konzepte aktiv</p>
+          </div>
+          <button class="bw-btn bw-btn-primary bw-btn-sm" data-modal-open="modal-neues-konzept">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            Neues Feinkonzept
+          </button>
+        </div>
+      </div>
+
+      <!-- Workflow-Erklärung -->
+      <div class="bw-alert bw-alert-info" style="margin-bottom:24px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <div>Jeder Statuswechsel löst automatisch eine E-Mail aus. <strong>Freigabe</strong> und <strong>Geprüft</strong> sind Pflicht-Mails ohne Opt-out.</div>
+      </div>
+
+      <!-- Kanban Board -->
+      <div class="bw-kanban">
+
+        <!-- Spalte: Neu -->
+        <div class="bw-kanban-col">
+          <div class="bw-kanban-col-header">
+            <div class="bw-kanban-col-title" style="color:var(--status-neu);">
+              <span style="width:8px;height:8px;border-radius:50%;background:var(--status-neu);display:inline-block;"></span>
+              Neu
+            </div>
+            <span class="bw-kanban-count">2</span>
+          </div>
+          <div class="bw-kanban-body">
+            <a href="feinkonzept-detail.html" class="bw-kanban-card" style="text-decoration:none;">
+              <div class="bw-kanban-card-title">STS-01 Grundlagen Theorie — Überarbeitung</div>
+              <div class="bw-kanban-card-meta">
+                <span class="bw-badge bw-badge-neu">v1.0</span>
+                <span>08.04.2026</span>
+                <span>M. Beispiel</span>
+              </div>
+            </a>
+            <a href="feinkonzept-detail.html" class="bw-kanban-card" style="text-decoration:none;">
+              <div class="bw-kanban-card-title">A2 Kompakt — Neue Prüfungsaufgaben 2026</div>
+              <div class="bw-kanban-card-meta">
+                <span class="bw-badge bw-badge-neu">v1.0</span>
+                <span>07.04.2026</span>
+                <span>A. Musterfrau</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Spalte: Geändert -->
+        <div class="bw-kanban-col">
+          <div class="bw-kanban-col-header">
+            <div class="bw-kanban-col-title" style="color:var(--status-geaendert);">
+              <span style="width:8px;height:8px;border-radius:50%;background:var(--status-geaendert);display:inline-block;"></span>
+              Geändert
+            </div>
+            <span class="bw-kanban-count">1</span>
+          </div>
+          <div class="bw-kanban-body">
+            <a href="feinkonzept-detail.html" class="bw-kanban-card" style="text-decoration:none;">
+              <div class="bw-kanban-card-title">STS-02 Praxisausbildung — Änderung Zeitplan</div>
+              <div class="bw-kanban-card-meta">
+                <span class="bw-badge bw-badge-geaendert">v2.1</span>
+                <span>05.04.2026</span>
+                <span>T. Beispiel</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Spalte: Geprüft -->
+        <div class="bw-kanban-col">
+          <div class="bw-kanban-col-header">
+            <div class="bw-kanban-col-title" style="color:var(--status-geprueft);">
+              <span style="width:8px;height:8px;border-radius:50%;background:var(--status-geprueft);display:inline-block;"></span>
+              Geprüft
+            </div>
+            <span class="bw-kanban-count">1</span>
+          </div>
+          <div class="bw-kanban-body">
+            <a href="feinkonzept-detail.html" class="bw-kanban-card" style="text-decoration:none;">
+              <div class="bw-kanban-card-title">STS-01 Praxis v3 — Bodentraining EFKW</div>
+              <div class="bw-kanban-card-meta">
+                <span class="bw-badge bw-badge-geprueft">v3.0</span>
+                <span>08.04.2026</span>
+                <span>A. Musterfrau</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Spalte: Freigabe -->
+        <div class="bw-kanban-col">
+          <div class="bw-kanban-col-header">
+            <div class="bw-kanban-col-title" style="color:var(--status-freigabe);">
+              <span style="width:8px;height:8px;border-radius:50%;background:var(--status-freigabe);display:inline-block;"></span>
+              Freigegeben
+            </div>
+            <span class="bw-kanban-count">4</span>
+          </div>
+          <div class="bw-kanban-body">
+            <a href="feinkonzept-detail.html" class="bw-kanban-card" style="text-decoration:none;">
+              <div class="bw-kanban-card-title">C0–C1 Klassen: Regulatorik 2025</div>
+              <div class="bw-kanban-card-meta">
+                <span class="bw-badge bw-badge-freigabe">v2.0</span>
+                <span>15.03.2026</span>
+              </div>
+            </a>
+            <a href="feinkonzept-detail.html" class="bw-kanban-card" style="text-decoration:none;">
+              <div class="bw-kanban-card-title">STS-01 Theorie Gesamtkonzept</div>
+              <div class="bw-kanban-card-meta">
+                <span class="bw-badge bw-badge-freigabe">v4.1</span>
+                <span>01.02.2026</span>
+              </div>
+            </a>
+            <a href="feinkonzept-detail.html" class="bw-kanban-card" style="text-decoration:none;">
+              <div class="bw-kanban-card-title">Sicherheitsunterweisung UAS Klasse</div>
+              <div class="bw-kanban-card-meta">
+                <span class="bw-badge bw-badge-freigabe">v1.3</span>
+                <span>10.01.2026</span>
+              </div>
+            </a>
+            <a href="feinkonzept-detail.html" class="bw-kanban-card" style="text-decoration:none;">
+              <div class="bw-kanban-card-title">DSGVO-Hinweise im Kursbetrieb</div>
+              <div class="bw-kanban-card-meta">
+                <span class="bw-badge bw-badge-freigabe">v1.0</span>
+                <span>05.12.2025</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- /kanban -->
+
+    </main>
+<script src="../shared/shell-end.js"></script>
+
+<!-- Modal: Neues Feinkonzept -->
+<div class="bw-modal-overlay hidden" id="modal-neues-konzept">
+  <div class="bw-modal">
+    <div class="bw-modal-header">
+      <div class="bw-modal-title">Neues Feinkonzept einreichen</div>
+      <button class="bw-icon-btn" data-modal-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+    </div>
+    <div class="bw-modal-body">
+      <div class="bw-form-group">
+        <label class="bw-label bw-label-required">Titel</label>
+        <input type="text" class="bw-input" placeholder="z.B. STS-01 Praxis — Überarbeitung 2026">
+      </div>
+      <div class="bw-form-group">
+        <label class="bw-label bw-label-required">Kurs / Kategorie</label>
+        <div class="bw-select-wrap"><select class="bw-select" style="padding-right:28px;"><option>STS-01</option><option>STS-02</option><option>A2</option><option>C0–C4</option><option>Sonstiges</option></select></div>
+      </div>
+      <div class="bw-form-group">
+        <label class="bw-label">Beschreibung</label>
+        <textarea class="bw-textarea" placeholder="Kurzbeschreibung der Änderungen oder des neuen Konzepts…"></textarea>
+      </div>
+      <div class="bw-alert bw-alert-info">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <div style="font-size:12px;">Nach dem Einreichen wird <em>"[Trainings BW] Neues Feinkonzept: {Titel}"</em> an Bw-Prüfer versandt.</div>
+      </div>
+    </div>
+    <div class="bw-modal-footer">
+      <button class="bw-btn bw-btn-ghost" data-modal-close>Abbrechen</button>
+      <a href="feinkonzept-detail.html" class="bw-btn bw-btn-primary">Einreichen</a>
+    </div>
+  </div>
+</div>
+
+<script src="../shared/nav.js"></script>
+</body>
+</html>

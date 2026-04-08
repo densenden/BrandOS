@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mail-Vorschau: Feinkonzept Neu</title>
+  <style>
+    body { margin: 0; padding: 0; background: #F0F2F5; font-family: Arial, Helvetica, sans-serif; }
+    .preview-bar { background: #1F4FBF; color: #fff; padding: 10px 24px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .preview-bar strong { font-size: 13px; }
+    .email-wrap { max-width: 620px; margin: 32px auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+    .email-header { background: #1F4FBF; padding: 24px 32px; }
+    .email-header-title { color: #fff; font-size: 20px; font-weight: bold; margin-top: 16px; }
+    .email-header-sub { color: rgba(255,255,255,.8); font-size: 13px; margin-top: 4px; }
+    .email-body { padding: 32px; }
+    .email-body p { font-size: 14px; line-height: 1.7; color: #222; margin: 0 0 16px; }
+    .email-detail-box { background: #F7F8FA; border: 1px solid #D9DDE3; border-radius: 8px; padding: 20px; margin: 20px 0; }
+    .email-detail-row { display: flex; gap: 12px; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #EEF0F4; }
+    .email-detail-row:last-child { border-bottom: none; }
+    .email-detail-label { min-width: 160px; color: #5C6370; }
+    .email-detail-value { color: #111318; font-weight: 500; }
+    .status-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: bold; background: #E7EEFB; color: #1F4FBF; }
+    .workflow-steps { display: flex; gap: 0; margin: 20px 0; }
+    .wf-step { flex: 1; text-align: center; padding: 10px 4px; font-size: 11px; font-weight: bold; }
+    .wf-step.active { background: #1F4FBF; color: #fff; }
+    .wf-step.done { background: #E7EEFB; color: #1F4FBF; }
+    .wf-step.pending { background: #F7F8FA; color: #aaa; }
+    .email-cta { display: inline-block; margin: 8px 0 20px; background: #1F4FBF; color: #fff; text-decoration: none; padding: 12px 24px; border-radius: 6px; font-size: 14px; font-weight: bold; }
+    .email-footer { border-top: 1px solid #EEF0F4; padding: 20px 32px; font-size: 11px; color: #888; line-height: 1.6; }
+    .email-footer a { color: #1F4FBF; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<div class="preview-bar">
+  <div><strong>Mail-Vorschau</strong> — Event: Feinkonzept "Neu" eingereicht</div>
+  <div>Trigger: PL GDDC · Empfänger: Prüfer Bw</div>
+</div>
+
+<div class="email-wrap">
+  <div class="email-header">
+    <div style="color:#fff;font-size:18px;font-weight:800;letter-spacing:.02em;">TRAININGS BW</div>
+    <div class="email-header-title">Neues Feinkonzept: STS-02 BVLOS-Grundlagen</div>
+    <div class="email-header-sub">Feinkonzept-Workflow — Status: Neu</div>
+  </div>
+
+  <div class="email-body">
+    <p>Sehr geehrte Damen und Herren,</p>
+    <p>die Projektleitung GDDC hat ein neues Feinkonzept zur Prüfung eingereicht. Bitte sichten Sie das Konzept und geben Sie ggf. Ihr Feedback im Portal.</p>
+
+    <div class="workflow-steps">
+      <div class="wf-step active">1. NEU</div>
+      <div class="wf-step pending">2. GEÄNDERT</div>
+      <div class="wf-step pending">3. GEPRÜFT</div>
+      <div class="wf-step pending">4. FREIGABE</div>
+    </div>
+
+    <div class="email-detail-box">
+      <div class="email-detail-row">
+        <span class="email-detail-label">Titel</span>
+        <span class="email-detail-value">Feinkonzept STS-02 Theorie — Modul 1: BVLOS-Grundlagen</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Kurs</span>
+        <span class="email-detail-value">STS-02</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Version</span>
+        <span class="email-detail-value">0.3 (Ersteinreichung)</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Status</span>
+        <span class="email-detail-value"><span class="status-badge">Neu</span></span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Eingereicht am</span>
+        <span class="email-detail-value">08.04.2026 · 11:00 Uhr</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Eingereicht von</span>
+        <span class="email-detail-value">M. Brandt (Projektleitung GDDC)</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Geplante Dauer</span>
+        <span class="email-detail-value">3 Unterrichtseinheiten</span>
+      </div>
+    </div>
+
+    <p>Bitte prüfen Sie das Konzept und hinterlassen Sie ggf. Kommentare direkt im Portal. Sobald Sie die Prüfung abschließen, sendet das System automatisch eine Benachrichtigung an die Projektleitung GDDC.</p>
+
+    <a href="https://bw-portal.gddc-sh.de/portal/feinkonzept-detail.html?id=FK-2026-004" class="email-cta">Feinkonzept prüfen →</a>
+  </div>
+
+  <div class="email-footer">
+    <strong>Trainings BW · German Dynamic Drone Center GmbH</strong><br>
+    Verantwortlicher: GDDC GmbH, Kiel · Datenschutzkontakt: <a href="mailto:datenschutz@gddc-sh.de">datenschutz@gddc-sh.de</a><br>
+    Diese E-Mail wird automatisch versendet. Bitte antworten Sie nicht auf diese Nachricht.<br>
+    Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. Feinkonzept-Workflow-Mails sind Pflichtbenachrichtigungen.<br>
+    <a href="#">Datenschutzerklärung</a> · <a href="#">Impressum</a> · <a href="#">Portal-Login</a>
+  </div>
+</div>
+
+</body>
+</html>

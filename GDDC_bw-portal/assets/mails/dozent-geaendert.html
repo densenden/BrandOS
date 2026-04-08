@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mail-Vorschau: Dozent geändert</title>
+  <style>
+    body { margin: 0; padding: 0; background: #F0F2F5; font-family: Arial, Helvetica, sans-serif; }
+    .preview-bar { background: #B26A00; color: #fff; padding: 10px 24px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .preview-bar strong { font-size: 13px; }
+    .email-wrap { max-width: 620px; margin: 32px auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+    .email-header { background: #1F4FBF; padding: 24px 32px; }
+    .email-header-title { color: #fff; font-size: 20px; font-weight: bold; margin-top: 16px; }
+    .email-header-sub { color: rgba(255,255,255,.8); font-size: 13px; margin-top: 4px; }
+    .email-body { padding: 32px; }
+    .email-body p { font-size: 14px; line-height: 1.7; color: #222; margin: 0 0 16px; }
+    .email-detail-box { background: #F7F8FA; border: 1px solid #D9DDE3; border-radius: 8px; padding: 20px; margin: 20px 0; }
+    .email-detail-row { display: flex; gap: 12px; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #EEF0F4; }
+    .email-detail-row:last-child { border-bottom: none; }
+    .email-detail-label { min-width: 160px; color: #5C6370; }
+    .email-detail-value { color: #111318; font-weight: 500; }
+    .change-row { background: #FFF4E0; border-left: 3px solid #B26A00; padding: 8px 12px; margin: 4px 0; border-radius: 0 4px 4px 0; font-size: 13px; }
+    .change-old { color: #888; text-decoration: line-through; }
+    .change-new { color: #111318; font-weight: 500; }
+    .email-cta { display: inline-block; margin: 8px 0 20px; background: #1F4FBF; color: #fff; text-decoration: none; padding: 12px 24px; border-radius: 6px; font-size: 14px; font-weight: bold; }
+    .email-footer { border-top: 1px solid #EEF0F4; padding: 20px 32px; font-size: 11px; color: #888; line-height: 1.6; }
+    .email-footer a { color: #1F4FBF; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<div class="preview-bar">
+  <div><strong>Mail-Vorschau</strong> — Event: Dozent geändert</div>
+  <div>Trigger: Admin / PL / Dozent selbst · Empfänger: BAIUDBw</div>
+</div>
+
+<div class="email-wrap">
+  <div class="email-header">
+    <div style="color:#fff;font-size:18px;font-weight:800;letter-spacing:.02em;">TRAININGS BW</div>
+    <div class="email-header-title">Dozent geändert: Sandra Breitmoser</div>
+    <div class="email-header-sub">Informationsportal — automatische Benachrichtigung</div>
+  </div>
+
+  <div class="email-body">
+    <p>Sehr geehrte Damen und Herren,</p>
+    <p>im Informationsportal Trainings BW wurden Stammdaten einer Dozentin geändert. Die vollständige Änderungshistorie ist im Portal einsehbar.</p>
+
+    <div class="email-detail-box">
+      <div class="email-detail-row">
+        <span class="email-detail-label">Dozent</span>
+        <span class="email-detail-value">Sandra Breitmoser (DOZ-002)</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Geändert am</span>
+        <span class="email-detail-value">08.04.2026 · 10:15 Uhr</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Geändert von</span>
+        <span class="email-detail-value">M. Brandt (Administrator, GDDC)</span>
+      </div>
+    </div>
+
+    <p><strong>Geänderte Felder:</strong></p>
+
+    <div class="change-row">
+      <div style="font-size:11px;color:#B26A00;font-weight:700;margin-bottom:4px;">TELEFON</div>
+      <span class="change-old">+49 431 88712-19</span>&nbsp;→&nbsp;<span class="change-new">+49 431 88712-12</span>
+    </div>
+    <div class="change-row">
+      <div style="font-size:11px;color:#B26A00;font-weight:700;margin-bottom:4px;">NOTIZ</div>
+      <span class="change-old">Spezialisierung A2.</span>&nbsp;→&nbsp;<span class="change-new">Spezialisierung A2. LufABw-Verlängerung in Bearbeitung.</span>
+    </div>
+
+    <br>
+    <a href="https://bw-portal.gddc-sh.de/portal/dozenten-detail.html?id=DOZ-002" class="email-cta">Änderung im Portal ansehen →</a>
+
+    <p style="font-size:13px;color:#5C6370;">Dieser Deep-Link führt zur Detailansicht des Dozenten-Profils. Ein gültiger Login ist erforderlich.</p>
+  </div>
+
+  <div class="email-footer">
+    <strong>Trainings BW · German Dynamic Drone Center GmbH</strong><br>
+    Verantwortlicher: GDDC GmbH, Kiel · Datenschutzkontakt: <a href="mailto:datenschutz@gddc-sh.de">datenschutz@gddc-sh.de</a><br>
+    Diese E-Mail wird automatisch versendet. Bitte antworten Sie nicht auf diese Nachricht.<br>
+    Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. Pflichtbenachrichtigung — nicht deaktivierbar.<br>
+    <a href="#">Datenschutzerklärung</a> · <a href="#">Impressum</a> · <a href="#">Portal-Login</a>
+  </div>
+</div>
+
+</body>
+</html>

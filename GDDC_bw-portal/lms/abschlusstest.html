@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abschlusstest STS-01 — Trainings BW</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <link rel="stylesheet" href="../shared/layout.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <style>
+    .quiz-card { background: var(--bw-bg); border: 1px solid var(--bw-border); border-radius: var(--bw-card-radius); overflow: hidden; max-width: 720px; }
+    .quiz-progress-bar { height: 4px; background: var(--bw-surface-2); }
+    .quiz-progress-fill { height: 100%; background: var(--bw-accent); transition: width 300ms; }
+    .quiz-header { padding: 20px 28px; border-bottom: 1px solid var(--bw-border); display: flex; align-items: center; gap: 12px; }
+    .quiz-body { padding: 28px; }
+    .quiz-question { font-size: 17px; font-weight: 520; line-height: 1.5; margin-bottom: 24px; }
+    .quiz-option { display: flex; align-items: flex-start; gap: 12px; padding: 13px 16px; border: 1.5px solid var(--bw-border); border-radius: 8px; margin-bottom: 10px; cursor: pointer; transition: border-color 150ms, background 150ms; font-size: 14px; }
+    .quiz-option:hover:not(.locked) { border-color: var(--bw-accent); background: var(--bw-accent-soft); }
+    .quiz-option.selected { border-color: var(--bw-accent); background: var(--bw-accent-soft); }
+    .quiz-option.correct { border-color: var(--bw-success); background: #E6F7ED; }
+    .quiz-option.wrong { border-color: var(--bw-danger); background: #FEE9E8; }
+    .quiz-option.locked { cursor: default; }
+    .quiz-radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--bw-border); flex-shrink: 0; margin-top: 1px; }
+    .quiz-option.selected .quiz-radio { border-color: var(--bw-accent); background: var(--bw-accent); }
+    .quiz-option.correct .quiz-radio { border-color: var(--bw-success); background: var(--bw-success); }
+    .quiz-option.wrong .quiz-radio { border-color: var(--bw-danger); background: var(--bw-danger); }
+    .quiz-feedback { padding: 12px 16px; border-radius: 8px; font-size: 14px; line-height: 1.5; margin-top: 4px; }
+    .quiz-feedback.correct { background: #E6F7ED; color: var(--bw-success); border: 1px solid #a8d5b5; }
+    .quiz-feedback.wrong { background: #FEE9E8; color: var(--bw-danger); border: 1px solid #f5b8b5; }
+    .quiz-footer { padding: 16px 28px; border-top: 1px solid var(--bw-border); display: flex; justify-content: space-between; align-items: center; }
+    .quiz-result { text-align: center; padding: 48px 28px; }
+    .quiz-score-ring { width: 120px; height: 120px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+    .cert-preview { background: linear-gradient(135deg, #E7EEFB 0%, #F7F8FA 100%); border: 2px solid var(--bw-accent); border-radius: 16px; padding: 28px; max-width: 480px; margin: 0 auto 24px; text-align: center; }
+  </style>
+</head>
+<body data-portal="lms" data-page="kurskatalog" data-role="Teilnehmer" data-initials="MM">
+<script src="../shared/shell.js"></script>
+<main class="bw-content">
+  <nav class="bw-breadcrumb"><a href="teilnehmer-dashboard.html">Dashboard</a><span class="bw-breadcrumb-sep">/</span><a href="kurs-ansicht.html">STS-01 Theorie</a><span class="bw-breadcrumb-sep">/</span><span>Abschlusstest</span></nav>
+
+  <!-- LBA-Hinweis Pflicht (§11 CLAUDE.md) -->
+  <div class="bw-alert bw-alert-lba" style="margin-bottom:20px;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+    <div><strong>Wichtiger Hinweis:</strong> Dieser Test prüft Ihre Kenntnisse zur STS-01-Ausbildung im Kontext dieser Lernplattform. Er ersetzt <strong>nicht</strong> die behördliche A2-Prüfung des Luftfahrt-Bundesamtes (LBA). Die behördliche Prüfung erfolgt ausschließlich über das LBA-eigene Prüfungssystem. <a href="a2-pruefung-lba-hinweis.html" style="color:inherit;text-decoration:underline;">Mehr zur A2-LBA-Prüfung</a></div>
+  </div>
+
+  <div class="bw-page-header" style="margin-bottom:24px;">
+    <div class="bw-page-header-row">
+      <div>
+        <h1>Abschlusstest: STS-01 Theorie</h1>
+        <p>8 Fragen · Mindestquote: 75 % · Bei Bestehen: Teilnahme-Zertifikat</p>
+      </div>
+      <span class="bw-badge bw-badge-warning">Bewerteter Test</span>
+    </div>
+  </div>
+
+  <div class="quiz-card" id="quiz">
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qprogress" style="width:12.5%;"></div></div>
+    <div class="quiz-header">
+      <span style="font-size:12px;color:var(--bw-text-muted);" id="qnum">Frage 1 von 8</span>
+      <span class="bw-badge bw-badge-warning" style="margin-left:auto;">Bewerteter Test</span>
+    </div>
+    <div class="quiz-body" id="qbody"></div>
+    <div class="quiz-footer">
+      <button class="bw-btn bw-btn-ghost bw-btn-sm" id="q-prev" onclick="prevQ()" style="visibility:hidden;">Zurück</button>
+      <span id="qfooter-info" style="font-size:13px;color:var(--bw-text-muted);"></span>
+      <button class="bw-btn bw-btn-primary bw-btn-sm" id="q-next" onclick="nextQ()" disabled>Weiter</button>
+    </div>
+  </div>
+
+  <div class="quiz-card" id="quiz-result" style="display:none;max-width:720px;">
+    <div class="quiz-result">
+      <div class="quiz-score-ring" id="score-ring" style="border: 8px solid var(--bw-success);">
+        <div style="font-size:32px;font-weight:600;" id="score-val"></div>
+      </div>
+      <h2 id="score-title" style="font-size:22px;font-weight:560;margin-bottom:8px;"></h2>
+      <p id="score-sub" style="font-size:14px;color:var(--bw-text-muted);margin-bottom:24px;"></p>
+      <div id="cert-area" style="display:none;">
+        <div class="cert-preview">
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--bw-accent);margin-bottom:8px;">Teilnahme-Zertifikat</div>
+          <div style="font-size:20px;font-weight:560;margin-bottom:6px;">Max Mustermann</div>
+          <div style="font-size:14px;color:var(--bw-text-muted);margin-bottom:12px;">hat den Kurs <strong>STS-01 Theorie</strong> erfolgreich abgeschlossen</div>
+          <div style="font-size:12px;font-family:var(--gddc-font-mono);color:var(--bw-text-muted);">Datum: 08.04.2026 · GDDC GmbH, Kiel</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <button class="bw-btn bw-btn-ghost" onclick="restartQuiz()">Wiederholen</button>
+        <a href="zertifikate.html" class="bw-btn bw-btn-outline" id="cert-btn" style="display:none;">Zertifikat herunterladen</a>
+        <a href="kurskatalog.html" class="bw-btn bw-btn-primary">Zurück zum Katalog</a>
+      </div>
+    </div>
+  </div>
+
+</main>
+<script src="../shared/shell-end.js"></script>
+<script src="../shared/nav.js"></script>
+<script>
+var questions = [
+  { q: 'Welches Dokument regelt den Betrieb von zivilen Drohnen in der EU einheitlich?', opts: ['SERA-Regulation', 'EU-VO 2019/947', 'ICAO Annex 2', 'Berliner Erklärung 2016'], correct: 1, ex: 'Die EU-Durchführungsverordnung 2019/947 regelt Betrieb und Zulassung unbemannter Luftfahrtsysteme (UAS) EU-weit.' },
+  { q: 'Welche Mindestgröße hat das Führzeugnis (A1/A3 oder A2) für UAS-Piloten?', opts: ['Kein Zeugnis notwendig', 'A1/A3-Kompetenznachweis für offene Kategorie', 'Berufspilotenlizenz (ATPL)', 'Fernpiloten-Zeugnis nach ICAO Annex 1'], correct: 1, ex: 'Für die offene Kategorie genügt der Online-Kompetenznachweis (A1/A3). Für A2-Betrieb ist zusätzlich das A2-Fernpiloten-Zeugnis erforderlich.' },
+  { q: 'Was bedeutet „STS" im UAS-Kontext?', opts: ['Safety Test Standard', 'Standardised Scenario (Standardisierte Betriebsbedingung)', 'Special Traffic Service', 'Sichtflug-Taktik-System'], correct: 1, ex: 'STS = Standardised Scenario. EU-VO 2019/947 definiert STS-01 und STS-02 als vordefinierte Betriebsszenarien mit festgelegten Bedingungen.' },
+  { q: 'Welche maximale Betriebsmasse darf ein UAS in der offenen Kategorie erreichen?', opts: ['5 kg', '15 kg', '25 kg', '50 kg'], correct: 2, ex: 'Die offene Kategorie umfasst UAS bis 25 kg Startmasse. Darüber ist die spezifische Kategorie anzuwenden.' },
+  { q: 'Wann ist ein NOTAM vor einem UAS-Flug zu prüfen?', opts: ['Nur bei Flügen über 100 m AGL', 'Nur bei kommerziellen Flügen', 'Immer vor jedem Flug', 'Nur in kontrollierten Lufträumen'], correct: 2, ex: 'NOTAMs sind stets vor jedem Flug zu prüfen — auf aktive Sperren, TFRs und Sonderlufträume.' },
+  { q: 'Welche Farbe kennzeichnet das „A"-Klassenkennzeichen von C1-UAS?', opts: ['Grün', 'Schwarz mit weißem Rand', 'Gelb mit schwarzem Rand', 'Blau'], correct: 2, ex: 'C1-Klasse trägt ein gelbes Kennzeichen mit schwarzem Rand gemäß EU-Verordnung 2019/945.' },
+  { q: 'Was ist beim Betrieb in der Nähe von Menschenansammlungen (über 3 Personen) in der offenen Kategorie zu beachten?', opts: ['Erlaubt bis 120 m AGL ohne Einschränkung', 'Grundsätzlich verboten in der offenen Kategorie mit C1/C2', 'Nur erlaubt mit Behördenerlaubnis', 'Kein Unterschied zu anderen Gebieten'], correct: 1, ex: 'In der offenen Kategorie ist der Überflug von Menschenansammlungen mit C1/C2 nicht erlaubt. Ausnahme: C0 unter 250 g.' },
+  { q: 'Wozu dient das EU-Drohnenregister (EU Register)?', opts: ['Zur Buchung von Fluggenehmigungen', 'Zur Registrierung von Betreibern und UAS', 'Zur Meldung von Unfällen', 'Zur Buchung von Schulungsplätzen'], correct: 1, ex: 'Das EU-weite Drohnenregister dient der Registrierung von UAS-Betreibern (> 250 g) und zertifizierten UAS.' }
+];
+var cur = 0, answers = [], locked = false;
+function renderQ() {
+  var q = questions[cur];
+  locked = false;
+  document.getElementById('qnum').textContent = 'Frage ' + (cur+1) + ' von ' + questions.length;
+  document.getElementById('qprogress').style.width = ((cur+1)/questions.length*100) + '%';
+  document.getElementById('q-prev').style.visibility = cur > 0 ? 'visible' : 'hidden';
+  document.getElementById('q-next').disabled = answers[cur] === undefined;
+  document.getElementById('q-next').textContent = cur === questions.length - 1 ? 'Auswerten' : 'Weiter';
+  var html = '<div class="quiz-question">' + q.q + '</div>';
+  q.opts.forEach(function(o, i) {
+    var cls = 'quiz-option';
+    if (answers[cur] !== undefined) { cls += ' locked'; if (i === answers[cur]) cls += i === q.correct ? ' correct' : ' wrong'; else if (i === q.correct) cls += ' correct'; }
+    html += '<div class="' + cls + '" onclick="selectOpt(' + i + ')"><div class="quiz-radio"></div><div>' + o + '</div></div>';
+  });
+  if (answers[cur] !== undefined) {
+    var ok = answers[cur] === q.correct;
+    html += '<div class="quiz-feedback ' + (ok?'correct':'wrong') + '">' + (ok ? '✓ Richtig! ' : '✗ Falsch. ') + q.ex + '</div>';
+  }
+  document.getElementById('qbody').innerHTML = html;
+}
+function selectOpt(i) {
+  if (locked || answers[cur] !== undefined) return;
+  answers[cur] = i; locked = true;
+  document.getElementById('q-next').disabled = false;
+  renderQ();
+}
+function nextQ() {
+  if (answers[cur] === undefined) return;
+  if (cur < questions.length - 1) { cur++; renderQ(); } else { showResult(); }
+}
+function prevQ() { if (cur > 0) { cur--; renderQ(); } }
+function showResult() {
+  var correct = answers.filter(function(a,i){ return a === questions[i].correct; }).length;
+  var pct = Math.round(correct/questions.length*100);
+  var passed = pct >= 75;
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('quiz-result').style.display = '';
+  document.getElementById('score-val').textContent = pct + '%';
+  document.getElementById('score-ring').style.border = '8px solid ' + (passed ? 'var(--bw-success)' : 'var(--bw-danger)');
+  document.getElementById('score-title').textContent = passed ? 'Bestanden — Glückwunsch!' : 'Leider nicht bestanden';
+  document.getElementById('score-sub').textContent = correct + ' von ' + questions.length + ' Fragen richtig (' + pct + '%). ' + (passed ? 'Ihr Teilnahme-Zertifikat ist bereit.' : 'Mindestquote 75 %. Bitte wiederholen Sie den Kurs.');
+  if (passed) {
+    document.getElementById('cert-area').style.display = '';
+    document.getElementById('cert-btn').style.display = '';
+  }
+}
+function restartQuiz() { cur = 0; answers = []; document.getElementById('quiz').style.display = ''; document.getElementById('quiz-result').style.display = 'none'; renderQ(); }
+renderQ();
+</script>
+</body>
+</html>

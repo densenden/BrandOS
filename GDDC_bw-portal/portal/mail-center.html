@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mail-Center — Trainings BW</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <link rel="stylesheet" href="../shared/layout.css">
+  <link rel="stylesheet" href="../shared/components.css">
+</head>
+<body data-portal="portal" data-page="mail-center" data-role="Administrator" data-initials="MB">
+<script src="../shared/shell.js"></script>
+    <main class="bw-content">
+      <nav class="bw-breadcrumb"><a href="dashboard.html">Dashboard</a><span class="bw-breadcrumb-sep">/</span><span>Mail-Center</span></nav>
+      <div class="bw-page-header">
+        <div class="bw-page-header-row">
+          <div><h1>Mail-Center</h1><p>24 Mails versandt · 12 Trigger-Events konfiguriert</p></div>
+          <button class="bw-btn bw-btn-ghost bw-btn-sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+            Mail-Präferenzen
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+        <div class="bw-search-wrap" style="flex:1;min-width:200px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"/></svg>
+          <input type="search" class="bw-search-input" placeholder="Betreff, Empfänger suchen…">
+        </div>
+        <div class="bw-select-wrap" style="min-width:180px;">
+          <select class="bw-select" style="padding-right:28px;"><option>Alle Events</option><option>Neuer Dozent</option><option>Feinkonzept</option><option>Qualifikationsnachweis</option><option>Dozentenhandbuch</option><option>Sicherheit</option></select>
+        </div>
+      </div>
+
+      <!-- Mail-Tabelle -->
+      <div class="bw-table-wrap">
+        <table class="bw-table">
+          <thead><tr><th>Zeitstempel</th><th>Event</th><th>Betreff</th><th>Empfänger</th><th>Status</th><th>Vorschau</th></tr></thead>
+          <tbody>
+            <tr>
+              <td style="font-family:var(--gddc-font-mono);font-size:12px;">08.04.2026 · 09:14</td>
+              <td><span class="bw-badge bw-badge-geprueft">Feinkonzept geprüft</span></td>
+              <td style="font-size:13px;">[Trainings BW] Feinkonzept geprüft: STS-01 Praxis v3</td>
+              <td style="font-size:12px;color:var(--bw-text-muted);">pl@gddc-sh.de</td>
+              <td><span class="bw-badge bw-badge-success">Zugestellt</span></td>
+              <td><button class="bw-btn bw-btn-ghost bw-btn-sm" onclick="document.getElementById('mail-preview').classList.remove('hidden')">Vorschau</button></td>
+            </tr>
+            <tr>
+              <td style="font-family:var(--gddc-font-mono);font-size:12px;">07.04.2026 · 16:44</td>
+              <td><span class="bw-badge bw-badge-info">Neuer Nachweis</span></td>
+              <td style="font-size:13px;">[Trainings BW] Neuer Nachweis: STS-01-Zertifikat.pdf</td>
+              <td style="font-size:12px;color:var(--bw-text-muted);">BAIUDBw, max.muster@gddc-sh.de</td>
+              <td><span class="bw-badge bw-badge-success">Zugestellt</span></td>
+              <td><button class="bw-btn bw-btn-ghost bw-btn-sm" onclick="document.getElementById('mail-preview').classList.remove('hidden')">Vorschau</button></td>
+            </tr>
+            <tr>
+              <td style="font-family:var(--gddc-font-mono);font-size:12px;">07.04.2026 · 11:05</td>
+              <td><span class="bw-badge bw-badge-warning">Zertifikat Ablauf</span></td>
+              <td style="font-size:13px;">[Trainings BW] Zertifikat läuft ab: Anna Musterfrau / 07.05.2026</td>
+              <td style="font-size:12px;color:var(--bw-text-muted);">pl@gddc-sh.de, a.musterfrau@gddc-sh.de</td>
+              <td><span class="bw-badge bw-badge-success">Zugestellt</span></td>
+              <td><button class="bw-btn bw-btn-ghost bw-btn-sm" onclick="document.getElementById('mail-preview').classList.remove('hidden')">Vorschau</button></td>
+            </tr>
+            <tr>
+              <td style="font-family:var(--gddc-font-mono);font-size:12px;">06.04.2026 · 14:22</td>
+              <td><span class="bw-badge bw-badge-info">Neuer Dozent</span></td>
+              <td style="font-size:13px;">[Trainings BW] Neuer Dozent: Sandra Lehmann</td>
+              <td style="font-size:12px;color:var(--bw-text-muted);">BAIUDBw</td>
+              <td><span class="bw-badge bw-badge-success">Zugestellt</span></td>
+              <td><button class="bw-btn bw-btn-ghost bw-btn-sm" onclick="document.getElementById('mail-preview').classList.remove('hidden')">Vorschau</button></td>
+            </tr>
+            <tr>
+              <td style="font-family:var(--gddc-font-mono);font-size:12px;">05.04.2026 · 10:30</td>
+              <td><span class="bw-badge bw-badge-success">Dozentenhandbuch</span></td>
+              <td style="font-size:13px;">[Trainings BW] Dozentenhandbuch v2.4</td>
+              <td style="font-size:12px;color:var(--bw-text-muted);">Alle Dozenten (14) + BAIUDBw</td>
+              <td><span class="bw-badge bw-badge-success">Zugestellt</span></td>
+              <td><button class="bw-btn bw-btn-ghost bw-btn-sm" onclick="document.getElementById('mail-preview').classList.remove('hidden')">Vorschau</button></td>
+            </tr>
+            <tr>
+              <td style="font-family:var(--gddc-font-mono);font-size:12px;">05.04.2026 · 03:00</td>
+              <td><span class="bw-badge bw-badge-danger">Login-Anomalie</span></td>
+              <td style="font-size:13px;">[Trainings BW] Sicherheitshinweis Login — Unbekannte IP</td>
+              <td style="font-size:12px;color:var(--bw-text-muted);">admin@gddc-sh.de</td>
+              <td><span class="bw-badge bw-badge-success">Zugestellt</span></td>
+              <td><button class="bw-btn bw-btn-ghost bw-btn-sm" onclick="document.getElementById('mail-preview').classList.remove('hidden')">Vorschau</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+<script src="../shared/shell-end.js"></script>
+
+<!-- Mail Preview Modal -->
+<div class="bw-modal-overlay hidden" id="mail-preview">
+  <div class="bw-modal" style="max-width:640px;">
+    <div class="bw-modal-header">
+      <div class="bw-modal-title">Mail-Vorschau</div>
+      <button class="bw-icon-btn" onclick="document.getElementById('mail-preview').classList.add('hidden')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+    </div>
+    <div class="bw-modal-body" style="padding:0;overflow:hidden;border-radius:0 0 16px 16px;">
+      <div style="background:#f5f5f5;padding:16px 24px;border-bottom:1px solid var(--bw-border);font-size:12px;color:var(--bw-text-muted);line-height:1.6;">
+        <strong>Von:</strong> noreply@trainings-bw.gddc-sh.de<br>
+        <strong>An:</strong> pl@gddc-sh.de<br>
+        <strong>Betreff:</strong> [Trainings BW] Feinkonzept geprüft: STS-01 Praxis v3
+      </div>
+      <div style="padding:24px;background:white;">
+        <div style="font-family:var(--gddc-font-family);font-size:14px;line-height:1.6;color:#111318;">
+          <p style="margin-bottom:16px;">Sehr geehrte/r Frau/Herr Beispiel,</p>
+          <p style="margin-bottom:16px;">das folgende Feinkonzept wurde von der Prüferseite als <strong>Geprüft</strong> markiert:</p>
+          <div style="background:#E7EEFB;border-left:3px solid #1F4FBF;padding:12px 16px;border-radius:4px;margin-bottom:16px;">
+            <strong>STS-01 Praxis v3 — Bodentraining EFKW</strong><br>
+            <span style="font-size:12px;color:#5C6370;">Version 3.0 · Geprüft am 08.04.2026 · Geprüft durch: BAIUDBw-Prüfer</span>
+          </div>
+          <p style="margin-bottom:16px;"><a href="#" style="color:#1F4FBF;font-weight:540;">→ Im Portal aufrufen</a></p>
+          <p style="margin-bottom:16px;">Das Konzept kann nun zur Freigabe vorgelegt werden.</p>
+          <p>Mit freundlichen Grüßen,<br>Trainings BW System · GDDC GmbH</p>
+          <hr style="border:none;border-top:1px solid #D9DDE3;margin:20px 0;">
+          <p style="font-size:11px;color:#8A909C;line-height:1.5;">Verantwortlicher: GDDC GmbH, Kiel · Datenschutzkontakt: datenschutz@gddc-sh.de · Diese Nachricht ist eine Pflichtbenachrichtigung ohne Opt-out-Möglichkeit. · DSGVO Art. 6 Abs. 1 lit. b</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../shared/nav.js"></script>
+</body>
+</html>

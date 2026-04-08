@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qualifikationsnachweis hochladen — Trainings BW</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <link rel="stylesheet" href="../shared/layout.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <style>
+    .hash-display {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--bw-surface-2);
+      border: 1px solid var(--bw-border);
+      border-radius: 8px;
+      font-family: var(--gddc-font-mono);
+      font-size: 12px;
+      color: var(--bw-text-muted);
+      word-break: break-all;
+    }
+    .hash-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--bw-text-subtle);
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body data-portal="portal" data-page="dozenten-liste" data-role="Administrator" data-initials="MB">
+<script src="../shared/shell.js"></script>
+<main class="bw-content" style="max-width:720px;">
+      <nav class="bw-breadcrumb"><a href="dashboard.html">Dashboard</a><span class="bw-breadcrumb-sep">/</span><a href="dozenten-liste.html">Dozenten</a><span class="bw-breadcrumb-sep">/</span><a href="dozenten-detail.html">Max Muster</a><span class="bw-breadcrumb-sep">/</span><span>Nachweis hochladen</span></nav>
+
+      <div class="bw-page-header">
+        <h1>Qualifikationsnachweis hochladen</h1>
+        <p>Für Dozent: <strong>Max Muster</strong> · max.muster@gddc-sh.de</p>
+      </div>
+
+      <!-- Upload Zone -->
+      <div class="bw-card" style="margin-bottom:24px;">
+        <div class="bw-card-header"><div class="bw-card-title">Datei auswählen</div></div>
+        <div class="bw-upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()">
+          <svg class="bw-upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          <div style="font-size:15px;font-weight:540;color:var(--bw-text);margin-bottom:4px;">PDF hier ablegen oder klicken</div>
+          <div style="font-size:13px;color:var(--bw-text-muted);">Nur PDF · Maximal 20 MB</div>
+          <input type="file" id="file-input" accept=".pdf" style="display:none;" onchange="handleFile(this)">
+        </div>
+        <!-- File selected state (shown after selection) -->
+        <div id="file-selected" style="display:none;margin-top:16px;padding:12px 16px;background:var(--bw-success-soft);border:1px solid var(--bw-success);border-radius:10px;display:flex;align-items:center;gap:12px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--bw-success)" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <div>
+            <div id="file-name" style="font-size:13px;font-weight:540;color:var(--bw-success);">Datei geladen</div>
+            <div id="file-size" style="font-size:12px;color:var(--bw-text-muted);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Metadaten -->
+      <div class="bw-card" style="margin-bottom:24px;">
+        <div class="bw-card-header"><div class="bw-card-title">Metadaten</div></div>
+        <div class="bw-grid-2" style="gap:16px;">
+          <div class="bw-form-group" style="margin:0;">
+            <label class="bw-label bw-label-required" for="doc-type">Dokumententyp</label>
+            <div class="bw-select-wrap">
+              <select class="bw-select" id="doc-type" style="padding-right:28px;">
+                <option value="">Bitte wählen…</option>
+                <option>STS-01 Zertifikat</option>
+                <option>STS-02 Bescheinigung</option>
+                <option>A2-Berechtigung</option>
+                <option>LufABw-Berechtigung</option>
+                <option>LBA-Lizenz</option>
+                <option>Sonstiges</option>
+              </select>
+            </div>
+          </div>
+          <div class="bw-form-group" style="margin:0;">
+            <label class="bw-label bw-label-required" for="valid-until">Gültig bis</label>
+            <input type="date" class="bw-input" id="valid-until">
+          </div>
+        </div>
+        <div class="bw-form-group" style="margin-top:16px;margin-bottom:0;">
+          <label class="bw-label" for="doc-note">Notiz (optional)</label>
+          <textarea class="bw-textarea" id="doc-note" placeholder="z.B. Erneuerung nach Refresher-Kurs im März 2026…" style="min-height:60px;"></textarea>
+        </div>
+      </div>
+
+      <!-- SHA-256 -->
+      <div class="bw-card" style="margin-bottom:24px;">
+        <div class="bw-card-header"><div class="bw-card-title">Integritätsnachweis</div></div>
+        <p style="font-size:13px;color:var(--bw-text-muted);margin-bottom:16px;">Nach dem Upload wird automatisch ein SHA-256-Hash berechnet und gespeichert. Dieser dient als unveränderlicher Nachweis der Dateiintegrität (Plus-Feature).</p>
+        <div class="hash-label">SHA-256 (wird nach Upload generiert)</div>
+        <div class="hash-display">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          <span id="sha256-value">— noch keine Datei ausgewählt —</span>
+        </div>
+      </div>
+
+      <!-- Mail-Hinweis -->
+      <div class="bw-alert bw-alert-info" style="margin-bottom:24px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <div>
+          <strong>Automatischer Mailversand:</strong> Nach dem Speichern wird eine Benachrichtigung <em>"[Trainings BW] Neuer Nachweis: {Dokument}"</em> an BAIUDBw und den Dozenten versendet.
+        </div>
+      </div>
+
+      <!-- Aktionen -->
+      <div style="display:flex;gap:12px;">
+        <button class="bw-btn bw-btn-primary" onclick="window.location.href='dozenten-detail.html'">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          Hochladen &amp; Speichern
+        </button>
+        <a href="dozenten-detail.html" class="bw-btn bw-btn-ghost">Abbrechen</a>
+      </div>
+
+    </main>
+<script src="../shared/shell-end.js"></script>
+<script src="../shared/nav.js"></script>
+<script>
+  function handleFile(input) {
+    if (!input.files || !input.files[0]) return;
+    const file = input.files[0];
+    document.getElementById('file-selected').style.display = 'flex';
+    document.getElementById('file-name').textContent = file.name;
+    document.getElementById('file-size').textContent = (file.size / 1024).toFixed(1) + ' KB';
+    // Demo: fake SHA-256
+    const fakeHash = 'a3f8b29c4d1e5f7a8b0c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3' ;
+    document.getElementById('sha256-value').textContent = fakeHash;
+  }
+</script>
+</body>
+</html>

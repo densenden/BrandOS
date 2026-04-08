@@ -1,0 +1,156 @@
+{
+  "feinkonzepte": [
+    {
+      "id": "FK-2026-001",
+      "titel": "Feinkonzept STS-01 Theorie — Modul 1: Luftrecht",
+      "kurs": "STS-01",
+      "modul": "Theorie Modul 1",
+      "version": "1.3",
+      "status": "freigabe",
+      "erstellt": "2025-11-01",
+      "letzteAenderung": "2026-02-14",
+      "bearbeiter": "M. Brandt (PL GDDC)",
+      "pruefer": "Maj. K. Fischer (Bw)",
+      "freigabe": "2026-03-01",
+      "beschreibung": "Grundlagen des Luftrechts für UAS-Betreiber: EU-Verordnung 2019/947, OPEN-Kategorie, LuftVO §§ 21a–21e, Luftraum-Klassen und Sperrzonen.",
+      "lernziele": [
+        "EU-Verordnungsrahmen für UAS benennen können",
+        "Luftraumklassen und deren Nutzbarkeit für UAS unterscheiden",
+        "Gesetzliche Voraussetzungen für STS-01-Betrieb erläutern"
+      ],
+      "dauer": "2,5 Unterrichtseinheiten",
+      "versionshistorie": [
+        { "version": "1.0", "datum": "2025-11-01", "autor": "M. Brandt", "notiz": "Erstversion" },
+        { "version": "1.1", "datum": "2025-12-10", "autor": "M. Brandt", "notiz": "Feedback Prüfer eingearbeitet: Luftraumklassen präzisiert" },
+        { "version": "1.2", "datum": "2026-01-22", "autor": "M. Brandt", "notiz": "EU-DVO 2024/1689 ergänzt (KI-Regelung, Auswirkungen auf UAS)" },
+        { "version": "1.3", "datum": "2026-02-14", "autor": "M. Brandt", "notiz": "Abschlussrevision vor Freigabe" }
+      ],
+      "kommentare": [
+        { "datum": "2025-12-08", "autor": "Maj. K. Fischer (Bw)", "text": "Bitte Luftraumklasse G in Beispielen präziser abgrenzen — relevant für Bw-Übungsgebiete." },
+        { "datum": "2025-12-10", "autor": "M. Brandt (PL)", "text": "Eingearbeitet in v1.1. Beispiel Bw-Übungsgebiet Holsteinische Schweiz ergänzt." },
+        { "datum": "2026-02-20", "autor": "Maj. K. Fischer (Bw)", "text": "v1.3 geprüft, keine Beanstandungen. Freigabe erteilt." }
+      ],
+      "mailsGesendet": ["feinkonzept-neu", "feinkonzept-geaendert", "feinkonzept-geaendert", "feinkonzept-geaendert", "feinkonzept-geprueft", "feinkonzept-freigabe"]
+    },
+    {
+      "id": "FK-2026-002",
+      "titel": "Feinkonzept STS-01 Theorie — Modul 2: Meteorologie",
+      "kurs": "STS-01",
+      "modul": "Theorie Modul 2",
+      "version": "1.1",
+      "status": "geprueft",
+      "erstellt": "2026-01-10",
+      "letzteAenderung": "2026-03-15",
+      "bearbeiter": "M. Brandt (PL GDDC)",
+      "pruefer": "Hptm. A. Reiß (Bw)",
+      "freigabe": null,
+      "beschreibung": "Meteorologische Grundlagen für UAS-Piloten: Wetterkarten lesen, METAR/TAF, Windgradienten, Vereisung, Gewitter-Abstandsregeln.",
+      "lernziele": [
+        "METAR/TAF-Berichte für den Einsatz auswerten",
+        "Wetterbedingte Go/No-Go-Entscheidungen treffen",
+        "Besondere Wetterbedingungen im STS-01-Betrieb berücksichtigen"
+      ],
+      "dauer": "1,5 Unterrichtseinheiten",
+      "versionshistorie": [
+        { "version": "1.0", "datum": "2026-01-10", "autor": "M. Brandt", "notiz": "Erstversion" },
+        { "version": "1.1", "datum": "2026-03-15", "autor": "M. Brandt", "notiz": "Anmerkungen Hptm. Reiß eingearbeitet: Vereisung und UAV-spezifische Risiken ergänzt" }
+      ],
+      "kommentare": [
+        { "datum": "2026-02-28", "autor": "Hptm. A. Reiß (Bw)", "text": "Bitte Vereisungsthematik für Rotorendrohnen ergänzen — bei Bw-Winterübungen relevant." },
+        { "datum": "2026-03-15", "autor": "M. Brandt (PL)", "text": "Kapitel 3.4 um Vereisung ergänzt. Bereit zur erneuten Prüfung." },
+        { "datum": "2026-03-28", "autor": "Hptm. A. Reiß (Bw)", "text": "v1.1 geprüft. Status auf Geprüft gesetzt. Freigabe folgt nach intern." }
+      ],
+      "mailsGesendet": ["feinkonzept-neu", "feinkonzept-geaendert", "feinkonzept-geprueft"]
+    },
+    {
+      "id": "FK-2026-003",
+      "titel": "Feinkonzept A2 Kompakt — Regulatorik und Betriebsbedingungen",
+      "kurs": "A2",
+      "modul": "Kompaktmodul",
+      "version": "0.8",
+      "status": "geaendert",
+      "erstellt": "2026-02-20",
+      "letzteAenderung": "2026-04-05",
+      "bearbeiter": "S. Breitmoser (Dozentin)",
+      "pruefer": null,
+      "freigabe": null,
+      "beschreibung": "A2-spezifische Ergänzungen zur offenen Kategorie: C2-UAS-Anforderungen, reduzierte Sicherheitsabstände (30 m Slow Mode), Betriebsbeschränkungen, Pflicht zur LBA-Prüfung.",
+      "lernziele": [
+        "Unterschied A1/A2/A3 im Detail erklären können",
+        "Technische Anforderungen an C2-UAS benennen",
+        "LBA-Prüfungspflicht und Abgrenzung zur Trainingsplattform kennen"
+      ],
+      "dauer": "2 Unterrichtseinheiten",
+      "versionshistorie": [
+        { "version": "0.5", "datum": "2026-02-20", "autor": "S. Breitmoser", "notiz": "Erste Rohfassung" },
+        { "version": "0.7", "datum": "2026-03-18", "autor": "S. Breitmoser", "notiz": "Inhaltliche Erweiterung nach Rücksprache mit Dozent Wintermann" },
+        { "version": "0.8", "datum": "2026-04-05", "autor": "S. Breitmoser", "notiz": "LBA-Abgrenzungskapitel ergänzt gem. CLAUDE.md §11" }
+      ],
+      "kommentare": [
+        { "datum": "2026-03-15", "autor": "M. Brandt (PL)", "text": "Bitte LBA-Abgrenzungshinweis stärker herausarbeiten — wichtig für Ausschreibungskonformität." }
+      ],
+      "mailsGesendet": ["feinkonzept-neu", "feinkonzept-geaendert", "feinkonzept-geaendert"]
+    },
+    {
+      "id": "FK-2026-004",
+      "titel": "Feinkonzept STS-02 Theorie — Modul 1: BVLOS-Grundlagen",
+      "kurs": "STS-02",
+      "modul": "Theorie Modul 1",
+      "version": "0.3",
+      "status": "neu",
+      "erstellt": "2026-04-01",
+      "letzteAenderung": "2026-04-01",
+      "bearbeiter": "T. Klebinger (Dozent)",
+      "pruefer": null,
+      "freigabe": null,
+      "beschreibung": "Theoretische Grundlagen für den BVLOS-Betrieb (Beyond Visual Line of Sight) im STS-02-Szenario: Technik, Rechtslage, Genehmigungsverfahren, sicherheitskritische Aspekte.",
+      "lernziele": [
+        "BVLOS-Betrieb rechtlich einordnen können",
+        "Technische Mindestanforderungen für STS-02 kennen",
+        "Genehmigungsverfahren beim LBA skizzieren können"
+      ],
+      "dauer": "3 Unterrichtseinheiten",
+      "versionshistorie": [
+        { "version": "0.3", "datum": "2026-04-01", "autor": "T. Klebinger", "notiz": "Erstversion, zur Abstimmung" }
+      ],
+      "kommentare": [],
+      "mailsGesendet": ["feinkonzept-neu"]
+    },
+    {
+      "id": "FK-2026-005",
+      "titel": "Feinkonzept C0–C4 Regulatorik — Klassifizierung und Herstellerpflichten",
+      "kurs": "C0-C4",
+      "modul": "Regulatorikmodul",
+      "version": "2.0",
+      "status": "freigabe",
+      "erstellt": "2025-08-15",
+      "letzteAenderung": "2025-12-01",
+      "bearbeiter": "M. Felsenbach (Dozentin)",
+      "pruefer": "Maj. K. Fischer (Bw)",
+      "freigabe": "2026-01-10",
+      "beschreibung": "Übersicht der UAS-Klassen C0–C4 nach EU-DVO 2019/945: Gewicht, Leistungsklassen, Herstellerpflichten, CE-Kennzeichnung, Einsatzbeschränkungen.",
+      "lernziele": [
+        "UAS-Klassen C0–C4 korrekt zuordnen können",
+        "CE-Kennzeichnungspflichten erläutern",
+        "Einsatzbeschränkungen je Klasse ableiten"
+      ],
+      "dauer": "1,5 Unterrichtseinheiten",
+      "versionshistorie": [
+        { "version": "1.0", "datum": "2025-08-15", "autor": "M. Felsenbach", "notiz": "Erstversion für C0–C4-Kurs" },
+        { "version": "1.5", "datum": "2025-10-20", "autor": "M. Felsenbach", "notiz": "Update: C6-Entwurf der EU-Kommission ergänzt (informativer Ausblick)" },
+        { "version": "2.0", "datum": "2025-12-01", "autor": "M. Felsenbach", "notiz": "Überarbeitete Fassung nach Bw-Feedback. Freigabefähig." }
+      ],
+      "kommentare": [
+        { "datum": "2025-11-15", "autor": "Maj. K. Fischer (Bw)", "text": "Militärisch genutzte UAS explizit ausklammern — § 1 LuftVG. Änderung erbeten." },
+        { "datum": "2025-12-01", "autor": "M. Felsenbach (Dozentin)", "text": "Einschränkung § 1 LuftVG in Einleitung aufgenommen. Kurs behandelt ausschließlich zivile UAS." },
+        { "datum": "2026-01-05", "autor": "Maj. K. Fischer (Bw)", "text": "Geprüft und freigegeben." }
+      ],
+      "mailsGesendet": ["feinkonzept-neu", "feinkonzept-geaendert", "feinkonzept-geaendert", "feinkonzept-geprueft", "feinkonzept-freigabe"]
+    }
+  ],
+  "_meta": {
+    "generiert": "2026-04-08",
+    "zweck": "Dummy-Daten für GDDC Trainings BW Demo (Ausschreibung 6003003515)",
+    "hinweis": "Alle Personen und Inhalte sind fiktiv."
+  }
+}

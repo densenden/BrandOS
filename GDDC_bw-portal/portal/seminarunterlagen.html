@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seminarunterlagen — Trainings BW</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <link rel="stylesheet" href="../shared/layout.css">
+  <link rel="stylesheet" href="../shared/components.css">
+</head>
+<body data-portal="portal" data-page="seminarunterlagen" data-role="Projektleitung GDDC" data-initials="MB">
+<script src="../shared/shell.js"></script>
+    <main class="bw-content">
+      <nav class="bw-breadcrumb"><a href="dashboard.html">Dashboard</a><span class="bw-breadcrumb-sep">/</span><span>Seminarunterlagen</span></nav>
+      <div class="bw-page-header">
+        <div class="bw-page-header-row">
+          <div><h1>Seminarunterlagen</h1><p>14 Dateien in 4 Kategorien · Download-Log aktiv</p></div>
+          <button class="bw-btn bw-btn-primary bw-btn-sm" data-modal-open="modal-upload">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            Unterlage hochladen
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabs für Kategorien -->
+      <div class="bw-tabs bw-tab-group">
+        <button class="bw-tab active" data-tab="sts01">STS-01</button>
+        <button class="bw-tab" data-tab="sts02">STS-02</button>
+        <button class="bw-tab" data-tab="a2">A2</button>
+        <button class="bw-tab" data-tab="c04">C0–C4</button>
+      </div>
+
+      <div data-panel="sts01" class="bw-tab-panel">
+        <div class="bw-table-wrap">
+          <table class="bw-table">
+            <thead><tr><th>Dateiname</th><th>Typ</th><th>Version</th><th>Hochgeladen</th><th>Downloads</th><th>SHA-256</th><th>Aktionen</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><div style="font-weight:520;">STS Schulung Teil 1.pdf</div><div style="font-size:12px;color:var(--bw-text-muted);">PDF · 4,2 MB</div></td>
+                <td>Theorie</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">v3.1</td>
+                <td style="font-family:var(--gddc-font-mono);font-size:12px;">01.04.2026</td>
+                <td>42</td>
+                <td style="font-family:var(--gddc-font-mono);font-size:11px;color:var(--bw-text-muted);">a1b2…c3d4</td>
+                <td class="bw-table-actions">
+                  <button class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm" title="Herunterladen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg></button>
+                  <button class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm" title="Download-Log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></button>
+                </td>
+              </tr>
+              <tr>
+                <td><div style="font-weight:520;">STS Schulung Teil 2.pdf</div><div style="font-size:12px;color:var(--bw-text-muted);">PDF · 3,8 MB</div></td>
+                <td>Theorie</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">v3.1</td>
+                <td style="font-family:var(--gddc-font-mono);font-size:12px;">01.04.2026</td>
+                <td>39</td>
+                <td style="font-family:var(--gddc-font-mono);font-size:11px;color:var(--bw-text-muted);">e5f6…a7b8</td>
+                <td class="bw-table-actions">
+                  <button class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg></button>
+                </td>
+              </tr>
+              <tr>
+                <td><div style="font-weight:520;">sicherer-sichtflug.pdf</div><div style="font-size:12px;color:var(--bw-text-muted);">PDF · 1,2 MB</div></td>
+                <td>Merkblatt</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">v7.0</td>
+                <td style="font-family:var(--gddc-font-mono);font-size:12px;">15.02.2026</td>
+                <td>87</td>
+                <td style="font-family:var(--gddc-font-mono);font-size:11px;color:var(--bw-text-muted);">c9d0…e1f2</td>
+                <td class="bw-table-actions">
+                  <button class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg></button>
+                </td>
+              </tr>
+              <tr>
+                <td><div style="font-weight:520;">UAS-Checkliste.pdf</div><div style="font-size:12px;color:var(--bw-text-muted);">PDF · 0,4 MB</div></td>
+                <td>Checkliste</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">v2.0</td>
+                <td style="font-family:var(--gddc-font-mono);font-size:12px;">10.01.2026</td>
+                <td>112</td>
+                <td style="font-family:var(--gddc-font-mono);font-size:11px;color:var(--bw-text-muted);">f3a4…b5c6</td>
+                <td class="bw-table-actions">
+                  <button class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg></button>
+                </td>
+              </tr>
+              <tr>
+                <td><div style="font-weight:520;">sts_spickzettel.pdf</div><div style="font-size:12px;color:var(--bw-text-muted);">PDF · 0,3 MB</div></td>
+                <td>Zusammenfassung</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">v1.4</td>
+                <td style="font-family:var(--gddc-font-mono);font-size:12px;">10.01.2026</td>
+                <td>98</td>
+                <td style="font-family:var(--gddc-font-mono);font-size:11px;color:var(--bw-text-muted);">d7e8…f9a0</td>
+                <td class="bw-table-actions">
+                  <button class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div data-panel="sts02" class="bw-tab-panel hidden">
+        <div class="bw-table-wrap"><table class="bw-table"><thead><tr><th>Dateiname</th><th>Version</th><th>Hochgeladen</th></tr></thead><tbody>
+          <tr><td>Präsentation STS Praxis.pdf</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">v2.0</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">20.03.2026</td></tr>
+          <tr><td>Safety-Policy-UAS.pdf</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">v1.3</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">01.02.2026</td></tr>
+          <tr><td>IM-SAFE-Checkliste.pdf</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">v1.0</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">15.01.2026</td></tr>
+        </tbody></table></div>
+      </div>
+
+      <div data-panel="a2" class="bw-tab-panel hidden">
+        <div class="bw-table-wrap"><table class="bw-table"><thead><tr><th>Dateiname</th><th>Version</th><th>Hochgeladen</th></tr></thead><tbody>
+          <tr><td>A2_STS_Lernzusammenfassung.pdf</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">v1.1</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">05.03.2026</td></tr>
+          <tr><td>A2_Regulatorik_EU_2023.pdf</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">v2.0</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">01.01.2026</td></tr>
+          <tr><td>LBA_Hinweis_A2.pdf</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">v1.0</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">01.01.2026</td></tr>
+          <tr><td>A2_Fragenkatalog_Vorbereitung.pdf</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">v3.2</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">08.04.2026</td></tr>
+        </tbody></table></div>
+      </div>
+
+      <div data-panel="c04" class="bw-tab-panel hidden">
+        <div class="bw-table-wrap"><table class="bw-table"><thead><tr><th>Dateiname</th><th>Version</th><th>Hochgeladen</th></tr></thead><tbody>
+          <tr><td>EU-Drohnenklassen_C0_C4_Übersicht.pdf</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">v1.0</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">10.12.2025</td></tr>
+          <tr><td>Regulatorik_Offene_Kategorie.pdf</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">v1.0</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">10.12.2025</td></tr>
+        </tbody></table></div>
+      </div>
+
+    </main>
+<script src="../shared/shell-end.js"></script>
+<!-- Modal Upload -->
+<div class="bw-modal-overlay hidden" id="modal-upload">
+  <div class="bw-modal">
+    <div class="bw-modal-header"><div class="bw-modal-title">Seminarunterlage hochladen</div><button class="bw-icon-btn" data-modal-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button></div>
+    <div class="bw-modal-body">
+      <div class="bw-form-group"><label class="bw-label bw-label-required">Kurs / Kategorie</label><div class="bw-select-wrap"><select class="bw-select" style="padding-right:28px;"><option>STS-01</option><option>STS-02</option><option>A2</option><option>C0–C4</option></select></div></div>
+      <div class="bw-form-group"><label class="bw-label bw-label-required">Dokumententyp</label><div class="bw-select-wrap"><select class="bw-select" style="padding-right:28px;"><option>Theorie</option><option>Praxis</option><option>Checkliste</option><option>Merkblatt</option><option>Zusammenfassung</option></select></div></div>
+      <div class="bw-upload-zone" style="margin-bottom:16px;">
+        <svg class="bw-upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+        <div style="font-size:14px;font-weight:530;color:var(--bw-text);">PDF hier ablegen</div>
+      </div>
+      <div class="bw-alert bw-alert-info"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><div style="font-size:12px;">Mail "[Trainings BW] Unterlage: {Kurs}/{Dokument}" wird an BAIUDBw und Dozenten versandt.</div></div>
+    </div>
+    <div class="bw-modal-footer"><button class="bw-btn bw-btn-ghost" data-modal-close>Abbrechen</button><button class="bw-btn bw-btn-primary">Hochladen</button></div>
+  </div>
+</div>
+
+<script src="../shared/nav.js"></script>
+</body>
+</html>

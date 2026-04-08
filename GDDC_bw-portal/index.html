@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trainings BW — Demo-Hub | GDDC</title>
+  <link rel="stylesheet" href="shared/gddc-tokens.css">
+  <link rel="stylesheet" href="shared/bw-theme.css">
+  <style>
+    body {
+      background: var(--bw-surface);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* === Landing Header === */
+    .hub-header {
+      background: var(--bw-bg);
+      border-bottom: 1px solid var(--bw-border);
+      padding: 0 48px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04);
+    }
+
+    .hub-logo {
+      height: 28px;
+      width: auto;
+    }
+
+    .hub-header-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--bw-border);
+    }
+
+    .hub-header-title {
+      font-size: 14px;
+      font-weight: 550;
+      color: var(--bw-text);
+      letter-spacing: -0.01em;
+    }
+
+    .hub-header-tag {
+      background: var(--bw-accent-soft);
+      color: var(--bw-accent);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* === Hero === */
+    .hub-hero {
+      background: var(--bw-bg);
+      padding: 80px 48px 64px;
+      max-width: 960px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hub-overline {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--bw-accent);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hub-overline::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--bw-accent);
+      display: inline-block;
+    }
+
+    .hub-hero h1 {
+      font-size: 48px;
+      font-weight: 560;
+      letter-spacing: -0.025em;
+      line-height: 0.98;
+      color: var(--bw-text);
+      margin-bottom: 20px;
+    }
+
+    .hub-hero h1 span {
+      color: var(--bw-accent);
+    }
+
+    .hub-hero p {
+      font-size: 18px;
+      color: var(--bw-text-muted);
+      line-height: 1.6;
+      max-width: 640px;
+      margin-bottom: 32px;
+    }
+
+    .hub-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 40px;
+    }
+
+    .hub-meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      background: var(--bw-surface);
+      border: 1px solid var(--bw-border);
+      border-radius: 20px;
+      font-size: 12px;
+      color: var(--bw-text-muted);
+    }
+
+    .hub-meta-tag svg {
+      width: 13px;
+      height: 13px;
+      stroke-width: 1.5;
+    }
+
+    /* === Demo-Karten === */
+    .hub-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 960px;
+      margin: 0 auto 64px;
+      padding: 0 48px;
+    }
+
+    @media (max-width: 700px) {
+      .hub-cards { grid-template-columns: 1fr; padding: 0 24px; }
+      .hub-hero { padding: 48px 24px 40px; }
+      .hub-hero h1 { font-size: 32px; }
+    }
+
+    .hub-card {
+      background: var(--bw-bg);
+      border: 1px solid var(--bw-border);
+      border-radius: 20px;
+      padding: 32px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--bw-shadow);
+      transition: box-shadow var(--bw-transition), border-color var(--bw-transition), transform var(--bw-transition);
+    }
+
+    .hub-card:hover {
+      box-shadow: var(--bw-shadow-md);
+      border-color: var(--bw-accent);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .hub-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--bw-accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .hub-card-icon svg {
+      width: 24px;
+      height: 24px;
+      color: var(--bw-accent);
+      stroke-width: 1.5;
+    }
+
+    .hub-card-tag {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--bw-text-subtle);
+      margin-bottom: 8px;
+    }
+
+    .hub-card h2 {
+      font-size: 22px;
+      font-weight: 560;
+      letter-spacing: -0.015em;
+      color: var(--bw-text);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .hub-card p {
+      font-size: 14px;
+      color: var(--bw-text-muted);
+      line-height: 1.5;
+      margin-bottom: 24px;
+      flex: 1;
+    }
+
+    .hub-card-features {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .hub-card-features li {
+      font-size: 13px;
+      color: var(--bw-text-muted);
+      padding: 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hub-card-features li::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--bw-accent);
+      flex-shrink: 0;
+    }
+
+    .hub-card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--bw-accent);
+      color: white;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 510;
+      transition: background var(--bw-transition);
+      align-self: flex-start;
+    }
+
+    .hub-card-cta:hover {
+      background: var(--bw-accent-hover);
+      color: white;
+      text-decoration: none;
+    }
+
+    .hub-card-cta svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 2;
+    }
+
+    /* === Info-Section === */
+    .hub-info {
+      background: var(--bw-bg);
+      border-top: 1px solid var(--bw-border);
+      padding: 48px;
+    }
+
+    .hub-info-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .hub-info h2 {
+      font-size: 22px;
+      font-weight: 560;
+      letter-spacing: -0.015em;
+      margin-bottom: 32px;
+      color: var(--bw-text);
+    }
+
+    .hub-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .hub-info-grid { grid-template-columns: 1fr; }
+      .hub-info { padding: 32px 24px; }
+    }
+
+    .hub-info-item h3 {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--bw-text-muted);
+      margin-bottom: 8px;
+    }
+
+    .hub-info-item p {
+      font-size: 14px;
+      color: var(--bw-text);
+      line-height: 1.5;
+    }
+
+    /* === Footer === */
+    .hub-footer {
+      background: var(--bw-surface);
+      border-top: 1px solid var(--bw-border);
+      padding: 20px 48px;
+      margin-top: auto;
+    }
+
+    .hub-footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hub-footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .hub-footer-links a {
+      font-size: 12px;
+      color: var(--bw-text-muted);
+      text-decoration: none;
+    }
+
+    .hub-footer-links a:hover {
+      color: var(--bw-accent);
+    }
+
+    .hub-footer-meta {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .hub-footer-meta span {
+      font-size: 11px;
+      color: var(--bw-text-subtle);
+    }
+
+    .vs-nfd {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      background: var(--bw-surface-2);
+      border: 1px solid var(--bw-border);
+      border-radius: 4px;
+      color: var(--bw-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="hub-header">
+  <img src="shared/logos/Schengen_C.svg" alt="GDDC Logo" class="hub-logo">
+  <div class="hub-header-divider"></div>
+  <span class="hub-header-title">Trainings BW</span>
+  <span class="hub-header-tag">Demo</span>
+</header>
+
+<!-- Hero -->
+<section class="hub-hero">
+  <div class="hub-overline">Ausschreibung 6003003515 · BAIUDBw</div>
+  <h1>Trainings<span>BW</span><br>Portal-Demo</h1>
+  <p>Klickbare Demonstration des digitalen Ausbildungsinfrastruktur-Konzepts der German Dynamic Drone Center GmbH für die Bundeswehr-Ausschreibung "Basisausbildung an marktverfügbaren Kleindrohnen".</p>
+  <div class="hub-meta-tags">
+    <span class="hub-meta-tag">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      A 1.1.1.7 — Informationsportal
+    </span>
+    <span class="hub-meta-tag">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      A 1.1.1.9 — LMS / E-Learning
+    </span>
+    <span class="hub-meta-tag">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      VS-NfD-geeignet (vorbereitet)
+    </span>
+    <span class="hub-meta-tag">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>
+      Serverstandort Deutschland
+    </span>
+    <span class="hub-meta-tag">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      DSGVO-konform · ISO 27001
+    </span>
+  </div>
+</section>
+
+<!-- Demo-Karten -->
+<div class="hub-cards">
+
+  <!-- Informationsportal -->
+  <a href="portal/login.html" class="hub-card">
+    <div class="hub-card-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+    </div>
+    <div class="hub-card-tag">A 1.1.1.7 — Pflichtnachweis</div>
+    <h2>Informationsportal</h2>
+    <p>Verwaltungsplattform für Dozenten, Feinkonzepte, Dozentenhandbuch und Seminarunterlagen — mit 4-Status-Workflow und automatischem Mailversand.</p>
+    <ul class="hub-card-features">
+      <li>Dozentenverwaltung mit Qualifikations-Tracking</li>
+      <li>Feinkonzept-Workflow: Neu → Geändert → Geprüft → Freigabe</li>
+      <li>Dozentenhandbuch-Versionierung</li>
+      <li>Audit-Log, DSGVO-Dashboard, Rollen-Management</li>
+      <li>Mail-Center mit 12 Trigger-Events</li>
+    </ul>
+    <span class="hub-card-cta">
+      Zum Portal-Demo
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </span>
+  </a>
+
+  <!-- LMS -->
+  <a href="lms/login.html" class="hub-card">
+    <div class="hub-card-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+    </div>
+    <div class="hub-card-tag">A 1.1.1.9 — Pflichtnachweis</div>
+    <h2>LMS / E-Learning</h2>
+    <p>Lernmanagementsystem für STS-01, STS-02, A2 und C0–C4 mit interaktiven Übungen, Prüfungstrainer V2 und zertifiziertem Lernfortschritt.</p>
+    <ul class="hub-card-features">
+      <li>Kurskatalog: STS-01, STS-02, A2, C0–C4</li>
+      <li>Interaktive Übungen (Hotspot, Drag&Drop)</li>
+      <li>Integration STS-Prüfungstrainer V2 (läuft bereits)</li>
+      <li>Fortschritts-Tracking und Zertifikate</li>
+      <li>Klare Abgrenzung zur LBA-A2-Prüfung</li>
+    </ul>
+    <span class="hub-card-cta">
+      Zum LMS-Demo
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </span>
+  </a>
+
+</div>
+
+<!-- Info-Section -->
+<section class="hub-info">
+  <div class="hub-info-inner">
+    <h2>Über dieses Demo</h2>
+    <div class="hub-info-grid">
+      <div class="hub-info-item">
+        <h3>Kontext</h3>
+        <p>Diese Demo ist Bestandteil der Einreichungsunterlagen zur Ausschreibung <strong>6003003515 / 1/BIUD/W0523</strong> des Bundesamtes für Ausrüstung (BAIUDBw). Sie zeigt die Konzeption und Funktionalität der geforderten digitalen Systeme (A 1.1.1.7 und A 1.1.1.9).</p>
+      </div>
+      <div class="hub-info-item">
+        <h3>Technik & Betrieb</h3>
+        <p>Vollständig durch GDDC in Deutschland betrieben. Serverstandort DE, ISO 27001-Rechenzentrum, TLS 1.3, AES-256, 2FA. VS-NfD-geeignet (Perimeter vorbereitet). Kein Framework-Overhead — lokal lauffähig ohne externe Abhängigkeiten.</p>
+      </div>
+      <div class="hub-info-item">
+        <h3>Hinweise</h3>
+        <p>Alle dargestellten Personen, Daten und Inhalte sind fiktiv und dienen ausschließlich Demonstrationszwecken. Kein echtes Backend, keine Echtdaten. Domain-Ziel: <strong>bw-portal.gddc-sh.de</strong>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="hub-footer">
+  <div class="hub-footer-inner">
+    <div class="hub-footer-links">
+      <a href="#">Impressum</a>
+      <a href="#">Datenschutzerklärung</a>
+      <a href="#">AGB</a>
+      <a href="docs/STATUS.md" target="_blank">STATUS.md</a>
+    </div>
+    <div class="hub-footer-meta">
+      <span class="vs-nfd">VS-NfD-geeignet</span>
+      <span>Serverstandort: Deutschland</span>
+      <span>v0.1.0-demo · GDDC GmbH</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

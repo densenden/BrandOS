@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSGVO &amp; Einstellungen — Trainings BW</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <link rel="stylesheet" href="../shared/layout.css">
+  <link rel="stylesheet" href="../shared/components.css">
+</head>
+<body data-portal="portal" data-page="einstellungen-dsgvo" data-role="Administrator" data-initials="MB">
+<script src="../shared/shell.js"></script>
+<main class="bw-content">
+      <nav class="bw-breadcrumb"><a href="dashboard.html">Dashboard</a><span class="bw-breadcrumb-sep">/</span><span>DSGVO &amp; Einstellungen</span></nav>
+      <div class="bw-page-header"><h1>DSGVO &amp; Datenschutz</h1><p>Art. 15/17/20 DSGVO · Löschfristen · Betroffenenrechte</p></div>
+
+      <div class="bw-grid-2" style="margin-bottom:48px;">
+        <!-- DSGVO-Kenndaten -->
+        <div class="bw-card">
+          <div class="bw-card-header"><div class="bw-card-title">Verarbeitungsverantwortlicher</div></div>
+          <div style="display:grid;grid-template-columns:180px 1fr;gap:8px 16px;font-size:14px;">
+            <span style="color:var(--bw-text-muted);">Verantwortlicher</span><span>GDDC GmbH, Kiel</span>
+            <span style="color:var(--bw-text-muted);">Rechtsgrundlage</span><span>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung)</span>
+            <span style="color:var(--bw-text-muted);">Auftragsverarb.</span><span>AV-Vertrag nach Art. 28 DSGVO</span>
+            <span style="color:var(--bw-text-muted);">Serverstandort</span><span>Deutschland · ISO 27001-RZ</span>
+            <span style="color:var(--bw-text-muted);">Verschlüsselung</span><span>TLS 1.3 + AES-256 at rest</span>
+            <span style="color:var(--bw-text-muted);">VS-NfD</span><span>Perimeter geeignet (vorbereitet, nicht zertifiziert)</span>
+            <span style="color:var(--bw-text-muted);">Datenschutzkontr.</span><span>datenschutz@gddc-sh.de</span>
+          </div>
+        </div>
+
+        <!-- Löschfristen -->
+        <div class="bw-card">
+          <div class="bw-card-header"><div class="bw-card-title">Löschkonzept</div></div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;">
+              <span>Benutzerkonten</span><span style="font-family:var(--gddc-font-mono);font-size:12px;color:var(--bw-text-muted);">12 Monate nach Vertragsende</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;">
+              <span>Audit-Logs</span><span style="font-family:var(--gddc-font-mono);font-size:12px;color:var(--bw-text-muted);">10 Jahre (§147 AO)</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;">
+              <span>Qualifikationsnachweise</span><span style="font-family:var(--gddc-font-mono);font-size:12px;color:var(--bw-text-muted);">Gültigkeit + Vertragslaufzeit</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;">
+              <span>Mail-Logs</span><span style="font-family:var(--gddc-font-mono);font-size:12px;color:var(--bw-text-muted);">6 Monate</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;">
+              <span>IP-Adressen</span><span style="font-family:var(--gddc-font-mono);font-size:12px;color:var(--bw-text-muted);">30 Tage (dann anonymisiert)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Betroffenenrechte -->
+      <section class="bw-section">
+        <h2 style="font-size:15px;font-weight:560;margin-bottom:16px;">Betroffenenrechte (Self-Service)</h2>
+        <div class="bw-grid-3">
+          <div class="bw-card bw-card-sm">
+            <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--bw-text-muted);margin-bottom:8px;">Art. 15 DSGVO</div>
+            <div style="font-size:14px;font-weight:540;margin-bottom:8px;">Auskunftsrecht</div>
+            <div style="font-size:13px;color:var(--bw-text-muted);margin-bottom:12px;">Export aller gespeicherten personenbezogenen Daten als JSON oder PDF.</div>
+            <button class="bw-btn bw-btn-outline bw-btn-sm">Export anforderern</button>
+          </div>
+          <div class="bw-card bw-card-sm">
+            <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--bw-text-muted);margin-bottom:8px;">Art. 17 DSGVO</div>
+            <div style="font-size:14px;font-weight:540;margin-bottom:8px;">Recht auf Löschung</div>
+            <div style="font-size:13px;color:var(--bw-text-muted);margin-bottom:12px;">Lösch-Antrag stellen. Prüfung durch Admin innerhalb von 30 Tagen.</div>
+            <button class="bw-btn bw-btn-outline bw-btn-sm">Löschung beantragen</button>
+          </div>
+          <div class="bw-card bw-card-sm">
+            <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--bw-text-muted);margin-bottom:8px;">Art. 20 DSGVO</div>
+            <div style="font-size:14px;font-weight:540;margin-bottom:8px;">Datenübertragbarkeit</div>
+            <div style="font-size:13px;color:var(--bw-text-muted);margin-bottom:12px;">Download aller Daten in maschinenlesbarem Format (JSON, CSV).</div>
+            <button class="bw-btn bw-btn-outline bw-btn-sm">Daten exportieren</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mail-Präferenzen -->
+      <section class="bw-section">
+        <h2 style="font-size:15px;font-weight:560;margin-bottom:16px;">System-Einstellungen</h2>
+        <div class="bw-card">
+          <div class="bw-card-header"><div class="bw-card-title">Sicherheitseinstellungen</div></div>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div><div style="font-size:14px;font-weight:520;">Zwei-Faktor-Authentifizierung</div><div style="font-size:12px;color:var(--bw-text-muted);">Pflicht für alle Rollen außer Teilnehmer</div></div>
+              <span class="bw-badge bw-badge-success">Aktiv</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div><div style="font-size:14px;font-weight:520;">Passwort-Policy</div><div style="font-size:12px;color:var(--bw-text-muted);">Min. 12 Zeichen, Sonderzeichen, 90-Tage-Wechsel</div></div>
+              <span class="bw-badge bw-badge-success">Aktiv</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div><div style="font-size:14px;font-weight:520;">Session-Timeout</div><div style="font-size:12px;color:var(--bw-text-muted);">30 Minuten Inaktivität</div></div>
+              <span class="bw-badge bw-badge-success">Aktiv</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div><div style="font-size:14px;font-weight:520;">SSO / SAML / OIDC</div><div style="font-size:12px;color:var(--bw-text-muted);">Konfiguration vorbereitet, nicht aktiv</div></div>
+              <span class="bw-badge bw-badge-neutral">Vorbereitet</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+<script src="../shared/shell-end.js"></script>
+<script src="../shared/nav.js"></script>
+</body>
+</html>

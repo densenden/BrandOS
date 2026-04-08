@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lerneinheit: Luftraumstruktur — Trainings BW</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <link rel="stylesheet" href="../shared/layout.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <style>
+    .player-layout { display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: start; }
+    .player-toc { background: var(--bw-surface); border: 1px solid var(--bw-border); border-radius: var(--bw-card-radius); position: sticky; top: 88px; overflow: hidden; }
+    .player-toc-header { padding: 14px 18px; border-bottom: 1px solid var(--bw-border); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--bw-text-muted); }
+    .player-toc-item { display: flex; align-items: center; gap: 10px; padding: 9px 18px; font-size: 13px; color: var(--bw-text); text-decoration: none; transition: background 150ms; }
+    .player-toc-item:hover { background: var(--bw-surface-2); }
+    .player-toc-item.active { background: var(--bw-accent-soft); color: var(--bw-accent); font-weight: 520; border-left: 3px solid var(--bw-accent); }
+    .player-toc-item.done { color: var(--bw-text-muted); }
+    .le-dot { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--bw-border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .le-dot.done { background: var(--bw-success); border-color: var(--bw-success); }
+    .le-dot.done::after { content: ''; width: 8px; height: 2px; background: #fff; border-radius: 1px; transform: rotate(-45deg) translate(1px, 1px); box-shadow: 2px -2px 0 #fff; }
+    .le-dot.current { border-color: var(--bw-accent); }
+    .le-dot.current::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--bw-accent); }
+
+    .player-card { background: var(--bw-bg); border: 1px solid var(--bw-border); border-radius: var(--bw-card-radius); overflow: hidden; }
+    .player-banner { background: linear-gradient(135deg, var(--bw-accent) 0%, #1a3f9f 100%); padding: 28px 32px; color: #fff; }
+    .player-banner-overline { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .75; margin-bottom: 6px; }
+    .player-banner-title { font-size: 22px; font-weight: 560; margin-bottom: 6px; }
+    .player-banner-meta { font-size: 13px; opacity: .8; }
+    .player-body { padding: 32px; }
+    .player-body p { font-size: 15px; line-height: 1.65; margin-bottom: 16px; color: var(--bw-text); }
+    .player-body h3 { font-size: 17px; font-weight: 560; margin: 24px 0 10px; color: var(--bw-text); }
+    .player-body ul { margin: 0 0 16px 20px; }
+    .player-body ul li { font-size: 15px; line-height: 1.6; color: var(--bw-text); margin-bottom: 6px; }
+    .player-highlight { background: var(--bw-accent-soft); border-left: 3px solid var(--bw-accent); border-radius: 4px; padding: 14px 16px; margin: 20px 0; font-size: 14px; line-height: 1.55; }
+    .player-info-box { background: var(--bw-surface); border: 1px solid var(--bw-border); border-radius: 8px; padding: 16px; margin: 20px 0; }
+    .player-info-box-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--bw-text-muted); margin-bottom: 8px; }
+    .player-nav { padding: 20px 32px; border-top: 1px solid var(--bw-border); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .progress-pill { font-size: 12px; color: var(--bw-text-muted); background: var(--bw-surface); border: 1px solid var(--bw-border); border-radius: 999px; padding: 4px 12px; }
+  </style>
+</head>
+<body data-portal="lms" data-page="kurskatalog" data-role="Teilnehmer" data-initials="MM">
+<script src="../shared/shell.js"></script>
+<main class="bw-content">
+  <nav class="bw-breadcrumb"><a href="teilnehmer-dashboard.html">Dashboard</a><span class="bw-breadcrumb-sep">/</span><a href="kurskatalog.html">Kurskatalog</a><span class="bw-breadcrumb-sep">/</span><a href="kurs-ansicht.html">STS-01 Theorie</a><span class="bw-breadcrumb-sep">/</span><span>Modul 3: Luftraumstruktur</span></nav>
+
+  <div class="player-layout">
+
+    <!-- TOC -->
+    <aside class="player-toc">
+      <div class="player-toc-header">STS-01 Theorie</div>
+      <a href="#" class="player-toc-item done"><div class="le-dot done"></div>Einführung Kleindrohnen</a>
+      <a href="#" class="player-toc-item done"><div class="le-dot done"></div>Rechtliche Grundlagen STS</a>
+      <a href="#" class="player-toc-item active"><div class="le-dot current"></div>Luftraumstruktur DE</a>
+      <a href="#" class="player-toc-item"><div class="le-dot"></div>Meteorologie für UAS</a>
+      <a href="#" class="player-toc-item"><div class="le-dot"></div>UAS-Betrieb BVLOS</a>
+      <a href="zwischentest.html" class="player-toc-item"><div class="le-dot"></div>Zwischentest Modul 1–5</a>
+      <a href="#" class="player-toc-item"><div class="le-dot"></div>Notfallverfahren</a>
+      <a href="#" class="player-toc-item"><div class="le-dot"></div>Human Factors</a>
+      <a href="abschlusstest.html" class="player-toc-item"><div class="le-dot"></div>Abschlusstest STS-01</a>
+    </aside>
+
+    <!-- Player -->
+    <div class="player-card">
+      <div class="player-banner">
+        <div class="player-banner-overline">STS-01 Theorie · Modul 3 von 9</div>
+        <div class="player-banner-title">Luftraumstruktur in Deutschland</div>
+        <div class="player-banner-meta">Lesezeit: ca. 12 Minuten · 6 Abschnitte</div>
+      </div>
+
+      <div class="player-body">
+        <h3>Überblick: Der kontrollierte und unkontrollierte Luftraum</h3>
+        <p>Deutschland ist in verschiedene Luftraumklassen eingeteilt, die auf dem ICAO-System basieren. Für den Betrieb von Kleindrohnen (UAS) ist die Kenntnis der relevanten Luftraumklassen und -beschränkungen unerlässlich.</p>
+
+        <div class="player-highlight">
+          <strong>Kernsatz:</strong> Jede Drohne über 250 g muss in der jeweiligen Luftraumklasse registriert und betrieben werden. Verstöße gelten als Ordnungswidrigkeit nach §§ 21g ff. LuftVO.
+        </div>
+
+        <h3>Luftraumklassen nach ICAO</h3>
+        <p>In Deutschland existieren die Klassen A, C, D, E, F und G. Für UAS-Betreiber relevant sind vor allem:</p>
+        <ul>
+          <li><strong>Klasse G (unkontrolliert)</strong> — Unterhalb von 700 ft AGL, bedingt freier Betrieb für UAS in der offenen Kategorie bis zu den geltenden Beschränkungen</li>
+          <li><strong>Klasse E (kontrolliert ab 1000 ft)</strong> — IFR-kontrolliert, VFR unkontrolliert; UAS-Betrieb bedarf einer Genehmigung, wenn die Klasse berührt wird</li>
+          <li><strong>Klasse D/C</strong> — ATC-Freigabe erforderlich; kein autonomer UAS-Betrieb ohne Koordination</li>
+          <li><strong>Klasse A</strong> — Nur IFR, kein UAS-Betrieb</li>
+        </ul>
+
+        <div class="player-info-box">
+          <div class="player-info-box-title">Praxishinweis: DFS-Karte und NOTAM</div>
+          <p style="font-size:14px;margin-bottom:0;">Vor jedem Flug: DFS-AIM-Portal prüfen (aktive NOTAMs, TFRs, Sonderlufträume). App-Empfehlung für STS-Betrieb: DFS-Aviation + lokale Genehmigungsportale der Länder.</p>
+        </div>
+
+        <h3>Sonderlufträume und Flugbeschränkungsgebiete</h3>
+        <p>Neben den ICAO-Klassen existieren in Deutschland mehrere Kategorien von Sonderlufträumen:</p>
+        <ul>
+          <li><strong>ED-R (Restricted)</strong> — Eingeschränkte Nutzung; militärische Übungsgebiete. Zeitweise aktiv (NOTAM).</li>
+          <li><strong>ED-D (Danger)</strong> — Gefahrengebiete; keine unbeschränkte Durchflug ohne Koordination.</li>
+          <li><strong>CTR (Control Zone)</strong> — Um Kontrollflughäfen; UAS nur mit TWR-Freigabe.</li>
+          <li><strong>SERA.6001-Gebiete</strong> — Naturschutzgebiete, Bundeswehranlagen, kritische Infrastruktur: Flugverbot für UAS.</li>
+        </ul>
+
+        <h3>Besonderheiten für den STS-Betrieb</h3>
+        <p>Bei der Standardisierten Betriebsbedingung (STS) gemäß EU-Verordnung 2019/947 gelten definierte Betriebsparameter. STS-01 (Sichtflug, bevölkerungsarm) erlaubt Betrieb bis 120 m AGL in Klasse G, sofern kein Sonderluftraum betroffen ist.</p>
+
+        <div class="player-highlight">
+          <strong>Merk-Formel:</strong> BVLOS-Betrieb in Deutschland = immer behördliche Einzelgenehmigung (§ 21j LuftVO) — auch bei STS-Betriebsbedingungen, die Sichtflug voraussetzen.
+        </div>
+      </div>
+
+      <div class="player-nav">
+        <a href="#" class="bw-btn bw-btn-outline bw-btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          Zurück
+        </a>
+        <span class="progress-pill">3 / 9 Lerneinheiten</span>
+        <button class="bw-btn bw-btn-primary bw-btn-sm" onclick="document.getElementById('done-confirm').style.display='flex'">
+          Als abgeschlossen markieren
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Done-Overlay -->
+  <div id="done-confirm" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:1000;align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:16px;padding:32px;max-width:400px;width:90%;text-align:center;">
+      <div style="width:56px;height:56px;background:#E6F7ED;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--bw-success)" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <h3 style="font-size:18px;font-weight:560;margin-bottom:8px;">Lerneinheit abgeschlossen!</h3>
+      <p style="font-size:14px;color:var(--bw-text-muted);margin-bottom:20px;">Weiter zu Modul 4: Meteorologie für UAS?</p>
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button onclick="document.getElementById('done-confirm').style.display='none'" class="bw-btn bw-btn-ghost bw-btn-sm">Zum Kursmenü</button>
+        <a href="kurs-ansicht.html" class="bw-btn bw-btn-primary bw-btn-sm">Weiter</a>
+      </div>
+    </div>
+  </div>
+
+</main>
+<script src="../shared/shell-end.js"></script>
+<script src="../shared/nav.js"></script>
+</body>
+</html>

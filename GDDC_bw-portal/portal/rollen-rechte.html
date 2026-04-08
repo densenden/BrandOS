@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rollen &amp; Rechte — Trainings BW</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <link rel="stylesheet" href="../shared/layout.css">
+  <link rel="stylesheet" href="../shared/components.css">
+</head>
+<body data-portal="portal" data-page="rollen-rechte" data-role="Administrator" data-initials="MB">
+<script src="../shared/shell.js"></script>
+<main class="bw-content">
+      <nav class="bw-breadcrumb"><a href="dashboard.html">Dashboard</a><span class="bw-breadcrumb-sep">/</span><span>Rollen &amp; Rechte</span></nav>
+      <div class="bw-page-header">
+        <div class="bw-page-header-row">
+          <div><h1>Rollen &amp; Rechte</h1><p>6 Rollen · 8 Benutzer aktiv · Self-Service Rollen-Admin für Bw-Projektleitung</p></div>
+          <button class="bw-btn bw-btn-primary bw-btn-sm" data-modal-open="modal-user">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            Benutzer anlegen
+          </button>
+        </div>
+      </div>
+
+      <!-- Benutzer-Tabelle -->
+      <section class="bw-section">
+        <h2 style="font-size:15px;font-weight:560;margin-bottom:16px;">Aktive Benutzer</h2>
+        <div class="bw-table-wrap">
+          <table class="bw-table">
+            <thead><tr><th>Name</th><th>E-Mail</th><th>Rolle</th><th>2FA</th><th>Letzter Login</th><th>Aktionen</th></tr></thead>
+            <tbody>
+              <tr><td><div style="font-weight:530;">Max Beispiel</div></td><td style="font-size:12px;color:var(--bw-text-muted);">m.beispiel@gddc-sh.de</td><td><span class="bw-badge bw-badge-info">Administrator (AN)</span></td><td><span class="bw-badge bw-badge-success">Aktiv</span></td><td style="font-family:var(--gddc-font-mono);font-size:12px;">08.04.2026</td><td class="bw-table-actions"><button class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button></td></tr>
+              <tr><td><div style="font-weight:530;">Anna Musterfrau</div></td><td style="font-size:12px;color:var(--bw-text-muted);">a.musterfrau@gddc-sh.de</td><td><span class="bw-badge bw-badge-info">Projektleitung GDDC</span></td><td><span class="bw-badge bw-badge-success">Aktiv</span></td><td style="font-family:var(--gddc-font-mono);font-size:12px;">08.04.2026</td><td class="bw-table-actions"><button class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button></td></tr>
+              <tr><td><div style="font-weight:530;">Bw-Prüfer (Demo)</div></td><td style="font-size:12px;color:var(--bw-text-muted);">pruefer@bundeswehr.org</td><td><span class="bw-badge bw-badge-geprueft">Auftraggeber Bw (Prüfer)</span></td><td><span class="bw-badge bw-badge-success">Aktiv</span></td><td style="font-family:var(--gddc-font-mono);font-size:12px;">07.04.2026</td><td class="bw-table-actions"><button class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button></td></tr>
+              <tr><td><div style="font-weight:530;">Max Muster</div></td><td style="font-size:12px;color:var(--bw-text-muted);">max.muster@gddc-sh.de</td><td><span class="bw-badge bw-badge-neutral">Dozent</span></td><td><span class="bw-badge bw-badge-neutral">Inaktiv</span></td><td style="font-family:var(--gddc-font-mono);font-size:12px;">02.04.2026</td><td class="bw-table-actions"><button class="bw-btn bw-btn-ghost bw-btn-icon bw-btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Berechtigungs-Matrix -->
+      <section class="bw-section">
+        <h2 style="font-size:15px;font-weight:560;margin-bottom:16px;">Berechtigungs-Matrix</h2>
+        <div class="bw-table-wrap">
+          <table class="bw-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Admin AN</th>
+                <th>PL GDDC</th>
+                <th>Dozent</th>
+                <th>Bw-Prüfer</th>
+                <th>Bw-Beobachter</th>
+                <th>Auditor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Dozenten CRUD</td><td>✓</td><td>✓</td><td style="color:var(--bw-text-muted);">eigen</td><td style="color:var(--bw-text-muted);">—</td><td style="color:var(--bw-text-muted);">—</td><td style="color:var(--bw-text-muted);">Lesen</td></tr>
+              <tr><td>Feinkonzepte einreichen</td><td>✓</td><td>✓</td><td style="color:var(--bw-text-muted);">—</td><td style="color:var(--bw-text-muted);">Prüfen</td><td style="color:var(--bw-text-muted);">Lesen</td><td style="color:var(--bw-text-muted);">Lesen</td></tr>
+              <tr><td>Feinkonzepte freigeben</td><td>✓</td><td style="color:var(--bw-text-muted);">—</td><td style="color:var(--bw-text-muted);">—</td><td>✓</td><td style="color:var(--bw-text-muted);">—</td><td style="color:var(--bw-text-muted);">—</td></tr>
+              <tr><td>Dozentenhandbuch verteilen</td><td>✓</td><td>✓</td><td style="color:var(--bw-text-muted);">—</td><td style="color:var(--bw-text-muted);">—</td><td style="color:var(--bw-text-muted);">—</td><td style="color:var(--bw-text-muted);">—</td></tr>
+              <tr><td>Audit-Log lesen</td><td>✓</td><td style="color:var(--bw-text-muted);">—</td><td style="color:var(--bw-text-muted);">—</td><td style="color:var(--bw-text-muted);">—</td><td style="color:var(--bw-text-muted);">—</td><td>✓</td></tr>
+              <tr><td>Rollen verwalten</td><td>✓</td><td style="color:var(--bw-text-muted);">—</td><td style="color:var(--bw-text-muted);">—</td><td style="color:var(--bw-text-muted);">—</td><td style="color:var(--bw-text-muted);">—</td><td style="color:var(--bw-text-muted);">—</td></tr>
+              <tr><td>DSGVO-Exports</td><td>✓</td><td style="color:var(--bw-text-muted);">—</td><td style="color:var(--bw-text-muted);">eigen</td><td style="color:var(--bw-text-muted);">—</td><td style="color:var(--bw-text-muted);">—</td><td>✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+<script src="../shared/shell-end.js"></script>
+
+<div class="bw-modal-overlay hidden" id="modal-user">
+  <div class="bw-modal">
+    <div class="bw-modal-header"><div class="bw-modal-title">Neuen Benutzer anlegen</div><button class="bw-icon-btn" data-modal-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button></div>
+    <div class="bw-modal-body">
+      <div class="bw-form-group"><label class="bw-label bw-label-required">Vollname</label><input type="text" class="bw-input" placeholder="Max Beispiel"></div>
+      <div class="bw-form-group"><label class="bw-label bw-label-required">E-Mail</label><input type="email" class="bw-input" placeholder="max.beispiel@domain.de"></div>
+      <div class="bw-form-group"><label class="bw-label bw-label-required">Rolle</label><div class="bw-select-wrap"><select class="bw-select" style="padding-right:28px;"><option>Dozent</option><option>Projektleitung GDDC</option><option>Auftraggeber Bw (Prüfer)</option><option>Auftraggeber Bw (Beobachter)</option><option>Auditor</option></select></div></div>
+      <div class="bw-alert bw-alert-info"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><div style="font-size:12px;">Mail "[Trainings BW] Zugriffsrechte geändert" wird an User + Admin-Log versandt.</div></div>
+    </div>
+    <div class="bw-modal-footer"><button class="bw-btn bw-btn-ghost" data-modal-close>Abbrechen</button><button class="bw-btn bw-btn-primary">Anlegen</button></div>
+  </div>
+</div>
+
+<script src="../shared/nav.js"></script>
+</body>
+</html>

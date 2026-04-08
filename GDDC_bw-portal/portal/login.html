@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anmelden — Trainings BW Informationsportal</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <style>
+    body {
+      background: var(--bw-surface);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .login-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+    }
+
+    .login-box {
+      background: var(--bw-bg);
+      border: 1px solid var(--bw-border);
+      border-radius: 20px;
+      box-shadow: var(--bw-shadow-md);
+      width: 100%;
+      max-width: 420px;
+      padding: 40px;
+    }
+
+    .login-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .login-logo img {
+      height: 28px;
+    }
+
+    .login-logo-title {
+      font-size: 15px;
+      font-weight: 550;
+      color: var(--bw-text);
+    }
+
+    .login-heading {
+      font-size: 24px;
+      font-weight: 560;
+      letter-spacing: -0.015em;
+      color: var(--bw-text);
+      margin-bottom: 6px;
+    }
+
+    .login-sub {
+      font-size: 14px;
+      color: var(--bw-text-muted);
+      margin-bottom: 32px;
+    }
+
+    .login-form-group {
+      margin-bottom: 18px;
+    }
+
+    .login-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--bw-text);
+      margin-bottom: 6px;
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--bw-surface);
+      border: 1px solid var(--bw-border);
+      border-radius: 8px;
+      font-family: var(--gddc-font-family);
+      font-size: 14px;
+      color: var(--bw-text);
+      transition: border-color var(--bw-transition), box-shadow var(--bw-transition);
+      font-variation-settings: 'wdth' var(--gddc-font-width);
+    }
+
+    .login-input:focus {
+      border-color: var(--bw-accent);
+      box-shadow: 0 0 0 3px rgba(31,79,191,.12);
+      outline: none;
+    }
+
+    .login-divider {
+      border: none;
+      border-top: 1px solid var(--bw-border);
+      margin: 24px 0;
+    }
+
+    .login-demo-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--bw-text-subtle);
+      margin-bottom: 8px;
+    }
+
+    .login-demo-hint {
+      font-size: 12px;
+      color: var(--bw-text-muted);
+      margin-bottom: 12px;
+    }
+
+    .login-select {
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--bw-surface);
+      border: 1px solid var(--bw-border);
+      border-radius: 8px;
+      font-family: var(--gddc-font-family);
+      font-size: 13px;
+      color: var(--bw-text);
+      margin-bottom: 16px;
+      font-variation-settings: 'wdth' var(--gddc-font-width);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 11px;
+      background: var(--bw-accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--gddc-font-family);
+      font-size: 14px;
+      font-weight: 530;
+      cursor: pointer;
+      transition: background var(--bw-transition);
+      font-variation-settings: 'wdth' var(--gddc-font-width);
+      margin-bottom: 10px;
+    }
+
+    .login-btn:hover {
+      background: var(--bw-accent-hover);
+    }
+
+    .login-btn-demo {
+      width: 100%;
+      padding: 11px;
+      background: transparent;
+      color: var(--bw-accent);
+      border: 1px solid var(--bw-accent);
+      border-radius: 8px;
+      font-family: var(--gddc-font-family);
+      font-size: 14px;
+      font-weight: 510;
+      cursor: pointer;
+      transition: background var(--bw-transition);
+      font-variation-settings: 'wdth' var(--gddc-font-width);
+    }
+
+    .login-btn-demo:hover {
+      background: var(--bw-accent-soft);
+    }
+
+    .login-footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--bw-text-subtle);
+    }
+
+    .login-footer a {
+      color: var(--bw-text-muted);
+      text-decoration: none;
+    }
+
+    .login-footer a:hover {
+      color: var(--bw-accent);
+    }
+
+    /* Page Footer */
+    .page-footer {
+      background: var(--bw-surface);
+      border-top: 1px solid var(--bw-border);
+      padding: 14px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .page-footer-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    .page-footer-links a {
+      font-size: 11px;
+      color: var(--bw-text-muted);
+      text-decoration: none;
+    }
+
+    .page-footer-links a:hover { color: var(--bw-accent); }
+
+    .page-footer-meta {
+      font-size: 11px;
+      color: var(--bw-text-subtle);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .vs-nfd-tag {
+      font-size: 9px;
+      font-weight: 600;
+      padding: 2px 7px;
+      background: var(--bw-surface-2);
+      border: 1px solid var(--bw-border);
+      border-radius: 4px;
+      color: var(--bw-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+
+<main class="login-wrap">
+  <div class="login-box">
+    <div class="login-logo">
+      <img src="../shared/logos/Schengen_C.svg" alt="GDDC Logo">
+      <span class="login-logo-title">Trainings BW</span>
+    </div>
+
+    <h1 class="login-heading">Informationsportal</h1>
+    <p class="login-sub">Melden Sie sich mit Ihren Zugangsdaten an.</p>
+
+    <div class="login-form-group">
+      <label class="login-label" for="email">E-Mail-Adresse</label>
+      <input type="email" id="email" class="login-input" placeholder="max.beispiel@gddc-sh.de" autocomplete="email">
+    </div>
+    <div class="login-form-group">
+      <label class="login-label" for="password">Passwort</label>
+      <input type="password" id="password" class="login-input" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button class="login-btn" type="button" onclick="window.location.href='dashboard.html'">Anmelden</button>
+
+    <hr class="login-divider">
+
+    <div class="login-demo-label">Demo-Zugang</div>
+    <p class="login-demo-hint">Für die Demo: Rolle auswählen und direkt einsteigen (kein Passwort erforderlich).</p>
+
+    <select class="login-select" id="demo-role">
+      <option value="admin">Administrator (AN) — GDDC Betrieb</option>
+      <option value="pl">Projektleitung GDDC</option>
+      <option value="dozent">Dozent</option>
+      <option value="bw-pruefer">Auftraggeber Bw (Prüfer)</option>
+      <option value="bw-beobachter">Auftraggeber Bw (Beobachter)</option>
+      <option value="auditor">Revisor / Auditor</option>
+    </select>
+
+    <button class="login-btn-demo" type="button" onclick="window.location.href='dashboard.html'">
+      Demo-Zugang ohne Passwort
+    </button>
+
+    <div class="login-footer">
+      <a href="../index.html">← Zurück zur Demo-Übersicht</a>
+      &nbsp;·&nbsp;
+      <a href="#">Passwort vergessen</a>
+    </div>
+  </div>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-links">
+    <a href="#">Impressum</a>
+    <a href="#">Datenschutz</a>
+    <a href="#">AGB</a>
+  </div>
+  <div class="page-footer-meta">
+    <span class="vs-nfd-tag">VS-NfD-geeignet</span>
+    <span>Serverstandort: Deutschland · GDDC GmbH</span>
+  </div>
+</footer>
+
+</body>
+</html>

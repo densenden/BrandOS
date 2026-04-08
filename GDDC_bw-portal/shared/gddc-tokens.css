@@ -1,0 +1,66 @@
+/* GDDC Design Tokens — Trainings BW Portal
+   Basis: GDDC Design System, angepasste Font-Pfade für bw-portal */
+
+@font-face {
+  font-family: 'ABC Schengen Variable';
+  src: url('fonts/ABCSchengenAVariable-Trial.woff2') format('woff2');
+  font-weight: 100 600;
+  font-stretch: 50% 200%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ABC Schengen Mono Variable';
+  src: url('fonts/ABCSchengenAMonoVariable-Trial.woff2') format('woff2');
+  font-weight: 100 600;
+  font-stretch: 50% 200%;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Spacing & Layout */
+  --gddc-spacing-card-padding: 24px;
+  --gddc-spacing-card-radius: 24px;
+  --gddc-spacing-card-gap: 32px;
+  --gddc-spacing-section-gap: 80px;
+
+  /* Icon Settings */
+  --gddc-icon-size: 24px;
+  --gddc-icon-stroke: 2;
+  --gddc-logo-stroke-width: 25px;
+
+  /* Typography Base */
+  --gddc-font-family: 'ABC Schengen Variable', 'Aeonik', 'Inter', sans-serif;
+  --gddc-font-mono: 'ABC Schengen Mono Variable', 'Fira Code', monospace;
+  --gddc-font-width: 100;
+
+  /* Typography - H1 */
+  --gddc-h1-size: 58px;
+  --gddc-h1-weight: 550;
+  --gddc-h1-line-height: 0.95;
+  --gddc-h1-letter-spacing: -0.02em;
+
+  /* Typography - H2 */
+  --gddc-h2-size: 36px;
+  --gddc-h2-weight: 562;
+  --gddc-h2-line-height: 1.15;
+  --gddc-h2-letter-spacing: -0.015em;
+
+  /* Typography - H3 */
+  --gddc-h3-size: 24px;
+  --gddc-h3-weight: 653;
+  --gddc-h3-line-height: 1.2;
+  --gddc-h3-letter-spacing: -0.01em;
+
+  /* Typography - Body */
+  --gddc-body-size: 20px;
+  --gddc-body-weight: 400;
+  --gddc-body-line-height: 1.5;
+
+  /* Typography - Mono */
+  --gddc-mono-size: 14px;
+  --gddc-mono-weight: 400;
+  --gddc-mono-line-height: 1.5;
+}

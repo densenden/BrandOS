@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mein Lernbereich — Trainings BW LMS</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <link rel="stylesheet" href="../shared/layout.css">
+  <link rel="stylesheet" href="../shared/components.css">
+</head>
+<body data-portal="lms" data-page="teilnehmer-dashboard" data-role="Teilnehmer" data-initials="KM">
+<script src="../shared/shell.js"></script>
+<main class="bw-content">
+
+      <!-- Welcome -->
+      <div class="bw-page-header">
+        <div class="bw-page-header-row">
+          <div>
+            <h1>Willkommen, Klaus!</h1>
+            <p>Dein nächster Lernabschnitt: <strong>STS-01 Theorie — Modul 3: Luftraumstruktur</strong></p>
+          </div>
+          <a href="kurs-ansicht.html?kurs=sts01" class="bw-btn bw-btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Weiterlernen
+          </a>
+        </div>
+      </div>
+
+      <!-- Meine Kurse -->
+      <section class="bw-section">
+        <h2 style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--bw-text-muted);margin-bottom:16px;">Meine Kurse</h2>
+        <div class="bw-grid-3">
+
+          <!-- STS-01 -->
+          <div class="bw-card">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;">
+              <div>
+                <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--bw-text-subtle);margin-bottom:4px;">Kurs</div>
+                <div style="font-size:16px;font-weight:560;color:var(--bw-text);">STS-01 Theorie</div>
+              </div>
+              <span class="bw-badge bw-badge-info">Aktiv</span>
+            </div>
+            <div style="font-size:13px;color:var(--bw-text-muted);margin-bottom:16px;">Basisausbildung Spezieller Kategorie · 5 Module</div>
+            <div style="margin-bottom:8px;display:flex;justify-content:space-between;font-size:12px;color:var(--bw-text-muted);">
+              <span>Fortschritt</span><span>60%</span>
+            </div>
+            <div class="bw-progress" style="margin-bottom:16px;">
+              <div class="bw-progress-bar" style="width:60%;"></div>
+            </div>
+            <a href="kurs-ansicht.html" class="bw-btn bw-btn-primary bw-btn-sm" style="width:100%;justify-content:center;">Fortsetzen</a>
+          </div>
+
+          <!-- STS-02 -->
+          <div class="bw-card">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;">
+              <div>
+                <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--bw-text-subtle);margin-bottom:4px;">Kurs</div>
+                <div style="font-size:16px;font-weight:560;color:var(--bw-text);">STS-02 Praxis</div>
+              </div>
+              <span class="bw-badge bw-badge-neutral">Ausstehend</span>
+            </div>
+            <div style="font-size:13px;color:var(--bw-text-muted);margin-bottom:16px;">Praxisausbildung STS-02 · 3 Module</div>
+            <div style="margin-bottom:8px;display:flex;justify-content:space-between;font-size:12px;color:var(--bw-text-muted);">
+              <span>Fortschritt</span><span>0%</span>
+            </div>
+            <div class="bw-progress" style="margin-bottom:16px;">
+              <div class="bw-progress-bar" style="width:0%;"></div>
+            </div>
+            <a href="kurskatalog.html" class="bw-btn bw-btn-ghost bw-btn-sm" style="width:100%;justify-content:center;">Einschreiben</a>
+          </div>
+
+          <!-- A2 -->
+          <div class="bw-card">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;">
+              <div>
+                <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--bw-text-subtle);margin-bottom:4px;">Kurs</div>
+                <div style="font-size:16px;font-weight:560;color:var(--bw-text);">A2 Kompakt</div>
+              </div>
+              <span class="bw-badge bw-badge-neutral">Ausstehend</span>
+            </div>
+            <div style="font-size:13px;color:var(--bw-text-muted);margin-bottom:16px;">Vorbereitung A2-Kategorie · 4 Module</div>
+            <div style="margin-bottom:8px;display:flex;justify-content:space-between;font-size:12px;color:var(--bw-text-muted);">
+              <span>Fortschritt</span><span>0%</span>
+            </div>
+            <div class="bw-progress" style="margin-bottom:16px;">
+              <div class="bw-progress-bar" style="width:0%;"></div>
+            </div>
+            <a href="kurskatalog.html" class="bw-btn bw-btn-ghost bw-btn-sm" style="width:100%;justify-content:center;">Einschreiben</a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Nächste Schritte + Prüfungstrainer -->
+      <section class="bw-section">
+        <div class="bw-grid-2">
+          <div class="bw-card">
+            <div class="bw-card-header">
+              <div class="bw-card-title">Nächste Schritte</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--bw-accent-soft);border-radius:10px;">
+                <div style="width:32px;height:32px;background:var(--bw-accent);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div>
+                  <div style="font-size:13px;font-weight:540;color:var(--bw-accent);">STS-01 Modul 3 abschließen</div>
+                  <div style="font-size:12px;color:var(--bw-text-muted);">Luftraumstruktur · ~25 Min.</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--bw-border);border-radius:10px;">
+                <div style="width:32px;height:32px;background:var(--bw-surface-2);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--bw-text-muted)" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                </div>
+                <div>
+                  <div style="font-size:13px;font-weight:540;color:var(--bw-text);">Zwischentest STS-01</div>
+                  <div style="font-size:12px;color:var(--bw-text-muted);">Freigeschaltet nach Modul 4</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--bw-border);border-radius:10px;">
+                <div style="width:32px;height:32px;background:var(--bw-surface-2);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--bw-text-muted)" stroke-width="2"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+                </div>
+                <div>
+                  <div style="font-size:13px;font-weight:540;color:var(--bw-text);">Zertifikat STS-01 erhalten</div>
+                  <div style="font-size:12px;color:var(--bw-text-muted);">Nach bestandenem Abschlusstest</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STS-Prüfungstrainer Quick Access -->
+          <div class="bw-card" style="background:var(--bw-accent);border-color:var(--bw-accent);">
+            <div style="margin-bottom:16px;">
+              <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.7);margin-bottom:8px;">Jetzt üben</div>
+              <div style="font-size:20px;font-weight:560;color:white;margin-bottom:8px;">STS-Prüfungstrainer V2</div>
+              <div style="font-size:13px;color:rgba(255,255,255,.8);line-height:1.5;">Trainiere gezielt für die STS-Prüfung mit dem offiziellen GDDC-Prüfungstrainer. Über 200 Fragen, adaptives Lernen.</div>
+            </div>
+            <a href="pruefungstrainer.html" style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:white;color:var(--bw-accent);border-radius:8px;font-size:14px;font-weight:540;text-decoration:none;transition:opacity 150ms ease;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Prüfungstrainer starten
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+<script src="../shared/shell-end.js"></script>
+<script src="../shared/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STS-01 Theorie — Trainings BW</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <link rel="stylesheet" href="../shared/layout.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <style>
+    .kurs-layout { display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: start; }
+    .kurs-toc { background: var(--bw-surface); border: 1px solid var(--bw-border); border-radius: var(--bw-card-radius); overflow: hidden; position: sticky; top: 80px; }
+    .kurs-toc-header { padding: 16px 20px; border-bottom: 1px solid var(--bw-border); }
+    .kurs-toc-title { font-size: 13px; font-weight: 600; color: var(--bw-text-muted); text-transform: uppercase; letter-spacing: .06em; }
+    .kurs-toc-progress { margin-top: 8px; }
+    .kurs-toc-progress-text { font-size: 12px; color: var(--bw-text-muted); margin-bottom: 6px; }
+    .kurs-module-list { padding: 8px 0; }
+    .kurs-module { }
+    .kurs-module-header { padding: 10px 20px; font-size: 12px; font-weight: 600; color: var(--bw-text-muted); text-transform: uppercase; letter-spacing: .06em; }
+    .kurs-le { display: flex; align-items: center; gap: 10px; padding: 9px 20px; font-size: 13px; cursor: pointer; transition: background 150ms; text-decoration: none; color: var(--bw-text); }
+    .kurs-le:hover { background: var(--bw-surface-2); }
+    .kurs-le.active { background: var(--bw-accent-soft); color: var(--bw-accent); font-weight: 520; }
+    .kurs-le.done { color: var(--bw-text-muted); }
+    .kurs-le-status { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--bw-border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .kurs-le-status.done { background: var(--bw-success); border-color: var(--bw-success); }
+    .kurs-le-status.done svg { display: block; }
+    .kurs-le-status svg { width: 10px; height: 10px; stroke: #fff; display: none; }
+    .kurs-le-status.active-dot { border-color: var(--bw-accent); }
+    .kurs-le-status.active-dot::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--bw-accent); }
+
+    .kurs-content-card { background: var(--bw-bg); border: 1px solid var(--bw-border); border-radius: var(--bw-card-radius); overflow: hidden; }
+    .kurs-content-banner { background: var(--bw-accent); padding: 32px; color: #fff; }
+    .kurs-content-banner .overline { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .8; margin-bottom: 8px; }
+    .kurs-content-banner h2 { font-size: 24px; font-weight: 560; margin: 0 0 8px; }
+    .kurs-content-banner .meta { font-size: 13px; opacity: .8; }
+    .kurs-content-body { padding: 32px; }
+    .kurs-content-body p { font-size: 15px; line-height: 1.65; color: var(--bw-text); margin-bottom: 16px; }
+    .kurs-content-body h3 { font-size: 17px; font-weight: 560; margin: 24px 0 10px; }
+    .kurs-content-body ul { margin: 0 0 16px 0; padding-left: 20px; }
+    .kurs-content-body ul li { font-size: 15px; line-height: 1.6; color: var(--bw-text); margin-bottom: 6px; }
+    .kurs-highlight { background: var(--bw-accent-soft); border-left: 3px solid var(--bw-accent); border-radius: 4px; padding: 14px 16px; margin: 20px 0; font-size: 14px; }
+    .kurs-nav-row { padding: 20px 32px; border-top: 1px solid var(--bw-border); display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body data-portal="lms" data-page="kurskatalog" data-role="Teilnehmer" data-initials="MM">
+<script src="../shared/shell.js"></script>
+<main class="bw-content">
+      <nav class="bw-breadcrumb"><a href="teilnehmer-dashboard.html">Dashboard</a><span class="bw-breadcrumb-sep">/</span><a href="kurskatalog.html">Kurskatalog</a><span class="bw-breadcrumb-sep">/</span><span>STS-01 Theorie</span></nav>
+
+      <div class="kurs-layout">
+        <!-- TOC Sidebar -->
+        <aside class="kurs-toc">
+          <div class="kurs-toc-header">
+            <div class="kurs-toc-title">STS-01 Theorie</div>
+            <div class="kurs-toc-progress">
+              <div class="kurs-toc-progress-text">Fortschritt: 60 %</div>
+              <div class="bw-progress"><div class="bw-progress-bar" style="width:60%;"></div></div>
+            </div>
+          </div>
+          <div class="kurs-module-list">
+            <div class="kurs-module">
+              <div class="kurs-module-header">Modul 1 — Rechtliches</div>
+              <a href="lerneinheit-player.html" class="kurs-le done">
+                <div class="kurs-le-status done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                Luftrecht Grundlagen
+              </a>
+              <a href="lerneinheit-player.html" class="kurs-le done">
+                <div class="kurs-le-status done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                UAS-Kategorien EU
+              </a>
+              <a href="lerneinheit-player.html" class="kurs-le done">
+                <div class="kurs-le-status done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                Registrierungspflicht
+              </a>
+            </div>
+            <div class="kurs-module">
+              <div class="kurs-module-header">Modul 2 — Luftraum</div>
+              <a href="lerneinheit-player.html" class="kurs-le active">
+                <div class="kurs-le-status active-dot"></div>
+                Luftraumstruktur
+              </a>
+              <a href="lerneinheit-player.html" class="kurs-le">
+                <div class="kurs-le-status"></div>
+                Sicherheitsabstände
+              </a>
+              <a href="lerneinheit-player.html" class="kurs-le">
+                <div class="kurs-le-status"></div>
+                Flugverbotszonen
+              </a>
+            </div>
+            <div class="kurs-module">
+              <div class="kurs-module-header">Modul 3 — Technik</div>
+              <a href="lerneinheit-player.html" class="kurs-le">
+                <div class="kurs-le-status"></div>
+                Drohnentypen Übersicht
+              </a>
+              <a href="lerneinheit-player.html" class="kurs-le">
+                <div class="kurs-le-status"></div>
+                Akku &amp; Reichweite
+              </a>
+              <a href="zwischentest.html" class="kurs-le" style="color:var(--bw-accent);font-weight:520;">
+                <div class="kurs-le-status" style="border-color:var(--bw-accent);"><svg viewBox="0 0 24 24" fill="none" stroke="var(--bw-accent)" stroke-width="1.5" style="display:block;width:10px;height:10px;"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
+                Zwischentest
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div>
+          <div class="kurs-content-card">
+            <div class="kurs-content-banner">
+              <div class="overline">Modul 2 · Lerneinheit 4</div>
+              <h2>Luftraumstruktur in Deutschland</h2>
+              <div class="meta">Lesezeit ca. 15 Minuten · STS-01 Theorie</div>
+            </div>
+            <div class="kurs-content-body">
+              <p>Der deutsche Luftraum ist in verschiedene Klassen und Zonen unterteilt, die den Betrieb von UAS (Unmanned Aircraft Systems) erheblich beeinflussen. Als Drohnenführer müssen Sie die relevanten Luftraumstrukturen kennen und vor jedem Flug überprüfen.</p>
+
+              <h3>Luftraumklassen nach ICAO</h3>
+              <p>Deutschland nutzt die internationalen ICAO-Luftraumklassen A bis G. Für den UAS-Betrieb in der offenen Kategorie sind primär folgende Klassen relevant:</p>
+              <ul>
+                <li><strong>Klasse G (unkontrollierter Luftraum):</strong> Bis 500 ft AGL außerhalb von Kontrollzonen in der Regel für UAS bis 120 m nutzbar. Sichtverbindung muss jederzeit bestehen.</li>
+                <li><strong>Klasse D/C (kontrollierter Luftraum):</strong> Umgebung von Flughäfen und Kontrollzonen. Nur mit Genehmigung der zuständigen Flugsicherung.</li>
+                <li><strong>Klasse E:</strong> Oberer unkontrollierter Luftraum, ab ca. 1000–2500 ft — für UAS nicht relevant.</li>
+              </ul>
+
+              <div class="kurs-highlight">
+                <strong>Wichtig:</strong> Die maximale Flughöhe von 120 m AGL (above ground level) gilt für alle UAS der offenen Kategorie. Abweichungen erfordern spezielle Genehmigungen und fallen in die spezifische Kategorie.
+              </div>
+
+              <h3>Geografische UAS-Zonen (GEO-Zonen)</h3>
+              <p>Neben den klassischen Luftraumklassen definiert die UAS-Durchführungsverordnung (EU) 2021/664 sogenannte GEO-Zonen. In Deutschland werden diese über das DFS-Tool "DFS Aviation" visualisiert:</p>
+              <ul>
+                <li><strong>No-Drone-Zones (NDZ):</strong> Absolute Flugverbote, z. B. um Flughäfen (Radius 1 km Kernzone, 5 km Erweiterungszone), militärische Anlagen, Gefängnisse, Atomkraftwerke.</li>
+                <li><strong>Restricted Drone Zones (RDZ):</strong> Betrieb nur mit besonderer Genehmigung, z. B. über Menschenansammlungen, in Naturschutzgebieten.</li>
+                <li><strong>Conditional Drone Zones:</strong> Betrieb möglich, jedoch unter Auflagen (z. B. maximale Höhe reduziert, Anmeldepflicht).</li>
+              </ul>
+
+              <h3>Vorflugcheck Luftraum</h3>
+              <p>Vor jedem Flug ist eine Luftraumprüfung Pflicht. Nutzen Sie folgende Ressourcen:</p>
+              <ul>
+                <li>DFS AIM Germany / Droniq App für aktuelle GEO-Zonen</li>
+                <li>NOTAM-Abfrage (Notice to Airmen) für temporäre Beschränkungen</li>
+                <li>Lokale Luftaufsichtsbehörde für dauerhafte Sondergenehmigungen</li>
+              </ul>
+            </div>
+            <div class="kurs-nav-row">
+              <a href="lerneinheit-player.html" class="bw-btn bw-btn-ghost" style="text-decoration:none;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                Zurück
+              </a>
+              <div style="font-size:13px;color:var(--bw-text-muted);">4 / 9 Lerneinheiten</div>
+              <a href="lerneinheit-player.html" class="bw-btn bw-btn-primary" style="text-decoration:none;">
+                Als abgeschlossen markieren
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+<script src="../shared/shell-end.js"></script>
+<script src="../shared/nav.js"></script>
+</body>
+</html>

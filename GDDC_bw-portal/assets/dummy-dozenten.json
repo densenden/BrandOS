@@ -1,0 +1,241 @@
+{
+  "dozenten": [
+    {
+      "id": "DOZ-001",
+      "vorname": "Klaus",
+      "nachname": "Wintermann",
+      "email": "k.wintermann@gddc-sh.de",
+      "telefon": "+49 431 88712-11",
+      "rolle": "Dozent",
+      "status": "aktiv",
+      "eingestellt": "2023-03-15",
+      "qualifikationen": [
+        {
+          "typ": "STS-01",
+          "bezeichnung": "STS-01 Standardszenario Zulassung",
+          "ausstellendeBehoerde": "LBA",
+          "ausstelldatum": "2023-03-15",
+          "ablaufdatum": "2028-03-14",
+          "dokumentHash": "sha256:a1b2c3d4e5f67890abcdef1234567890abcdef1234567890abcdef1234567890",
+          "dokumentDateiname": "STS01-Zulassung-Wintermann.pdf",
+          "status": "gueltig"
+        },
+        {
+          "typ": "STS-02",
+          "bezeichnung": "STS-02 Standardszenario Zulassung",
+          "ausstellendeBehoerde": "LBA",
+          "ausstelldatum": "2023-06-01",
+          "ablaufdatum": "2028-05-31",
+          "dokumentHash": "sha256:b2c3d4e5f67890abcdef1234567890abcdef1234567890abcdef1234567890a1",
+          "dokumentDateiname": "STS02-Zulassung-Wintermann.pdf",
+          "status": "gueltig"
+        },
+        {
+          "typ": "A2",
+          "bezeichnung": "A2-Fernpiloten-Zeugnis",
+          "ausstellendeBehoerde": "LBA",
+          "ausstelldatum": "2022-09-20",
+          "ablaufdatum": "2027-09-19",
+          "dokumentHash": "sha256:c3d4e5f67890abcdef1234567890abcdef1234567890abcdef1234567890a1b2",
+          "dokumentDateiname": "A2-Zeugnis-Wintermann.pdf",
+          "status": "gueltig"
+        }
+      ],
+      "kurse": ["STS-01 Theorie", "STS-01 Praxis", "STS-02 Theorie"],
+      "aktuelleGruppen": ["STS-01 Kurs — April 2026"],
+      "notiz": "Leitdozent STS-01. Erfahrung aus Bw-Umfeld, militärischer Hintergrund."
+    },
+    {
+      "id": "DOZ-002",
+      "vorname": "Sandra",
+      "nachname": "Breitmoser",
+      "email": "s.breitmoser@gddc-sh.de",
+      "telefon": "+49 431 88712-12",
+      "rolle": "Dozentin",
+      "status": "aktiv",
+      "eingestellt": "2023-07-01",
+      "qualifikationen": [
+        {
+          "typ": "STS-01",
+          "bezeichnung": "STS-01 Standardszenario Zulassung",
+          "ausstellendeBehoerde": "LBA",
+          "ausstelldatum": "2023-07-01",
+          "ablaufdatum": "2028-06-30",
+          "dokumentHash": "sha256:d4e5f67890abcdef1234567890abcdef1234567890abcdef1234567890a1b2c3",
+          "dokumentDateiname": "STS01-Zulassung-Breitmoser.pdf",
+          "status": "gueltig"
+        },
+        {
+          "typ": "A2",
+          "bezeichnung": "A2-Fernpiloten-Zeugnis",
+          "ausstellendeBehoerde": "LBA",
+          "ausstelldatum": "2023-02-14",
+          "ablaufdatum": "2028-02-13",
+          "dokumentHash": "sha256:e5f67890abcdef1234567890abcdef1234567890abcdef1234567890a1b2c3d4",
+          "dokumentDateiname": "A2-Zeugnis-Breitmoser.pdf",
+          "status": "gueltig"
+        },
+        {
+          "typ": "LufABw",
+          "bezeichnung": "Zulassung Luftfahrtamt der Bundeswehr",
+          "ausstellendeBehoerde": "LufABw",
+          "ausstelldatum": "2023-05-10",
+          "ablaufdatum": "2025-05-09",
+          "dokumentHash": "sha256:f67890abcdef1234567890abcdef1234567890abcdef1234567890a1b2c3d4e5",
+          "dokumentDateiname": "LufABw-Zulassung-Breitmoser.pdf",
+          "status": "laeuft_ab_bald",
+          "warnungTage": 31
+        }
+      ],
+      "kurse": ["A2 Kompakt", "STS-01 Theorie"],
+      "aktuelleGruppen": ["A2-Vorbereitung — März 2026"],
+      "notiz": "Spezialisierung A2. LufABw-Verlängerung in Bearbeitung."
+    },
+    {
+      "id": "DOZ-003",
+      "vorname": "Thomas",
+      "nachname": "Klebinger",
+      "email": "t.klebinger@gddc-sh.de",
+      "telefon": "+49 431 88712-13",
+      "rolle": "Dozent",
+      "status": "aktiv",
+      "eingestellt": "2024-01-15",
+      "qualifikationen": [
+        {
+          "typ": "STS-02",
+          "bezeichnung": "STS-02 Standardszenario Zulassung",
+          "ausstellendeBehoerde": "LBA",
+          "ausstelldatum": "2024-01-15",
+          "ablaufdatum": "2029-01-14",
+          "dokumentHash": "sha256:7890abcdef1234567890abcdef1234567890abcdef1234567890a1b2c3d4e5f6",
+          "dokumentDateiname": "STS02-Zulassung-Klebinger.pdf",
+          "status": "gueltig"
+        },
+        {
+          "typ": "A2",
+          "bezeichnung": "A2-Fernpiloten-Zeugnis",
+          "ausstellendeBehoerde": "LBA",
+          "ausstelldatum": "2024-01-15",
+          "ablaufdatum": "2029-01-14",
+          "dokumentHash": "sha256:890abcdef1234567890abcdef1234567890abcdef1234567890a1b2c3d4e5f67",
+          "dokumentDateiname": "A2-Zeugnis-Klebinger.pdf",
+          "status": "gueltig"
+        }
+      ],
+      "kurse": ["STS-02 Theorie", "STS-02 Praxis"],
+      "aktuelleGruppen": ["STS-02 Spezial — Bw-Einheit"],
+      "notiz": "Einsatz geplant ab 15.05.2026, Gruppe STS-02 Bw."
+    },
+    {
+      "id": "DOZ-004",
+      "vorname": "Maria",
+      "nachname": "Felsenbach",
+      "email": "m.felsenbach@gddc-sh.de",
+      "telefon": "+49 431 88712-14",
+      "rolle": "Dozentin",
+      "status": "aktiv",
+      "eingestellt": "2022-11-01",
+      "qualifikationen": [
+        {
+          "typ": "STS-01",
+          "bezeichnung": "STS-01 Standardszenario Zulassung",
+          "ausstellendeBehoerde": "LBA",
+          "ausstelldatum": "2022-11-01",
+          "ablaufdatum": "2027-10-31",
+          "dokumentHash": "sha256:90abcdef1234567890abcdef1234567890abcdef1234567890a1b2c3d4e5f678",
+          "dokumentDateiname": "STS01-Zulassung-Felsenbach.pdf",
+          "status": "gueltig"
+        },
+        {
+          "typ": "STS-02",
+          "bezeichnung": "STS-02 Standardszenario Zulassung",
+          "ausstellendeBehoerde": "LBA",
+          "ausstelldatum": "2022-11-01",
+          "ablaufdatum": "2027-10-31",
+          "dokumentHash": "sha256:0abcdef1234567890abcdef1234567890abcdef1234567890a1b2c3d4e5f6789",
+          "dokumentDateiname": "STS02-Zulassung-Felsenbach.pdf",
+          "status": "gueltig"
+        },
+        {
+          "typ": "A2",
+          "bezeichnung": "A2-Fernpiloten-Zeugnis",
+          "ausstellendeBehoerde": "LBA",
+          "ausstelldatum": "2021-06-15",
+          "ablaufdatum": "2026-06-14",
+          "dokumentHash": "sha256:abcdef1234567890abcdef1234567890abcdef1234567890a1b2c3d4e5f67890",
+          "dokumentDateiname": "A2-Zeugnis-Felsenbach.pdf",
+          "status": "laeuft_ab_bald",
+          "warnungTage": 67
+        },
+        {
+          "typ": "LufABw",
+          "bezeichnung": "Zulassung Luftfahrtamt der Bundeswehr",
+          "ausstellendeBehoerde": "LufABw",
+          "ausstelldatum": "2022-11-01",
+          "ablaufdatum": "2027-10-31",
+          "dokumentHash": "sha256:bcdef1234567890abcdef1234567890abcdef1234567890a1b2c3d4e5f678901",
+          "dokumentDateiname": "LufABw-Zulassung-Felsenbach.pdf",
+          "status": "gueltig"
+        }
+      ],
+      "kurse": ["STS-01 Theorie", "STS-02 Theorie", "A2 Kompakt", "C0–C4 Regulatorik"],
+      "aktuelleGruppen": [],
+      "notiz": "Erfahrenste Dozentin. A2-Zeugnis-Verlängerung 2026 einplanen."
+    },
+    {
+      "id": "DOZ-005",
+      "vorname": "Ralf",
+      "nachname": "Steingrüber",
+      "email": "r.steingrueber@gddc-sh.de",
+      "telefon": "+49 431 88712-15",
+      "rolle": "Dozent",
+      "status": "aktiv",
+      "eingestellt": "2024-09-01",
+      "qualifikationen": [
+        {
+          "typ": "STS-01",
+          "bezeichnung": "STS-01 Standardszenario Zulassung",
+          "ausstellendeBehoerde": "LBA",
+          "ausstelldatum": "2024-09-01",
+          "ablaufdatum": "2029-08-31",
+          "dokumentHash": "sha256:cdef1234567890abcdef1234567890abcdef1234567890a1b2c3d4e5f6789012",
+          "dokumentDateiname": "STS01-Zulassung-Steingrueber.pdf",
+          "status": "gueltig"
+        }
+      ],
+      "kurse": ["STS-01 Theorie"],
+      "aktuelleGruppen": [],
+      "notiz": "Neuzugang. STS-02-Qualifikation in Vorbereitung (geplant Q3 2026)."
+    },
+    {
+      "id": "DOZ-006",
+      "vorname": "Heike",
+      "nachname": "Nordmann",
+      "email": "h.nordmann@gddc-sh.de",
+      "telefon": "+49 431 88712-16",
+      "rolle": "Dozentin",
+      "status": "inaktiv",
+      "eingestellt": "2021-04-01",
+      "qualifikationen": [
+        {
+          "typ": "STS-01",
+          "bezeichnung": "STS-01 Standardszenario Zulassung",
+          "ausstellendeBehoerde": "LBA",
+          "ausstelldatum": "2021-04-01",
+          "ablaufdatum": "2026-03-31",
+          "dokumentHash": "sha256:def1234567890abcdef1234567890abcdef1234567890a1b2c3d4e5f67890123",
+          "dokumentDateiname": "STS01-Zulassung-Nordmann.pdf",
+          "status": "abgelaufen"
+        }
+      ],
+      "kurse": [],
+      "aktuelleGruppen": [],
+      "notiz": "Zulassung abgelaufen. Verlängerung nicht beantragt — zurzeit inaktiv."
+    }
+  ],
+  "_meta": {
+    "generiert": "2026-04-08",
+    "zweck": "Dummy-Daten für GDDC Trainings BW Demo (Ausschreibung 6003003515)",
+    "hinweis": "Alle Personen und Qualifikationsnummern sind fiktiv. Keine echten Personen."
+  }
+}

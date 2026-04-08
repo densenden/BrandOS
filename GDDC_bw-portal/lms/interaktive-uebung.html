@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interaktive Übungen — Trainings BW</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <link rel="stylesheet" href="../shared/layout.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <style>
+    .uebung-card { background: var(--bw-bg); border: 1px solid var(--bw-border); border-radius: var(--bw-card-radius); overflow: hidden; margin-bottom: 32px; }
+    .uebung-header { padding: 20px 24px; border-bottom: 1px solid var(--bw-border); display: flex; align-items: center; gap: 12px; }
+    .uebung-num { width: 32px; height: 32px; border-radius: 50%; background: var(--bw-accent-soft); color: var(--bw-accent); font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .uebung-title { font-size: 16px; font-weight: 560; }
+    .uebung-type-badge { margin-left: auto; }
+    .uebung-body { padding: 24px; }
+
+    /* Hotspot */
+    .hotspot-img-wrap { position: relative; border-radius: 8px; overflow: hidden; background: var(--bw-surface-2); border: 1px solid var(--bw-border); margin-bottom: 16px; user-select: none; }
+    .hotspot-img-wrap img { width: 100%; height: 280px; object-fit: cover; opacity: .6; }
+    .hotspot-img-placeholder { width: 100%; height: 280px; background: linear-gradient(135deg, #1F4FBF22 0%, #1F4FBF11 100%); display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--bw-text-muted); }
+    .hotspot-point { position: absolute; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #fff; transition: transform 150ms; }
+    .hotspot-point:hover { transform: scale(1.2); }
+    .hotspot-point.correct { background: var(--bw-success); border-color: var(--bw-success); }
+    .hotspot-point.wrong { background: var(--bw-danger); border-color: var(--bw-danger); }
+    .hotspot-point.neutral { background: var(--bw-accent); }
+
+    /* Drag & Drop */
+    .dnd-container { display: flex; gap: 24px; }
+    .dnd-items { flex: 1; }
+    .dnd-zones { flex: 1; }
+    .dnd-item { background: var(--bw-surface); border: 1px solid var(--bw-border); border-radius: 8px; padding: 10px 14px; font-size: 13px; cursor: grab; margin-bottom: 8px; transition: box-shadow 150ms; display: flex; align-items: center; gap: 8px; }
+    .dnd-item:active { cursor: grabbing; box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+    .dnd-item.placed { opacity: .4; pointer-events: none; }
+    .dnd-zone { border: 2px dashed var(--bw-border); border-radius: 8px; padding: 14px; min-height: 60px; margin-bottom: 8px; transition: border-color 150ms, background 150ms; font-size: 13px; }
+    .dnd-zone.drag-over { border-color: var(--bw-accent); background: var(--bw-accent-soft); }
+    .dnd-zone.correct { border-color: var(--bw-success); background: #E6F7ED; }
+    .dnd-zone.wrong { border-color: var(--bw-danger); background: #FEE9E8; }
+    .dnd-zone-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--bw-text-muted); margin-bottom: 6px; }
+
+    /* Szenario */
+    .szenario-scenario { background: var(--bw-surface); border-radius: 8px; padding: 16px 20px; margin-bottom: 20px; font-size: 15px; line-height: 1.6; border-left: 3px solid var(--bw-accent); }
+    .szenario-option { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border: 1.5px solid var(--bw-border); border-radius: 8px; margin-bottom: 10px; cursor: pointer; transition: border-color 150ms, background 150ms; }
+    .szenario-option:hover { border-color: var(--bw-accent); background: var(--bw-accent-soft); }
+    .szenario-option.selected { border-color: var(--bw-accent); background: var(--bw-accent-soft); }
+    .szenario-option.correct { border-color: var(--bw-success); background: #E6F7ED; }
+    .szenario-option.wrong { border-color: var(--bw-danger); background: #FEE9E8; }
+    .szenario-radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--bw-border); flex-shrink: 0; margin-top: 1px; }
+    .szenario-option.selected .szenario-radio { border-color: var(--bw-accent); background: var(--bw-accent); }
+    .feedback-box { padding: 12px 16px; border-radius: 8px; font-size: 14px; margin-top: 12px; display: none; }
+    .feedback-box.show { display: block; }
+    .feedback-box.correct { background: #E6F7ED; color: var(--bw-success); }
+    .feedback-box.wrong { background: #FEE9E8; color: var(--bw-danger); }
+  </style>
+</head>
+<body data-portal="lms" data-page="interaktive-uebung" data-role="Teilnehmer" data-initials="MM">
+<script src="../shared/shell.js"></script>
+<main class="bw-content">
+  <nav class="bw-breadcrumb"><a href="teilnehmer-dashboard.html">Dashboard</a><span class="bw-breadcrumb-sep">/</span><span>Interaktive Übungen</span></nav>
+  <div class="bw-page-header">
+    <h1>Interaktive Übungen</h1>
+    <p>3 Übungstypen · STS-01 Vertiefung · Kein Test — kein Einfluss auf Abschluss</p>
+  </div>
+
+  <!-- Übung 1: Hotspot -->
+  <div class="uebung-card">
+    <div class="uebung-header">
+      <div class="uebung-num">1</div>
+      <div>
+        <div class="uebung-title">Luftraum-Hotspot: Wo darf ich fliegen?</div>
+        <div style="font-size:13px;color:var(--bw-text-muted);">Klicken Sie auf die Bereiche im Bild, in denen ein STS-01-Betrieb zulässig ist.</div>
+      </div>
+      <span class="bw-badge bw-badge-info uebung-type-badge">Hotspot</span>
+    </div>
+    <div class="uebung-body">
+      <div class="hotspot-img-wrap" id="hotspot-wrap">
+        <div class="hotspot-img-placeholder">
+          <div style="text-align:center;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--bw-accent)" stroke-width="1.5" style="margin-bottom:8px;"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+            <div>Luftraumkarte Deutschland (Demo)</div>
+            <div style="font-size:12px;margin-top:4px;">Klicken Sie auf die markierten Punkte</div>
+          </div>
+        </div>
+        <!-- Hotspot-Punkte -->
+        <div class="hotspot-point neutral" style="top:30%;left:20%;" onclick="checkHotspot(this, true)" title="Bereich A">A</div>
+        <div class="hotspot-point neutral" style="top:55%;left:45%;" onclick="checkHotspot(this, false)" title="Bereich B (CTR)">B</div>
+        <div class="hotspot-point neutral" style="top:25%;left:65%;" onclick="checkHotspot(this, true)" title="Bereich C">C</div>
+        <div class="hotspot-point neutral" style="top:70%;left:75%;" onclick="checkHotspot(this, false)" title="Bereich D (ED-R)">D</div>
+      </div>
+      <div style="font-size:13px;color:var(--bw-text-muted);">Grün = zulässig · Rot = nicht zulässig ohne Genehmigung</div>
+    </div>
+  </div>
+
+  <!-- Übung 2: Drag & Drop -->
+  <div class="uebung-card">
+    <div class="uebung-header">
+      <div class="uebung-num">2</div>
+      <div>
+        <div class="uebung-title">Zuordnung: Luftraumklassen und UAS-Rechte</div>
+        <div style="font-size:13px;color:var(--bw-text-muted);">Ordnen Sie die Betriebsregeln den richtigen Luftraumklassen zu.</div>
+      </div>
+      <span class="bw-badge bw-badge-geprueft uebung-type-badge">Drag & Drop</span>
+    </div>
+    <div class="uebung-body">
+      <div class="dnd-container">
+        <div class="dnd-items">
+          <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--bw-text-muted);margin-bottom:10px;">Betriebsregeln</div>
+          <div class="dnd-item" draggable="true" data-id="a" ondragstart="dragStart(event)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l4-4 4 4m0 6l-4 4-4-4"/></svg>
+            Freier Betrieb bis 120 m AGL
+          </div>
+          <div class="dnd-item" draggable="true" data-id="b" ondragstart="dragStart(event)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l4-4 4 4m0 6l-4 4-4-4"/></svg>
+            ATC-Freigabe vor Einflug
+          </div>
+          <div class="dnd-item" draggable="true" data-id="c" ondragstart="dragStart(event)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l4-4 4 4m0 6l-4 4-4-4"/></svg>
+            TWR-Freigabe erforderlich (CTR)
+          </div>
+          <div class="dnd-item" draggable="true" data-id="d" ondragstart="dragStart(event)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l4-4 4 4m0 6l-4 4-4-4"/></svg>
+            Kein UAS-Betrieb (nur IFR)
+          </div>
+        </div>
+        <div class="dnd-zones">
+          <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--bw-text-muted);margin-bottom:10px;">Luftraumklassen</div>
+          <div><div class="dnd-zone-label">Klasse G</div><div class="dnd-zone" data-accept="a" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="dropItem(event, this)">Hier ablegen…</div></div>
+          <div><div class="dnd-zone-label">Klasse D/C</div><div class="dnd-zone" data-accept="b" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="dropItem(event, this)">Hier ablegen…</div></div>
+          <div><div class="dnd-zone-label">CTR</div><div class="dnd-zone" data-accept="c" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="dropItem(event, this)">Hier ablegen…</div></div>
+          <div><div class="dnd-zone-label">Klasse A</div><div class="dnd-zone" data-accept="d" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="dropItem(event, this)">Hier ablegen…</div></div>
+        </div>
+      </div>
+      <button class="bw-btn bw-btn-outline bw-btn-sm" style="margin-top:12px;" onclick="resetDnd()">Zurücksetzen</button>
+    </div>
+  </div>
+
+  <!-- Übung 3: Szenario -->
+  <div class="uebung-card">
+    <div class="uebung-header">
+      <div class="uebung-num">3</div>
+      <div>
+        <div class="uebung-title">Szenario-Auswahl: Entscheidungsübung</div>
+        <div style="font-size:13px;color:var(--bw-text-muted);">Lesen Sie das Szenario und wählen Sie die korrekte Handlungsoption.</div>
+      </div>
+      <span class="bw-badge bw-badge-warning uebung-type-badge">Szenario</span>
+    </div>
+    <div class="uebung-body">
+      <div class="szenario-scenario">
+        <strong>Szenario:</strong> Sie planen einen STS-01-Einsatz für eine Infrastrukturinspektion 15 km außerhalb von Kiel. Das Gebiet liegt laut DFS-Karte in Luftraumklasse G unterhalb 700 ft. Eine NOTAM meldet ab 14:00 Uhr ein aktives ED-R-Gebiet in 8 km Entfernung, das Ihren Flugpfad berührt. Der Auftrag soll um 13:00 Uhr beginnen. Was tun Sie?
+      </div>
+      <div id="sz-opts">
+        <div class="szenario-option" onclick="selectSzenario(this, false)"><div class="szenario-radio"></div><div>Flug starten, das ED-R ist ja erst ab 14:00 aktiv und Sie planen pünktlich zu beenden.</div></div>
+        <div class="szenario-option" onclick="selectSzenario(this, true)"><div class="szenario-radio"></div><div>Flug nur starten, wenn sicher gestellt ist, dass das ED-R nicht berührt wird — oder Koordination mit zuständiger Stelle (LuftABw/WTD 61) vor Flugbeginn.</div></div>
+        <div class="szenario-option" onclick="selectSzenario(this, false)"><div class="szenario-radio"></div><div>Flug absagen, weil ein ED-R in der Nähe grundsätzlich jede UAS-Aktivität verbietet.</div></div>
+        <div class="szenario-option" onclick="selectSzenario(this, false)"><div class="szenario-radio"></div><div>NOTAM ignorieren — gilt nur für bemannte Luftfahrzeuge.</div></div>
+      </div>
+      <div class="feedback-box correct" id="fb-correct"><strong>Richtig!</strong> Bei Nähe zu einem ED-R-Gebiet muss immer eine Risikoabwägung und ggf. Koordination stattfinden, auch wenn das Aktivierungsfenster erst nach dem geplanten Flug beginnt. Zeitpuffer einplanen.</div>
+      <div class="feedback-box wrong" id="fb-wrong"><strong>Nicht korrekt.</strong> Die richtige Antwort: Koordination mit der zuständigen Stelle (LuftABw/WTD 61) ist erforderlich, auch wenn der Zeitpuffer formal reichen würde.</div>
+    </div>
+  </div>
+
+</main>
+<script src="../shared/shell-end.js"></script>
+<script src="../shared/nav.js"></script>
+<script>
+  function checkHotspot(el, correct) {
+    el.classList.remove('neutral', 'correct', 'wrong');
+    el.classList.add(correct ? 'correct' : 'wrong');
+  }
+
+  var dragId = null;
+  function dragStart(e) { dragId = e.target.dataset.id; }
+  function dropItem(e, zone) {
+    e.preventDefault();
+    zone.classList.remove('drag-over');
+    var accept = zone.dataset.accept;
+    var correct = dragId === accept;
+    zone.classList.add(correct ? 'correct' : 'wrong');
+    zone.textContent = document.querySelector('[data-id="' + dragId + '"]').textContent.trim();
+    document.querySelector('[data-id="' + dragId + '"]').classList.add('placed');
+  }
+  function resetDnd() {
+    document.querySelectorAll('.dnd-zone').forEach(function(z) {
+      z.classList.remove('correct','wrong','drag-over');
+      z.textContent = 'Hier ablegen…';
+    });
+    document.querySelectorAll('.dnd-item').forEach(function(i) { i.classList.remove('placed'); });
+  }
+
+  function selectSzenario(el, correct) {
+    document.querySelectorAll('.szenario-option').forEach(function(o) {
+      o.classList.remove('selected','correct','wrong');
+      o.querySelector('.szenario-radio').style.background = '';
+      o.querySelector('.szenario-radio').style.borderColor = '';
+    });
+    el.classList.add(correct ? 'correct' : 'wrong');
+    document.getElementById('fb-correct').classList.toggle('show', correct);
+    document.getElementById('fb-wrong').classList.toggle('show', !correct);
+  }
+</script>
+</body>
+</html>

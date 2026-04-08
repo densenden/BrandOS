@@ -1,0 +1,150 @@
+{
+  "kurse": [
+    {
+      "id": "KRS-STS01",
+      "titel": "STS-01 Theorie",
+      "untertitel": "Standardszenario 1 — Theorie-Ausbildung",
+      "kategorie": "STS",
+      "pflichtfach": true,
+      "zertifikatBezeichnung": "STS-01 Theoriezertifikat",
+      "dauer": "8 Unterrichtseinheiten (à 45 min)",
+      "niveau": "Grundlage",
+      "voraussetzungen": [],
+      "beschreibung": "Umfassende Theorie-Ausbildung für den STS-01-Betrieb (Standardszenario 1 — urbane Umgebung, VLOS). Enthält Luftrecht, Luftraum, Meteorologie, UAS-Systeme und Betriebsverfahren gemäß EU-DVO 2019/947.",
+      "lerneinheiten": [
+        { "nr": 1, "titel": "Einführung: Rechtlicher Rahmen EU und DE", "typ": "video", "dauer": "45 min", "pflicht": true },
+        { "nr": 2, "titel": "Luftraumstruktur in Deutschland", "typ": "interaktiv", "dauer": "45 min", "pflicht": true },
+        { "nr": 3, "titel": "Meteorologie für UAS-Piloten", "typ": "text", "dauer": "45 min", "pflicht": true },
+        { "nr": 4, "titel": "UAS-Systeme: Aufbau und Komponenten", "typ": "interaktiv", "dauer": "45 min", "pflicht": true },
+        { "nr": 5, "titel": "Betriebsverfahren STS-01", "typ": "video", "dauer": "45 min", "pflicht": true },
+        { "nr": 6, "titel": "Sicherheitsmanagement und Notfallverfahren", "typ": "text", "dauer": "45 min", "pflicht": true },
+        { "nr": 7, "titel": "Übungsaufgaben (Zwischentest)", "typ": "test", "dauer": "30 min", "pflicht": true },
+        { "nr": 8, "titel": "Abschlusstest STS-01 Theorie", "typ": "abschlusstest", "dauer": "30 min", "pflicht": true, "mindestprozent": 75 }
+      ],
+      "status": "aktiv",
+      "version": "2.1",
+      "freigabedatum": "2026-01-15",
+      "dozenten": ["DOZ-001", "DOZ-004"],
+      "aktiveGruppen": 2,
+      "eingeschrieben": 32,
+      "abgeschlossen": 26,
+      "abschlussquote": 81
+    },
+    {
+      "id": "KRS-STS01P",
+      "titel": "STS-01 Praxis",
+      "untertitel": "Standardszenario 1 — Praxis-Ausbildung",
+      "kategorie": "STS",
+      "pflichtfach": true,
+      "zertifikatBezeichnung": "STS-01 Praxiszertifikat",
+      "dauer": "4 Unterrichtseinheiten + praktische Einweisung",
+      "niveau": "Grundlage",
+      "voraussetzungen": ["KRS-STS01"],
+      "beschreibung": "Praxisergänzung zu STS-01 Theorie: Flugvorbereitung, Checklisten, Einweisung auf Übungsgerät, Fehlerszenarien. Setzt STS-01 Theorie voraus.",
+      "lerneinheiten": [
+        { "nr": 1, "titel": "Flugvorbereitung und Checklisten", "typ": "interaktiv", "dauer": "45 min", "pflicht": true },
+        { "nr": 2, "titel": "Drohnen-Simulation: Hover und Navigation", "typ": "simulation", "dauer": "60 min", "pflicht": true },
+        { "nr": 3, "titel": "Fehlerszenarien und Notlandeverfahren", "typ": "szenario", "dauer": "45 min", "pflicht": true },
+        { "nr": 4, "titel": "Praxis-Abschlusstest", "typ": "abschlusstest", "dauer": "30 min", "pflicht": true, "mindestprozent": 75 }
+      ],
+      "status": "aktiv",
+      "version": "1.4",
+      "freigabedatum": "2026-01-15",
+      "dozenten": ["DOZ-001"],
+      "aktiveGruppen": 1,
+      "eingeschrieben": 18,
+      "abgeschlossen": 11,
+      "abschlussquote": 61
+    },
+    {
+      "id": "KRS-STS02",
+      "titel": "STS-02 Theorie",
+      "untertitel": "Standardszenario 2 — BVLOS-Theorie",
+      "kategorie": "STS",
+      "pflichtfach": false,
+      "zertifikatBezeichnung": "STS-02 Theoriezertifikat",
+      "dauer": "6 Unterrichtseinheiten",
+      "niveau": "Aufbau",
+      "voraussetzungen": ["KRS-STS01"],
+      "beschreibung": "Aufbaukurs für STS-02: Betrieb jenseits der Sichtlinie (BVLOS) in kontrollierten Bedingungen. Umfasst BVLOS-Recht, Technik, Kommunikation, Genehmigungsverfahren.",
+      "lerneinheiten": [
+        { "nr": 1, "titel": "BVLOS-Rechtslage und STS-02-Spezifikation", "typ": "text", "dauer": "45 min", "pflicht": true },
+        { "nr": 2, "titel": "Technische Anforderungen: Datenlinks und Redundanz", "typ": "video", "dauer": "45 min", "pflicht": true },
+        { "nr": 3, "titel": "Genehmigungsverfahren LBA (BVLOS)", "typ": "text", "dauer": "30 min", "pflicht": true },
+        { "nr": 4, "titel": "Kommunikation: Frequenzen und Ausfallszenarien", "typ": "interaktiv", "dauer": "45 min", "pflicht": true },
+        { "nr": 5, "titel": "Zwischentest STS-02", "typ": "test", "dauer": "20 min", "pflicht": true },
+        { "nr": 6, "titel": "Abschlusstest STS-02 Theorie", "typ": "abschlusstest", "dauer": "30 min", "pflicht": true, "mindestprozent": 75 }
+      ],
+      "status": "aktiv",
+      "version": "1.2",
+      "freigabedatum": "2025-10-01",
+      "dozenten": ["DOZ-003", "DOZ-004"],
+      "aktiveGruppen": 1,
+      "eingeschrieben": 15,
+      "abgeschlossen": 11,
+      "abschlussquote": 73
+    },
+    {
+      "id": "KRS-A2",
+      "titel": "A2 Kompakt",
+      "untertitel": "A2-Fernpiloten-Zeugnis — Vorbereitungskurs",
+      "kategorie": "A2",
+      "pflichtfach": false,
+      "zertifikatBezeichnung": "A2-Vorbereitungs-Trainings-Zertifikat",
+      "hinweisLba": "Dieses Kurs-Zertifikat ist kein offizielles A2-Fernpiloten-Zeugnis. Die behördliche Prüfung erfolgt ausschließlich beim LBA.",
+      "dauer": "5 Unterrichtseinheiten",
+      "niveau": "Aufbau",
+      "voraussetzungen": ["KRS-STS01"],
+      "beschreibung": "Vorbereitung auf die A2-Prüfung beim Luftfahrt-Bundesamt: A2-spezifische Regulatorik, C2-Klasse-Anforderungen, Betriebsbedingungen (Slow Mode, reduzierte Abstände), rechtliche Grundlagen.",
+      "lerneinheiten": [
+        { "nr": 1, "titel": "Überblick: A2-Zulassungsweg und LBA-Prüfung", "typ": "text", "dauer": "30 min", "pflicht": true },
+        { "nr": 2, "titel": "Unterkategorie A2: Regeln und Einschränkungen", "typ": "video", "dauer": "45 min", "pflicht": true },
+        { "nr": 3, "titel": "C2-UAS: Technische Anforderungen", "typ": "interaktiv", "dauer": "45 min", "pflicht": true },
+        { "nr": 4, "titel": "Übungsaufgaben A2 (Prüfungsformat)", "typ": "test", "dauer": "30 min", "pflicht": true },
+        { "nr": 5, "titel": "Abschlusstest A2-Vorbereitung", "typ": "abschlusstest", "dauer": "30 min", "pflicht": true, "mindestprozent": 75 }
+      ],
+      "status": "aktiv",
+      "version": "1.1",
+      "freigabedatum": "2026-02-01",
+      "dozenten": ["DOZ-002", "DOZ-004"],
+      "aktiveGruppen": 1,
+      "eingeschrieben": 14,
+      "abgeschlossen": 6,
+      "abschlussquote": 43
+    },
+    {
+      "id": "KRS-C04",
+      "titel": "C0–C4 Regulatorik",
+      "untertitel": "UAS-Klassen und Herstellerpflichten",
+      "kategorie": "Regulatorik",
+      "pflichtfach": true,
+      "zertifikatBezeichnung": "C0–C4 Regulatorik-Zertifikat",
+      "dauer": "2 Unterrichtseinheiten",
+      "niveau": "Grundlage",
+      "voraussetzungen": [],
+      "beschreibung": "Kompakter Überblick über die UAS-Geräteklassen C0–C4 nach EU-DVO 2019/945: Gewichtsgrenzen, Leistungsmerkmale, CE-Kennzeichnung, Einsatzbeschränkungen. Pflicht für alle Teilnehmer.",
+      "lerneinheiten": [
+        { "nr": 1, "titel": "Klassifizierungssystem C0–C4: Überblick", "typ": "text", "dauer": "45 min", "pflicht": true },
+        { "nr": 2, "titel": "Abschlusstest C0–C4", "typ": "abschlusstest", "dauer": "20 min", "pflicht": true, "mindestprozent": 70 }
+      ],
+      "status": "aktiv",
+      "version": "2.0",
+      "freigabedatum": "2026-01-10",
+      "dozenten": ["DOZ-004"],
+      "aktiveGruppen": 3,
+      "eingeschrieben": 47,
+      "abgeschlossen": 43,
+      "abschlussquote": 91
+    }
+  ],
+  "semesterplan_2026": [
+    { "gruppe": "STS-01 Kurs — April 2026", "kurs": "KRS-STS01", "start": "2026-04-01", "ende": "2026-05-15", "teilnehmer": 18, "dozent": "DOZ-001" },
+    { "gruppe": "A2-Vorbereitung — März 2026", "kurs": "KRS-A2", "start": "2026-03-10", "ende": "2026-04-30", "teilnehmer": 14, "dozent": "DOZ-002" },
+    { "gruppe": "STS-02 Spezial — Bw-Einheit", "kurs": "KRS-STS02", "start": "2026-05-15", "ende": "2026-06-30", "teilnehmer": 15, "dozent": "DOZ-003" }
+  ],
+  "_meta": {
+    "generiert": "2026-04-08",
+    "zweck": "Dummy-Daten für GDDC Trainings BW Demo (Ausschreibung 6003003515)",
+    "hinweis": "Kursinhalte basieren auf öffentlich zugänglichem Regulierungsrahmen (EU-DVO 2019/947, LuftVO). Keine echten Materialien."
+  }
+}

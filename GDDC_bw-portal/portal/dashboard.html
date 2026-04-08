@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Trainings BW Informationsportal</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <link rel="stylesheet" href="../shared/layout.css">
+  <link rel="stylesheet" href="../shared/components.css">
+</head>
+<body data-portal="portal" data-page="dashboard" data-role="Administrator" data-initials="MB">
+<script src="../shared/shell.js"></script>
+<main class="bw-content">
+
+      <!-- Page Header -->
+      <div class="bw-page-header">
+        <div class="bw-page-header-row">
+          <div>
+            <h1>Dashboard</h1>
+            <p>Übersicht Trainings BW Informationsportal — Stand 08.04.2026</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <a href="dozenten-upload.html" class="bw-btn bw-btn-ghost bw-btn-sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              Dozent anlegen
+            </a>
+            <a href="feinkonzepte-kanban.html" class="bw-btn bw-btn-primary bw-btn-sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              Feinkonzept einreichen
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI-Karten Dozenten -->
+      <section class="bw-section">
+        <h2 style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--bw-text-muted);margin-bottom:16px;">Dozenten</h2>
+        <div class="bw-grid-4">
+          <div class="bw-kpi-card">
+            <div class="bw-kpi-icon" style="background:var(--bw-accent-soft);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--bw-accent)"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div class="bw-kpi-label">Dozenten gesamt</div>
+            <div class="bw-kpi-value">14</div>
+            <div class="bw-kpi-meta">+2 diesen Monat</div>
+          </div>
+          <div class="bw-kpi-card">
+            <div class="bw-kpi-icon" style="background:var(--bw-success-soft);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--bw-success)"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div class="bw-kpi-label">Qualifikationen aktiv</div>
+            <div class="bw-kpi-value">11</div>
+            <div class="bw-kpi-meta">Alle Nachweise gültig</div>
+          </div>
+          <div class="bw-kpi-card">
+            <div class="bw-kpi-icon" style="background:var(--bw-warning-soft);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--bw-warning)"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            </div>
+            <div class="bw-kpi-label">Ablauf &lt; 30 Tage</div>
+            <div class="bw-kpi-value">3</div>
+            <div class="bw-kpi-meta">Aktion erforderlich</div>
+          </div>
+          <div class="bw-kpi-card">
+            <div class="bw-kpi-icon" style="background:var(--bw-danger-soft);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--bw-danger)"><path stroke-linecap="round" stroke-linejoin="round" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div class="bw-kpi-label">Qualifikationen abgelaufen</div>
+            <div class="bw-kpi-value">1</div>
+            <div class="bw-kpi-meta">Sofortige Aktion nötig</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPI-Karten Feinkonzepte -->
+      <section class="bw-section">
+        <h2 style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--bw-text-muted);margin-bottom:16px;">Feinkonzepte</h2>
+        <div class="bw-grid-4">
+          <div class="bw-kpi-card" style="border-left:3px solid var(--status-neu);">
+            <div class="bw-kpi-label">Neu</div>
+            <div class="bw-kpi-value" style="color:var(--status-neu);">2</div>
+            <div class="bw-kpi-meta">Warten auf Prüfer</div>
+          </div>
+          <div class="bw-kpi-card" style="border-left:3px solid var(--status-geaendert);">
+            <div class="bw-kpi-label">Geändert</div>
+            <div class="bw-kpi-value" style="color:var(--status-geaendert);">1</div>
+            <div class="bw-kpi-meta">Überarbeitete Version</div>
+          </div>
+          <div class="bw-kpi-card" style="border-left:3px solid var(--status-geprueft);">
+            <div class="bw-kpi-label">Geprüft</div>
+            <div class="bw-kpi-value" style="color:var(--status-geprueft);">1</div>
+            <div class="bw-kpi-meta">Warten auf Freigabe</div>
+          </div>
+          <div class="bw-kpi-card" style="border-left:3px solid var(--status-freigabe);">
+            <div class="bw-kpi-label">Freigegeben</div>
+            <div class="bw-kpi-value" style="color:var(--status-freigabe);">4</div>
+            <div class="bw-kpi-meta">Gültig in Betrieb</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Zwei-Spalten: Aktivitäts-Feed + Dozentenhandbuch -->
+      <section class="bw-section">
+        <div class="bw-grid-2">
+
+          <!-- Aktivitäts-Feed -->
+          <div class="bw-card">
+            <div class="bw-card-header">
+              <div>
+                <div class="bw-card-title">Letzte Aktivitäten</div>
+                <div class="bw-card-subtitle">Änderungen der letzten 7 Tage</div>
+              </div>
+              <a href="audit-log.html" class="bw-btn bw-btn-ghost bw-btn-sm">Alle anzeigen</a>
+            </div>
+            <ul class="bw-timeline">
+              <li class="bw-timeline-item">
+                <div class="bw-timeline-dot accent"></div>
+                <div class="bw-timeline-time">08.04.2026 · 09:14 Uhr</div>
+                <div class="bw-timeline-text"><strong>Anna Musterfrau</strong> hat Feinkonzept "STS-01 Praxis v3" auf <strong>Geprüft</strong> gesetzt.</div>
+              </li>
+              <li class="bw-timeline-item">
+                <div class="bw-timeline-dot success"></div>
+                <div class="bw-timeline-time">07.04.2026 · 16:42 Uhr</div>
+                <div class="bw-timeline-text"><strong>Thomas Beispiel</strong> hat neuen Qualifikationsnachweis für <strong>Max Muster</strong> hochgeladen.</div>
+              </li>
+              <li class="bw-timeline-item">
+                <div class="bw-timeline-dot warning"></div>
+                <div class="bw-timeline-time">07.04.2026 · 11:05 Uhr</div>
+                <div class="bw-timeline-text">Automatische Warnung: Zertifikat <strong>STS-01 / Klaus Demo</strong> läuft am 07.05.2026 ab.</div>
+              </li>
+              <li class="bw-timeline-item">
+                <div class="bw-timeline-dot accent"></div>
+                <div class="bw-timeline-time">06.04.2026 · 14:22 Uhr</div>
+                <div class="bw-timeline-text"><strong>Max Beispiel</strong> hat neuen Dozenten <strong>Sandra Lehmann</strong> angelegt.</div>
+              </li>
+              <li class="bw-timeline-item">
+                <div class="bw-timeline-dot success"></div>
+                <div class="bw-timeline-time">05.04.2026 · 09:50 Uhr</div>
+                <div class="bw-timeline-text">Dozentenhandbuch <strong>v2.4</strong> wurde an alle Dozenten verteilt.</div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Dozentenhandbuch + Quick Links -->
+          <div style="display:flex;flex-direction:column;gap:24px;">
+            <!-- Handbuch -->
+            <div class="bw-card">
+              <div class="bw-card-header">
+                <div>
+                  <div class="bw-card-title">Dozentenhandbuch</div>
+                  <div class="bw-card-subtitle">Aktuelle Gültigkeit</div>
+                </div>
+                <a href="dozentenhandbuch.html" class="bw-btn bw-btn-ghost bw-btn-sm">Verwalten</a>
+              </div>
+              <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;">
+                <div style="width:44px;height:44px;background:var(--bw-accent-soft);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--bw-accent)" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                </div>
+                <div>
+                  <div style="font-size:15px;font-weight:560;color:var(--bw-text);">Version 2.4</div>
+                  <div style="font-size:12px;color:var(--bw-text-muted);">Gültig ab 05.04.2026 · PDF, 3,2 MB</div>
+                </div>
+                <span class="bw-badge bw-badge-success" style="margin-left:auto;">Aktuell</span>
+              </div>
+              <div style="font-size:12px;color:var(--bw-text-muted);">Verteilt an 14 Dozenten · Bestätigung: 11 / 14</div>
+            </div>
+
+            <!-- Seminarunterlagen Kurzübersicht -->
+            <div class="bw-card">
+              <div class="bw-card-header">
+                <div class="bw-card-title">Seminarunterlagen</div>
+                <a href="seminarunterlagen.html" class="bw-btn bw-btn-ghost bw-btn-sm">Alle anzeigen</a>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;">
+                  <span style="color:var(--bw-text);">STS-01 Theorie</span>
+                  <span style="color:var(--bw-text-muted);">5 Dateien</span>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;">
+                  <span style="color:var(--bw-text);">STS-02 Praxis</span>
+                  <span style="color:var(--bw-text-muted);">3 Dateien</span>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;">
+                  <span style="color:var(--bw-text);">A2 Kompakt</span>
+                  <span style="color:var(--bw-text-muted);">4 Dateien</span>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;">
+                  <span style="color:var(--bw-text);">C0–C4 Klassen</span>
+                  <span style="color:var(--bw-text-muted);">2 Dateien</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+<script src="../shared/shell-end.js"></script>
+<script src="../shared/nav.js"></script>
+</body>
+</html>

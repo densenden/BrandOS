@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STS Prüfungstrainer V2 - Fernpilotenzeugnis A2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --bg-dark: #0f172a;
+            --bg-darker: #0a0e27;
+            --bg-light: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border: #334155;
+            --category-luftrecht: #3b82f6;
+            --category-sts: #8b5cf6;
+            --category-meteo: #ec4899;
+            --category-mensch: #f59e0b;
+            --category-flugleistung: #10b981;
+            --category-betrieb: #06b6d4;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+            flex: 1;
+        }
+
+        /* Start Screen */
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .header {
+            text-align: center;
+            margin: 40px 0 30px 0;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1.1em;
+        }
+
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .mode-card {
+            background: linear-gradient(135deg, var(--bg-light) 0%, rgba(99, 102, 241, 0.05) 100%);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .mode-card:hover {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, var(--bg-light) 0%, rgba(99, 102, 241, 0.1) 100%);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.2);
+        }
+
+        .mode-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: var(--primary-light);
+        }
+
+        .mode-card .questions-count {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+
+        .mode-card .duration {
+            color: var(--text-secondary);
+            font-size: 0.95em;
+            margin-bottom: 20px;
+        }
+
+        .mode-card .pass-score {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            margin-top: 15px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        /* Quiz Screen */
+        .quiz-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .quiz-header {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .quiz-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: var(--primary-light);
+        }
+
+        .quiz-stats {
+            display: flex;
+            gap: 20px;
+            font-size: 0.95em;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .timer {
+            font-size: 1.5em;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary-light);
+        }
+
+        .timer.warning {
+            color: var(--warning);
+        }
+
+        .timer.critical {
+            color: var(--error);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .progress-container {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85em;
+            color: var(--text-secondary);
+        }
+
+        .question-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            width: fit-content;
+            margin-bottom: 10px;
+        }
+
+        .category-badge.luftrecht { background: rgba(59, 130, 246, 0.2); color: var(--category-luftrecht); }
+        .category-badge.sts { background: rgba(139, 92, 246, 0.2); color: var(--category-sts); }
+        .category-badge.meteo { background: rgba(236, 72, 153, 0.2); color: var(--category-meteo); }
+        .category-badge.mensch { background: rgba(245, 158, 11, 0.2); color: var(--category-mensch); }
+        .category-badge.flugleistung { background: rgba(16, 185, 129, 0.2); color: var(--category-flugleistung); }
+        .category-badge.betrieb { background: rgba(6, 182, 212, 0.2); color: var(--category-betrieb); }
+
+        .question-number {
+            font-size: 0.9em;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            font-weight: 600;
+            line-height: 1.6;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .option {
+            background: rgba(99, 102, 241, 0.05);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1em;
+            line-height: 1.5;
+        }
+
+        .option:hover:not(.disabled) {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+        }
+
+        .option.selected:not(.disabled) {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: var(--primary);
+        }
+
+        .option.correct {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: var(--success);
+        }
+
+        .option.incorrect {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: var(--error);
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+        }
+
+        .option-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .option.selected .option-radio {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+
+        .option.selected .option-radio::after {
+            content: '✓';
+            color: white;
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        .option.correct .option-radio {
+            border-color: var(--success);
+            background: var(--success);
+        }
+
+        .option.correct .option-radio::after {
+            content: '✓';
+            color: white;
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        .option.incorrect .option-radio {
+            border-color: var(--error);
+            background: var(--error);
+        }
+
+        .option.incorrect .option-radio::after {
+            content: '✗';
+            color: white;
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        .explanation {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid var(--info);
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 0.95em;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        .explanation strong {
+            color: var(--text-primary);
+        }
+
+        .review-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .review-badge:hover {
+            background: rgba(245, 158, 11, 0.3);
+            border-color: var(--warning);
+        }
+
+        .review-badge.marked {
+            background: var(--warning);
+            color: white;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 12px;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-light);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: rgba(99, 102, 241, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9em;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        /* Results Screen */
+        .results-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .results-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--bg-light) 0%, rgba(99, 102, 241, 0.05) 100%);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .results-score {
+            font-size: 3em;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 20px 0;
+        }
+
+        .results-verdict {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin: 20px 0 10px 0;
+        }
+
+        .results-verdict.pass {
+            color: var(--success);
+        }
+
+        .results-verdict.fail {
+            color: var(--error);
+        }
+
+        .results-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .result-stat {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .result-stat-value {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--primary-light);
+            margin-bottom: 5px;
+        }
+
+        .result-stat-label {
+            font-size: 0.9em;
+            color: var(--text-secondary);
+        }
+
+        .category-breakdown {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .breakdown-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .category-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .category-row:last-child {
+            border-bottom: none;
+        }
+
+        .category-name {
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .category-result {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 200px;
+        }
+
+        .category-bar {
+            width: 100px;
+            height: 8px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .category-bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .category-score {
+            text-align: right;
+            min-width: 60px;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .question-review {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+
+        .review-question-num {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .review-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 0.9em;
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+
+        .review-status.correct {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .review-status.incorrect {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--error);
+        }
+
+        .review-question-text {
+            font-weight: 500;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+
+        .review-answer {
+            background: rgba(99, 102, 241, 0.05);
+            padding: 12px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .review-answer.correct {
+            border-left: 4px solid var(--success);
+            color: var(--success);
+        }
+
+        .review-answer.incorrect {
+            border-left: 4px solid var(--error);
+            color: var(--error);
+        }
+
+        .review-answer strong {
+            color: var(--text-primary);
+        }
+
+        .review-explanation {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid var(--info);
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 0.9em;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+
+        .review-explanation strong {
+            color: var(--text-primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-light);
+            border-top: 1px solid var(--border);
+            padding: 20px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85em;
+            margin-top: auto;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .mode-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quiz-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .quiz-stats {
+                width: 100%;
+                justify-content: space-around;
+            }
+
+            .timer {
+                width: 100%;
+                text-align: center;
+            }
+
+            .question-card {
+                padding: 20px;
+                min-height: auto;
+            }
+
+            .question-text {
+                font-size: 1.05em;
+            }
+
+            .option {
+                padding: 12px;
+                font-size: 0.95em;
+            }
+
+            .results-score {
+                font-size: 2.2em;
+            }
+
+            .results-verdict {
+                font-size: 1.2em;
+            }
+
+            .category-row {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+
+            .category-result {
+                width: 100%;
+                min-width: auto;
+            }
+
+            .category-bar {
+                flex: 1;
+            }
+
+            .category-score {
+                width: 100%;
+                text-align: left;
+            }
+
+            .navigation {
+                flex-direction: column;
+            }
+
+            .navigation-buttons {
+                width: 100%;
+            }
+
+            .navigation-buttons .btn {
+                flex: 1;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .screen:not(.active),
+            .navigation,
+            .btn,
+            footer {
+                display: none;
+            }
+
+            .results-container {
+                page-break-inside: avoid;
+            }
+
+            .question-review {
+                page-break-inside: avoid;
+                margin-bottom: 20px;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .flex-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .gap-20 {
+            gap: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="startScreen" class="screen active">
+            <div class="header">
+                <h1>STS Prüfungstrainer V2</h1>
+                <p>Fernpilotenzeugnis A2 / STS Prüfungsvorbereitung</p>
+            </div>
+
+            <div class="mode-grid">
+                <div class="mode-card" onclick="startQuiz('a2', 30, 30)">
+                    <h3>🚁 A2 Prüfung</h3>
+                    <div class="questions-count">30</div>
+                    <div class="duration">30 Minuten</div>
+                    <div class="pass-score">Bestanden: 75% (22,5 Punkte)</div>
+                </div>
+
+                <div class="mode-card" onclick="startQuiz('sts', 60, 60)">
+                    <h3>📋 STS Prüfung</h3>
+                    <div class="questions-count">60</div>
+                    <div class="duration">60 Minuten</div>
+                    <div class="pass-score">Bestanden: 75% (45 Punkte)</div>
+                </div>
+
+                <div class="mode-card" onclick="startQuiz('practice', 0, 0)">
+                    <h3>📚 Übungsmodus</h3>
+                    <div class="questions-count">60</div>
+                    <div class="duration">Keine Zeitbegrenzung</div>
+                    <div class="pass-score">Zum Lernen</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="screen">
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <div class="quiz-title" id="modeTitle"></div>
+                    <div class="quiz-stats">
+                        <div class="stat-item">
+                            <span>Frage</span>
+                            <span class="stat-value"><span id="currentQuestion">1</span> / <span id="totalQuestions">30</span></span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Richtig</span>
+                            <span class="stat-value" id="correctCount">0</span>
+                        </div>
+                        <div class="stat-item" id="markedCount" style="display: none;">
+                            <span>⭐ Markiert</span>
+                            <span class="stat-value" id="markedValue">0</span>
+                        </div>
+                    </div>
+                    <div class="timer" id="timer"></div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span id="progressText">0%</span>
+                        <span id="remainingQuestions">30 Fragen verbleibend</span>
+                    </div>
+                </div>
+
+                <div class="question-card" id="questionCard">
+                    <div>
+                        <div class="category-badge" id="categoryBadge"></div>
+                        <div class="question-number" id="questionNumber"></div>
+                        <div class="question-text" id="questionText"></div>
+                    </div>
+
+                    <div class="options-container" id="optionsContainer"></div>
+
+                    <div>
+                        <div class="explanation" id="explanation"></div>
+                        <div class="review-badge" id="reviewButton" onclick="toggleReview()">
+                            ⭐ Zur Überprüfung markieren
+                        </div>
+                    </div>
+                </div>
+
+                <div class="navigation">
+                    <div class="navigation-buttons">
+                        <button class="btn btn-secondary btn-small" id="prevBtn" onclick="previousQuestion()" style="opacity: 0.5; cursor: not-allowed;">← Zurück</button>
+                        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Weiter →</button>
+                    </div>
+                    <button class="btn btn-secondary btn-small" onclick="endQuiz()">Beenden</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="screen">
+            <div class="results-container">
+                <div class="results-header">
+                    <h2>Prüfung abgeschlossen</h2>
+                    <div class="results-score" id="finalScore">0%</div>
+                    <div class="results-verdict" id="verdict"></div>
+                    <p id="verdictMessage" style="color: var(--text-secondary); margin-top: 10px;"></p>
+
+                    <div class="results-details">
+                        <div class="result-stat">
+                            <div class="result-stat-value" id="correctAnswers">0</div>
+                            <div class="result-stat-label">Richtige Antworten</div>
+                        </div>
+                        <div class="result-stat">
+                            <div class="result-stat-value" id="wrongAnswers">0</div>
+                            <div class="result-stat-label">Falsche Antworten</div>
+                        </div>
+                        <div class="result-stat">
+                            <div class="result-stat-value" id="passThreshold">22,5</div>
+                            <div class="result-stat-label">Erforderlich (75%)</div>
+                        </div>
+                        <div class="result-stat">
+                            <div class="result-stat-value" id="timeSpent">30:00</div>
+                            <div class="result-stat-label">Zeit beansprucht</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-breakdown" id="categoryBreakdown"></div>
+
+                <div id="questionReview"></div>
+
+                <div class="navigation" style="justify-content: center; gap: 20px;">
+                    <button class="btn btn-primary" onclick="goToStart()">Neue Prüfung</button>
+                    <button class="btn btn-secondary" id="retryWrongBtn" style="display: none;" onclick="retryWrongQuestions()">Falsche Fragen üben</button>
+                    <button class="btn btn-secondary btn-small" onclick="window.print()">🖨️ Drucken</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Prüfungstrainer V2 für Fernpilotenzeugnis A2/STS - Basierend auf GDDC Schulungsunterlagen<br>
+        EU-Drohnenverordnung 2019/947 & 2019/945 • Stand: 2025</p>
+    </footer>
+
+    <script>
+        // ===== QUESTION DATABASE =====
+        const questionDatabase = [
+            // LUFTRECHT & REGULIERUNG (15 NEW questions)
+            {
+                id: 1,
+                category: "Luftrecht",
+                categoryKey: "luftrecht",
+                question: "Welche maximale Startmasse (MTOM) hat die CE-Klasse C0?",
+                options: [
+                    "A) Unter 250 Gramm",
+                    "B) Unter 500 Gramm",
+                    "C) Unter 2 Kilogramm",
+                    "D) Unter 4 Kilogramm"
+                ],
+                correct: 0,
+                explanation: "Die CE-Klasse C0 umfasst unbemannte Fluggeräte mit maximalem Fluggewicht unter 250g. Diese erfordern keine Zulassung und unterliegen minimalen Vorschriften."
+            },
+            {
+                id: 2,
+                category: "Luftrecht",
+                categoryKey: "luftrecht",
+                question: "Welche CE-Klasse hat eine Startmasse zwischen 900g und 4 kg?",
+                options: [
+                    "A) C2",
+                    "B) C1",
+                    "C) C3",
+                    "D) C4"
+                ],
+                correct: 0,
+                explanation: "Die CE-Klasse C2 umfasst unbemannte Fluggeräte mit MTOM zwischen 900g und unter 4kg. Die Klassen sind: C0 (<250g), C1 (<900g), C2 (<4kg), C3 (<25kg), C4 (<25kg open)."
+            },
+            {
+                id: 3,
+                category: "Luftrecht",
+                categoryKey: "luftrecht",
+                question: "Was ist der Hauptunterschied zwischen der offenen und speziellen Betriebskategorie?",
+                options: [
+                    "A) Offene Kategorie hat weniger Anforderungen, spezielle benötigt Genehmigung",
+                    "B) Offene Kategorie erlaubt Nachtflüge, spezielle nicht",
+                    "C) Spezielle Kategorie benötigt keine Versicherung",
+                    "D) Offene Kategorie ist nur für Hobbyisten"
+                ],
+                correct: 0,
+                explanation: "Die offene Kategorie hat standardisierte Regeln (VLOS, Flughöhe 120m, etc.). Die spezielle Kategorie erlaubt BVLOS-Operationen, benötigt aber eine Genehmigung der zuständigen Behörde."
+            },
+            {
+                id: 4,
+                category: "Luftrecht",
+                categoryKey: "luftrecht",
+                question: "Welche Verordnung regelt die Klassifizierung von unbemannten Luftfahrtsystemen (UAS)?",
+                options: [
+                    "A) EU-Verordnung 2019/945",
+                    "B) EU-Verordnung 2019/947",
+                    "C) DVO 2019/947",
+                    "D) Luftfahrtwirtschaftsverordnung"
+                ],
+                correct: 0,
+                explanation: "Die Delegierte Verordnung (EU) 2019/945 regelt die Klassifizierung und technischen Anforderungen (UA-Klassen C0-C6). Die VO 2019/947 regelt die Betriebsvorschriften."
+            },
+            {
+                id: 5,
+                category: "Luftrecht",
+                categoryKey: "luftrecht",
+                question: "Welche Mindestaltersgrenze gilt für Fernpiloten in der A2-Kategorie?",
+                options: [
+                    "A) 16 Jahre",
+                    "B) 14 Jahre",
+                    "C) 18 Jahre",
+                    "D) Kein Mindestalter erforderlich"
+                ],
+                correct: 0,
+                explanation: "Das Mindestalter für Fernpiloten A2 beträgt 16 Jahre. Für die A1-Kategorie beträgt das Mindestalter 14 Jahre."
+            },
+            {
+                id: 6,
+                category: "Luftrecht",
+                categoryKey: "luftrecht",
+                question: "Wo erfolgt die Registrierung als Fernpilot und Betreiber in Deutschland?",
+                options: [
+                    "A) Bei der örtlichen Polizei",
+                    "B) Bei der Flugschule",
+                    "C) Im Online-Portal der Luftfahrtbehörde (eID-System)",
+                    "D) Bei der Versicherung"
+                ],
+                correct: 2,
+                explanation: "Die Registrierung erfolgt über das Online-Portal der Luftfahrtbehörde mit elektronischer Identität (eID). Der Registrierungscode wird zur Drohne registriert."
+            },
+            {
+                id: 7,
+                category: "Luftrecht",
+                categoryKey: "luftrecht",
+                question: "Welche Kennzeichnungspflicht gilt für registrierte Drohnen?",
+                options: [
+                    "A) Keine Kennzeichnung erforderlich",
+                    "B) Nur auf der Fernsteuerung",
+                    "C) Plakette mit Registrierungsnummer gut sichtbar anbringen",
+                    "D) Nur beim Transport"
+                ],
+                correct: 2,
+                explanation: "Registrierte Drohnen müssen mit einer Plakette gekennzeichnet sein, die die eindeutige Registrierungsnummer enthält und gut sichtbar angebracht sein muss."
+            },
+            {
+                id: 8,
+                category: "Luftrecht",
+                categoryKey: "luftrecht",
+                question: "Über welchen Personen und Gebieten ist der Drohnenbetrieb ohne Genehmigung verboten?",
+                options: [
+                    "A) Nur über Krankenhäusern",
+                    "B) Menschenansammlungen, Industrieanlagen, Krankenhäuser, Justizvollzugsanstalten",
+                    "C) Nur bei Nacht",
+                    "D) Über Autobahnen"
+                ],
+                correct: 1,
+                explanation: "Der Drohnenbetrieb ist grundsätzlich verboten über Menschenansammlungen, kritischen Infrastrukturen (Industrieanlagen, Krankenhäuser, Gefängnisse) ohne spezielle Genehmigung."
+            },
+            {
+                id: 9,
+                category: "Luftrecht",
+                categoryKey: "luftrecht",
+                question: "Welche Abstandsregel gilt zu Flughäfen in der offenen Kategorie?",
+                options: [
+                    "A) 500m Mindestabstand",
+                    "B) 1000m Mindestabstand",
+                    "C) 1500m Mindestabstand zur Kontrollzone",
+                    "D) Kein Abstand erforderlich"
+                ],
+                correct: 2,
+                explanation: "Zu Kontrollzonen von Flughäfen muss ein Mindestabstand von 1,5km (1500m) eingehalten werden. In TMA/Terminal Maneuvering Areas gelten noch strengere Regeln."
+            },
+            {
+                id: 10,
+                category: "Luftrecht",
+                categoryKey: "luftrecht",
+                question: "Was ist ein LUC (Light UAS Operator Certificate)?",
+                options: [
+                    "A) Ein Zertifikat für kommerzielle Operationen im erweiterten Luftraum",
+                    "B) Eine Genehmigung für A1-Flüge",
+                    "C) Eine Versicherungsurkunde",
+                    "D) Ein Ausbildungsnachweis"
+                ],
+                correct: 0,
+                explanation: "Das LUC (Light UAS Operator Certificate) ist eine Genehmigung für BVLOS-Operationen (Fernflüge) und andere spezialisierte Operationen, die Risikobewertung und Betriebshandbuch erfordern."
+            },
+            {
+                id: 11,
+                category: "Luftrecht",
+                categoryKey: "luftrecht",
+                question: "Welche Unterschiede bestehen zwischen Betriebserklärung und Betriebsgenehmigung?",
+                options: [
+                    "A) Kein Unterschied - sind synonyme Begriffe",
+                    "B) Betriebserklärung ist schriftlich, Genehmigung mündlich",
+                    "C) Betriebserklärung für einfache STS-Operationen, Genehmigung für komplexe spezielle Operationen",
+                    "D) Betriebsgenehmigung ist älter"
+                ],
+                correct: 2,
+                explanation: "Die Betriebserklärung (Operational Declaration) ist eine schriftliche Erklärung für standardisierte STS-Operationen. Die Betriebsgenehmigung wird für nicht-standardisierte, komplexe Operationen vergeben."
+            },
+            {
+                id: 12,
+                category: "Luftrecht",
+                categoryKey: "luftrecht",
+                question: "Darf ein Fernpilot Nachtflüge ohne Genehmigung durchführen?",
+                options: [
+                    "A) Ja, immer",
+                    "B) Ja, mit Beleuchtung an der Drohne",
+                    "C) Nein, Nachtflüge erfordern immer Genehmigung",
+                    "D) Nur mit LuC-Zertifikat"
+                ],
+                correct: 2,
+                explanation: "Nachtflüge sind in der offenen Kategorie nicht erlaubt und erfordern immer eine spezielle Genehmigung. Die Drohne muss eine rote und grüne Beleuchtung haben."
+            },
+            {
+                id: 13,
+                category: "Luftrecht",
+                categoryKey: "luftrecht",
+                question: "Was besagt das Geo-Awareness-System (Geo-Fencing)?",
+                options: [
+                    "A) Automatische Softwaregrenzen zur Vermeidung von Flugverbotszonen",
+                    "B) System zur Überwachung der Drohne",
+                    "C) Manuelle Grenzen, die der Pilot einstellen muss",
+                    "D) Ein System zur Notlandung"
+                ],
+                correct: 0,
+                explanation: "Geo-Awareness-Systeme sind automatische digitale Grenzen in der Drohnen-Software, die Flugverbotszonen erkennen und verhindern (z.B. Flughäfen, Regierungsgebäude)."
+            },
+            {
+                id: 14,
+                category: "Luftrecht",
+                categoryKey: "luftrecht",
+                question: "Welche Institution ist in Deutschland für die Drohnenregulierung zuständig?",
+                options: [
+                    "A) Luftfahrt-Bundesamt (LBA)",
+                    "B) Bundespolizei",
+                    "C) Bundesverkehrsministerium",
+                    "D) Zollbehörde"
+                ],
+                correct: 0,
+                explanation: "Das Luftfahrt-Bundesamt (LBA) ist die deutsche Aufsichtsbehörde für Luftfahrt und regelt auch den Betrieb unbemannter Luftfahrtsysteme (UAS)."
+            },
+            {
+                id: 15,
+                category: "Luftrecht",
+                categoryKey: "luftrecht",
+                question: "Kann ein Fernpilot ohne Prüfung im Übungsmodus trainieren?",
+                options: [
+                    "A) Ja, der Übungsmodus ist frei",
+                    "B) Nein, Prüfung ist immer erforderlich",
+                    "C) Ja, aber nur mit Supervision",
+                    "D) Nur beim Hersteller"
+                ],
+                correct: 0,
+                explanation: "Der Übungsmodus (unbegrenzte Zeit) kann ohne Prüfung oder Lizenz genutzt werden. Die eigentliche Lizenz ist nur erforderlich, wenn man geprüft werden möchte."
+            },
+
+            // STS-01 & STS-02 (10 NEW questions)
+            {
+                id: 16,
+                category: "STS",
+                categoryKey: "sts",
+                question: "Welche Drohnenklasse wird für STS-01 Operationen verwendet?",
+                options: [
+                    "A) C2-Drohne",
+                    "B) C4-Drohne",
+                    "C) C5-Drohne",
+                    "D) C6-Drohne"
+                ],
+                correct: 2,
+                explanation: "STS-01 ist eine VLOS-Standardoperation mit C5-Drohnen (MTOW <25kg). C6-Drohnen werden für STS-02 verwendet."
+            },
+            {
+                id: 17,
+                category: "STS",
+                categoryKey: "sts",
+                question: "Was ist die Luftraumklasse für STS-02 Operationen?",
+                options: [
+                    "A) Dünn besiedeltes Gebiet unter Berücksichtigung von TMA/CTR",
+                    "B) Kontrollierter Luftraum (klasse C)",
+                    "C) Urbanes Gebiet",
+                    "D) Unbegrenzter Luftraum"
+                ],
+                correct: 0,
+                explanation: "STS-02 Operationen finden in dünn besiedeltem Gebiet statt mit Berücksichtigung von Terminal Maneuvering Areas (TMA) und Kontrollzonen (CTR) von Flughäfen."
+            },
+            {
+                id: 18,
+                category: "STS",
+                categoryKey: "sts",
+                question: "Welche Anforderungen muss ein 'kontrolliertes Bodengebiet' in STS-01 erfüllen?",
+                options: [
+                    "A) Abgesperrter Bereich, nur autorisierte Personen, größer als Operationsgebiet + Buffer",
+                    "B) Keine Anforderungen - beliebige Fläche",
+                    "C) Nur ebenes Gelände",
+                    "D) Nähe zum Flughafen erforderlich"
+                ],
+                correct: 0,
+                explanation: "Das kontrollierte Bodengebiet (Operational Volume) muss abgesperrbar sein, nur autorisierte Personen enthalten, und größer sein als das tatsächliche Operationsgebiet inklusive Safety-Buffer."
+            },
+            {
+                id: 19,
+                category: "STS",
+                categoryKey: "sts",
+                question: "Was bedeutet SAIL II in der STS-Risikoklassifizierung?",
+                options: [
+                    "A) Das höchste Risiko",
+                    "B) Kein Sicherheitsrisiko",
+                    "C) Niedriges Risiko",
+                    "D) Mittleres Risiko mit grundlegenden Sicherheitsmaßnahmen"
+                ],
+                correct: 3,
+                explanation: "SAIL II (Specific Assurance and Integrity Level II) ist ein mittleres Risiko-Level. Die SAIL-Levels reichen von SAIL I (niedrig) bis SAIL IV (sehr hoch)."
+            },
+            {
+                id: 20,
+                category: "STS",
+                categoryKey: "sts",
+                question: "Welche GRC (Ground Risk Class) ist zulässig für STS-02 Operationen?",
+                options: [
+                    "A) GRC 1 (sehr hohes Risiko)",
+                    "B) Alle GRC-Klassen ohne Beschränkung",
+                    "C) GRC 4 (niedriges Risiko)",
+                    "D) GRC 2-3 (mittleres Risiko)"
+                ],
+                correct: 3,
+                explanation: "STS-02 Operationen erfordern GRC 2-3 (mittleres Bodenrisiko). GRC wird durch Bevölkerungsdichte und Luftfahrtinfrastruktur bestimmt."
+            },
+            {
+                id: 21,
+                category: "STS",
+                categoryKey: "sts",
+                question: "Was ist die Air Risk Class (ARC) und welche ARC ist für STS-01 zulässig?",
+                options: [
+                    "A) ARC 1 - niedriges Luftfahrtrisiko",
+                    "B) ARC 2 - mittleres Luftfahrtrisiko",
+                    "C) ARC 3 - hohes Luftfahrtrisiko",
+                    "D) Keine ARC-Bewertung erforderlich"
+                ],
+                correct: 0,
+                explanation: "Die Air Risk Class bewertet das Risiko durch andere Luftfahrzeuge. STS-01 benötigt ARC 1 (niedriges Luftfahrtrisiko) durch kontinuierliche Luftraumbeobachtung."
+            },
+            {
+                id: 22,
+                category: "STS",
+                categoryKey: "sts",
+                question: "Welche OSO-Qualifikation wird für STS-02 benötigt?",
+                options: [
+                    "A) Keine - nur der Fernpilot ist erforderlich",
+                    "B) Der OSO muss geschult sein, kann aber unerfahren sein",
+                    "C) Der OSO muss speziell geschult und praktisch erfahren sein",
+                    "D) OSO muss auch Fernpilot sein"
+                ],
+                correct: 2,
+                explanation: "Der Luftraumbeobachter (OSO - Airspace Observer) muss speziell geschult und mit den STS-02 Verfahren und Luftfahrtbeobachtung vertraut sein."
+            },
+            {
+                id: 23,
+                category: "STS",
+                categoryKey: "sts",
+                question: "Was beinhaltet das Betriebshandbuch (Operations Manual) für STS?",
+                options: [
+                    "A) Nur technische Daten der Drohne",
+                    "B) Allgemeine Flugregeln",
+                    "C) Detaillierte Verfahren, Rollen, Risikobewertung, Notfallpläne, Rollen des Personals",
+                    "D) Marketing-Informationen"
+                ],
+                correct: 2,
+                explanation: "Das Operations Manual ist ein umfassendes Dokument mit allen Betriebsverfahren, Rollen und Verantwortlichkeiten, Risikobewertung (SORA), Notfall- und Kontingenzbedingungen."
+            },
+            {
+                id: 24,
+                category: "STS",
+                categoryKey: "sts",
+                question: "Welches ist die maximale Flughöhe in STS-01 Operationen?",
+                options: [
+                    "A) 50m",
+                    "B) 100m",
+                    "C) 120m AGL",
+                    "D) 200m AGL"
+                ],
+                correct: 2,
+                explanation: "STS-01 Operationen sind auf 120m AGL (Above Ground Level) begrenzt, was mit der offenen Kategorie übereinstimmt."
+            },
+            {
+                id: 25,
+                category: "STS",
+                categoryKey: "sts",
+                question: "Was sind OSOs (Operational Safety Objectives) in STS-Operationen?",
+                options: [
+                    "A) Technische Spezifikationen",
+                    "B) Schulungszertifikate",
+                    "C) Versicherungsanforderungen",
+                    "D) Sicherheitsziele, die durch spezifische Maßnahmen erreicht werden müssen"
+                ],
+                correct: 3,
+                explanation: "OSOs sind Operational Safety Objectives - messbare Sicherheitsziele (z.B. 'Absturz mit Personenschaden vermeiden'), die durch Mitigation Measures erreicht werden."
+            },
+
+            // METEOROLOGIE (10 NEW questions)
+            {
+                id: 26,
+                category: "Meteorologie",
+                categoryKey: "meteo",
+                question: "Wie dekodiert man folgende METAR: 'EDDM 251650Z 18015G25KT 9999 SCT040 BKN080 15/08 Q1015'?",
+                options: [
+                    "A) Wind 180°, 15kt mit Böen bis 25kt, Sichtweite 9999m, Wolken 400ft verstreut, 800ft verbreitet",
+                    "B) Wind 18m/s, Sichtweite 999m, Temperatur 15°C, Taupunkt 8°C",
+                    "C) Wind 180°, 25kt konstant, Sichtweite unbegrenzt",
+                    "D) Fehlerhafte Meldung"
+                ],
+                correct: 0,
+                explanation: "METAR-Dekodierung: 18015G25KT = Windrichtung 180°, 15 Knoten mit Böen bis 25kt; SCT040 = 3-4/8 Wolkenbedeckung bei 400ft; BKN080 = 5-7/8 Bedeckung bei 800ft; Q1015 = QNH 1015hPa."
+            },
+            {
+                id: 27,
+                category: "Meteorologie",
+                categoryKey: "meteo",
+                question: "Welche Windgeschwindigkeit in Knoten entspricht ungefähr 10 m/s?",
+                options: [
+                    "A) 5 Knoten",
+                    "B) 10 Knoten",
+                    "C) 19 Knoten",
+                    "D) 36 Knoten"
+                ],
+                correct: 2,
+                explanation: "Die Umrechnung: 1 m/s = 1,944 kt (ca. 2 kt). Also 10 m/s = ca. 19 Knoten. Dies ist hilfreich bei der Interpretation von meteorologischen Daten."
+            },
+            {
+                id: 28,
+                category: "Meteorologie",
+                categoryKey: "meteo",
+                question: "Was ist die Beaufort-Skala und ab welcher Stufe ist Drohnenflug kritisch?",
+                options: [
+                    "A) Messskala für Luftfeuchtigkeit, Stufe 3 ist kritisch",
+                    "B) Sichtweite-Messung",
+                    "C) Temperaturskala, keine Grenze für Drohnen",
+                    "D) Windgeschwindigkeitsskala (0-12), ab Stufe 5-6 (10,8 m/s) kritisch für Drohnen"
+                ],
+                correct: 3,
+                explanation: "Die Beaufort-Skala misst Windstärke. Ab Stufe 5-6 (Frischer bis Starker Wind, 10,8-13,8 m/s) wird Drohnenflug kritisch und unsicher."
+            },
+            {
+                id: 29,
+                category: "Meteorologie",
+                categoryKey: "meteo",
+                question: "Was bedeutet TAF und wie unterscheidet es sich von METAR?",
+                options: [
+                    "A) TAF = aktuelle Beobachtung, METAR = Vorhersage",
+                    "B) TAF ist nur für Hubschrauber",
+                    "C) TAF und METAR sind identisch",
+                    "D) TAF = Trends And Forecasts (bis 30 Stunden Vorhersage), METAR = aktuelle Meldung"
+                ],
+                correct: 3,
+                explanation: "METAR ist eine aktuelle meteorologische Beobachtung (observation), TAF ist eine Vorhersage (Trend And Forecast) für bis zu 30 Stunden."
+            },
+            {
+                id: 30,
+                category: "Meteorologie",
+                categoryKey: "meteo",
+                question: "Wie beeinflusst die Density Altitude die Drohnenleistung?",
+                options: [
+                    "A) Keine Auswirkung",
+                    "B) Verbessert immer die Flugzeit",
+                    "C) Nur bei Nachtflügen relevant",
+                    "D) Höhere Density Altitude (heiß, feuchte, hohe Flughöhe) reduziert Flugzeit und Leistung"
+                ],
+                correct: 3,
+                explanation: "Density Altitude ist die effektive Höhe, in der die Luft bei gegebener Temperatur, Feuchte und Luftdruck wirkt. Höhere DA = dünnere Luft = reduzierte Drohnenleistung."
+            },
+            {
+                id: 31,
+                category: "Meteorologie",
+                categoryKey: "meteo",
+                question: "Was ist eine Temperaturinversion und welcher Effekt tritt auf?",
+                options: [
+                    "A) Normale Temperaturabnahme mit Höhe",
+                    "B) Temperaturzunahme mit Höhe (statt Abnahme), führt zu Konvektion",
+                    "C) Temperaturzunahme mit Höhe, fängt Luftschadstoffe ein und führt zu stabilen Bedingungen",
+                    "D) Schnelle Temperaturänderung bei Sonnenaufgang"
+                ],
+                correct: 2,
+                explanation: "Inversion: Normalerweise sinkt Temp mit Höhe. Bei Inversion steigt die Temp mit Höhe, was Aufwindströmungen blockiert und Luft-/Schadstoffansammlungen fördert."
+            },
+            {
+                id: 32,
+                category: "Meteorologie",
+                categoryKey: "meteo",
+                question: "Was bedeutet CAVOK?",
+                options: [
+                    "A) Cloud And Visibility OK - Sichtflugbedingungen",
+                    "B) Wolkenlose Bedingungen",
+                    "C) Klare Sicht, keine Wolken, Sichtweite >10km, Wind <5m/s",
+                    "D) Ideale Bedingungen für alle Flüge"
+                ],
+                correct: 0,
+                explanation: "CAVOK steht für 'Clouds And Visibility OK' - das sind ideale Sichtflugbedingungen (VFR) mit guter Sicht und günstigen Wolkenformationen."
+            },
+            {
+                id: 33,
+                category: "Meteorologie",
+                categoryKey: "meteo",
+                question: "Was ist QFE im Gegensatz zu QNH?",
+                options: [
+                    "A) QFE = gleich wie QNH",
+                    "B) QFE ist nur für Hubschrauber",
+                    "C) QFE ist veraltet",
+                    "D) QFE = Luftdruck auf Flugplatzhöhe, QNH = auf Meereshöhe reduziert"
+                ],
+                correct: 3,
+                explanation: "QFE (Field Elevation) ist der Luftdruck auf Flugplatzhöhe. QNH ist der auf Meereshöhe reduzierte Luftdruck. Für Höhenmesser wichtig."
+            },
+            {
+                id: 34,
+                category: "Meteorologie",
+                categoryKey: "meteo",
+                question: "Welche Wolkenarten deuten auf Gewitterentwicklung hin?",
+                options: [
+                    "A) Zirruswolken",
+                    "B) Stratocumulus",
+                    "C) Cumulonimbus mit vertikaler Entwicklung und Amboss-Form",
+                    "D) Altocumulus"
+                ],
+                correct: 2,
+                explanation: "Cumulonimbus (Cb) sind Gewitterwolken mit großer vertikaler Ausdehnung (oft Amboss-Form), Starkregen, Blitze und Fallwinde."
+            },
+            {
+                id: 35,
+                category: "Meteorologie",
+                categoryKey: "meteo",
+                question: "Was ist der K-P Index und welche Bedeutung hat er?",
+                options: [
+                    "A) Luftdrucktrend",
+                    "B) Temperaturindex",
+                    "C) Wolkenindex",
+                    "D) Geomagnetischer Aktivitätsindex (0-9), beeinflusst GPS-Genauigkeit bei hohen Werten"
+                ],
+                correct: 3,
+                explanation: "Der Kp-Index misst geomagnetische Aktivität. Werte >5 können GPS/GNSS-Signale stark degradieren und Return-To-Home-Navigationen gefährden."
+            },
+
+            // MENSCHLICHES LEISTUNGSVERMÖGEN (8 NEW questions)
+            {
+                id: 36,
+                category: "Menschliches",
+                categoryKey: "mensch",
+                question: "Was ist das SHELL-Modell in der Luftfahrtsicherheit?",
+                options: [
+                    "A) Ein Modell für Drohnen-Gehäuse",
+                    "B) Ein Schulungsmodell",
+                    "C) Ein Versicherungsmodell",
+                    "D) Software-Hardware-Environment-Liveware: Mensch-Maschine-Umgebung Interaktion"
+                ],
+                correct: 3,
+                explanation: "Das SHELL-Modell zeigt die Interaktion zwischen Liveware (Mensch), Software (Programme), Hardware (Geräte), Environment (Umgebung) und die Verbindungen dazwischen."
+            },
+            {
+                id: 37,
+                category: "Menschliches",
+                categoryKey: "mensch",
+                question: "Was ist Tunnelblick (Fixation) und wann tritt er auf?",
+                options: [
+                    "A) Normale Fokussierung",
+                    "B) Schlafmangel-Symptom",
+                    "C) Sehstörung",
+                    "D) Starker Fokus auf einen Punkt, Verlust des Rund-um-Blicks, unter Stress oder Aktivierungszustand"
+                ],
+                correct: 3,
+                explanation: "Tunnelblick ist ein kognitives Phänomen unter Stress oder hohem Workload, bei dem der Pilot stark fokussiert und relevante periphere Informationen übersieht."
+            },
+            {
+                id: 38,
+                category: "Menschliches",
+                categoryKey: "mensch",
+                question: "Was ist das FORDEC-Modell für Entscheidungsfindung?",
+                options: [
+                    "A) Ein Flugplan-Modell",
+                    "B) Wetterverhältnisse-Skala",
+                    "C) Ein Trainings-Zertifikat",
+                    "D) Facts-Options-Risks/Benefits-Decision-Execution-Check: strukturiertes Entscheidungsmodell"
+                ],
+                correct: 3,
+                explanation: "FORDEC ist ein strukturiertes Entscheidungs-Framework: Facts (Fakten sammeln), Options (Optionen erwägen), Risks & Benefits (Risiken/Vorteile), Decision (Entscheiden), Execution (Ausführen), Check (Überprüfen)."
+            },
+            {
+                id: 39,
+                category: "Menschliches",
+                categoryKey: "mensch",
+                question: "Welche Symptome treten bei Hypoxie auf?",
+                options: [
+                    "A) Kopfschmerzen, Gedächtnisverlust, schlechte Koordination, Euphorie",
+                    "B) Nur Schwindel",
+                    "C) Keine Symptome",
+                    "D) Nur bei extremen Höhen über 8000m"
+                ],
+                correct: 0,
+                explanation: "Hypoxie (Sauerstoffmangel) zeigt sich durch Kopfschmerz, Gedächtnis-/Konzentrationsverlust, schlechte Koordination, unangemessene Euphorie oder Aggressivität."
+            },
+            {
+                id: 40,
+                category: "Menschliches",
+                categoryKey: "mensch",
+                question: "Welche Auswirkungen hat Dehydration auf die Piloten-Performance?",
+                options: [
+                    "A) Keine wesentliche Auswirkung",
+                    "B) Nur bei extremer Dehydration",
+                    "C) Verbessert Performance",
+                    "D) Konzentration, Urteilsfähigkeit und Reaktionszeit sinken auch bei leichter Dehydration"
+                ],
+                correct: 3,
+                explanation: "Dehydration reduziert Konzentration, Urteilsvermögen und Reaktionszeit. Schon 2% Flüssigkeitsverlust beeinträchtigt die Leistung. Regelmäßige Flüssigkeitszufuhr ist wichtig."
+            },
+            {
+                id: 41,
+                category: "Menschliches",
+                categoryKey: "mensch",
+                question: "Was sind typische Kommunikationsfehler im Team bei UAS-Operationen?",
+                options: [
+                    "A) Keine Fehler möglich",
+                    "B) Kommunikation ist unkritisch",
+                    "C) Nur bei Fremdsprachigen",
+                    "D) Missverstehen von Anweisungen, unklare Rollen, fehlende Bestätigung, Annahmen statt Nachfragen"
+                ],
+                correct: 3,
+                explanation: "Kommunikationsfehler wie Missverständnisse, unklare Rollen, fehlende gegenseitige Bestätigung und Annahmen statt direkter Nachfragen sind häufige Ursachen von Vorfällen."
+            },
+            {
+                id: 42,
+                category: "Menschliches",
+                categoryKey: "mensch",
+                question: "Welche Duty Time und Pausenregeln gelten für Fernpiloten?",
+                options: [
+                    "A) Keine Beschränkung",
+                    "B) 8 Stunden Dienst pro Tag ohne Pausen",
+                    "C) Beliebig lange ohne Pause",
+                    "D) Je nach Betriebskategorie: Pausen und Ruhezeiten erforderlich, maximal 8-10h Dienst"
+                ],
+                correct: 3,
+                explanation: "Duty Time und Pausen sind gesetzlich begrenzt (ähnlich Fahrers). Typisch sind maximal 8-10h Dienst pro Tag mit vorgeschriebenen Pausen, abhängig von Betriebskategorie."
+            },
+            {
+                id: 43,
+                category: "Menschliches",
+                categoryKey: "mensch",
+                question: "Was ist Threat and Error Management (TEM)?",
+                options: [
+                    "A) Ein Versicherungskonzept",
+                    "B) Ein Trainingsmodell",
+                    "C) Nur bei Unfällen relevant",
+                    "D) Proaktive Identifikation von Bedrohungen und Fehlern, Minderung durch Verfahren und Teamwork"
+                ],
+                correct: 3,
+                explanation: "TEM ist ein proaktives Sicherheitskonzept zur Identifikation von Bedrohungen (Threats) und menschlichen Fehlern (Errors) und deren Minderung durch Standardverfahren und Teamarbeit."
+            },
+
+            // FLUGLEISTUNG & TECHNIK (10 NEW questions)
+            {
+                id: 44,
+                category: "Flugleistung",
+                categoryKey: "flugleistung",
+                question: "Wie funktioniert ein brushless Motor im Vergleich zu einem bürstenlosen Motor?",
+                options: [
+                    "A) Kein Unterschied - sind identische Begriffe",
+                    "B) Brushless = bürstenlos: elektronische Kommutierung statt mechanischer Bürsten",
+                    "C) Brushless ist älter",
+                    "D) Brushless hat schlechtere Effizienz"
+                ],
+                correct: 1,
+                explanation: "Brushless (elektronisch kommutierte) Motoren haben keine Bürsten. Ein ESC (Electronic Speed Controller) liefert Stromimpulse. Vorteile: höhere Effizienz, längere Lebensdauer, weniger Reibung."
+            },
+            {
+                id: 45,
+                category: "Flugleistung",
+                categoryKey: "flugleistung",
+                question: "Was ist die Funktion eines ESC (Electronic Speed Controller)?",
+                options: [
+                    "A) Kommunikationssystem",
+                    "B) Elektronisches Steuergerät, das die Motorgeschwindigkeit durch Stromimpulse regelt",
+                    "C) Notfallsystem",
+                    "D) Telemetrie-Modul"
+                ],
+                correct: 1,
+                explanation: "Der ESC verwaltet die Stromversorgung des Motors durch Hochfrequenz-Schaltvorgänge (PWM) und regelt die Drehzahl basierend auf den Fernsteuerungs-Signalen."
+            },
+            {
+                id: 46,
+                category: "Flugleistung",
+                categoryKey: "flugleistung",
+                question: "Was ist die IMU (Inertial Measurement Unit) und was misst sie?",
+                options: [
+                    "A) GPS-Modul",
+                    "B) Stabilisierungs-System",
+                    "C) Accelerometer, Gyroskope und Kompass: misst Beschleunigung, Drehung, Richtung",
+                    "D) Temperatur-Sensor"
+                ],
+                correct: 2,
+                explanation: "Die IMU mit Accelerometern, Gyroskopen und Magnetometer misst lineare Beschleunigung, Rotationsgeschwindigkeit und magnetische Ausrichtung für Stabilisierung und Navigation."
+            },
+            {
+                id: 47,
+                category: "Flugleistung",
+                categoryKey: "flugleistung",
+                question: "Welche Unterschiede bestehen zwischen GPS, GLONASS und Galileo?",
+                options: [
+                    "A) Sind identisch",
+                    "B) Unterschiedliche Satellitensysteme: GPS (USA), GLONASS (Russland), Galileo (EU) mit unterschiedlicher Genauigkeit",
+                    "C) Alle liefern identische Genauigkeit",
+                    "D) Nur GPS ist zuverlässig"
+                ],
+                correct: 1,
+                explanation: "GPS (USA), GLONASS (Russland) und Galileo (EU) sind unterschiedliche globale Navigationssatellitensysteme. Multi-GNSS-Empfänger verbessern Genauigkeit und Verfügbarkeit."
+            },
+            {
+                id: 48,
+                category: "Flugleistung",
+                categoryKey: "flugleistung",
+                question: "Was passiert bei einem Failsafe-Ereignis (z.B. Signalverlust)?",
+                options: [
+                    "A) Die Drohne stürzt sofort ab",
+                    "B) Die Drohne landet automatisch oder kehrt zum Start-Punkt zurück",
+                    "C) Die Drohne fliegt in beliebiger Richtung weiter",
+                    "D) Keine Auswirkung"
+                ],
+                correct: 1,
+                explanation: "Failsafe-Modi werden bei Signalverlust (Funkfernsteuerung) oder kritischen Bedingungen aktiviert: Automatische Landung oder Return-To-Home (RTH) mit Höhenflug."
+            },
+            {
+                id: 49,
+                category: "Flugleistung",
+                categoryKey: "flugleistung",
+                question: "Wie werden LiPo-Batterien bezeichnet und welche Spannungen ergeben sich?",
+                options: [
+                    "A) Nach Kapazität (mAh) nur",
+                    "B) Nach Zellenzahl (3S=3 Zellen, 4S=4 Zellen) und S-Bewertung: 3.7V pro Zelle",
+                    "C) Nach Gewicht",
+                    "D) Nach Hersteller"
+                ],
+                correct: 1,
+                explanation: "LiPo-Batterien: 3S = 3 Zellen = 11,1V (3×3,7V), 4S = 4 Zellen = 14,8V, 6S = 6 Zellen = 22,2V. Die S-Bewertung ist entscheidend für Leistung und Kompatibilität."
+            },
+            {
+                id: 50,
+                category: "Flugleistung",
+                categoryKey: "flugleistung",
+                question: "Was ist der Unterschied zwischen CW und CCW Propellern?",
+                options: [
+                    "A) Kein Unterschied",
+                    "B) CW = Clockwise (rechts drehend), CCW = Counter-Clockwise (links drehend) für Vibration-Balance",
+                    "C) CW ist besser",
+                    "D) Nur für Optik"
+                ],
+                correct: 1,
+                explanation: "CW (im Uhrzeigersinn) und CCW (gegen Uhrzeigersinn) sind spiegelverkehrt zueinander. Richtige Paarung ist essentiell für Vibrationskompensation und Balance."
+            },
+            {
+                id: 51,
+                category: "Flugleistung",
+                categoryKey: "flugleistung",
+                question: "Wie beeinflusst Payload die Drohnenleistung?",
+                options: [
+                    "A) Keine Auswirkung",
+                    "B) Erhöhte Last reduziert Flugzeit, beeinträchtigt Akzeleration und Stabilität",
+                    "C) Verbesert immer die Leistung",
+                    "D) Nur bei Nachtflügen relevant"
+                ],
+                correct: 1,
+                explanation: "Zusätzliches Gewicht (Payload/Kamera) erhöht Stromaufnahme, reduziert Flugzeit, verschlechtert Akzeleration und kann Stabilitätsprobleme verursachen."
+            },
+            {
+                id: 52,
+                category: "Flugleistung",
+                categoryKey: "flugleistung",
+                question: "Was ist ein Geofencing-System und welche Funktion hat es?",
+                options: [
+                    "A) Physikalischer Zaun",
+                    "B) Digitale Grenzen in der Software, verhindert Flug in Flugverbotszonen",
+                    "C) Ein Versicherungssystem",
+                    "D) Nur für Training"
+                ],
+                correct: 1,
+                explanation: "Geofencing ist eine Softwarefunktion, die digitale Grenzen (Flugverbotszonen, Flughäfen) definiert und deren Überschreitung verhindert oder warnt."
+            },
+            {
+                id: 53,
+                category: "Flugleistung",
+                categoryKey: "flugleistung",
+                question: "Was ist Remote ID und ADS-B und welche Bedeutung haben sie?",
+                options: [
+                    "A) Optionale Zusätze",
+                    "B) Remote ID: Drohne sendet ID und Position aus. ADS-B: Luftverkehrs-Awareness für Drohnen",
+                    "C) Obsolete Systeme",
+                    "D) Nur für Luftfahrtbehörden"
+                ],
+                correct: 1,
+                explanation: "Remote ID ermöglicht Behörden, Drohnen remote zu identifizieren. ADS-B (Automatic Dependent Surveillance - Broadcast) sendet Position und empfängt Informationen anderer Luftfahrzeuge."
+            },
+
+            // BETRIEBLICHE VERFAHREN (7 NEW questions)
+            {
+                id: 54,
+                category: "Betriebliche",
+                categoryKey: "betrieb",
+                question: "Welche Informationen müssen im Fluglogbuch dokumentiert werden?",
+                options: [
+                    "A) Keine Dokumentation erforderlich",
+                    "B) Nur Ausfallzeiten",
+                    "C) Flugdatum, -dauer, Fernpilot, Betreiber, Drohnen-ID, Fluggebiet, Besonderheiten, Betankung",
+                    "D) Nur Wetter"
+                ],
+                correct: 2,
+                explanation: "Das Fluglogbuch dokumentiert: Datum/Uhrzeit, Dauer, Fernpilot, Betreiber, UAS-Seriennummer, Fluggebiet, Notizen zu Vorfällen oder Besonderheiten (erforderlich für STS)."
+            },
+            {
+                id: 55,
+                category: "Betriebliche",
+                categoryKey: "betrieb",
+                question: "Welche Wartungsintervalle müssen beachtet werden?",
+                options: [
+                    "A) Wartung ist optional",
+                    "B) Hestellervorgaben: regelmäßige Inspektion, Propeller auf Verschleiß, Batterie-Zyklus-Limit",
+                    "C) Einmalige Inspektion bei Kauf",
+                    "D) Alle 1000 Flugstunden"
+                ],
+                correct: 1,
+                explanation: "Wartung folgt Herstellervorgaben: Visuelle Inspektionen vor jedem Flug, Propeller-Abnutzung überwachen, LiPo-Batterien haben Zyklus-Limits (typisch 200-500 Zyklen), Elektronik-Verschleiß."
+            },
+            {
+                id: 56,
+                category: "Betriebliche",
+                categoryKey: "betrieb",
+                question: "Wann und an wen müssen Vorfälle/Unfälle (Incident/Accident) gemeldet werden?",
+                options: [
+                    "A) Gar nicht",
+                    "B) Nur bei Personen-Schäden",
+                    "C) Schwere Unfälle und Störungen mit Luftfahrzeugen an die BFU (Bundesstelle für Flugunfalluntersuchung)",
+                    "D) Nur an Versicherung"
+                ],
+                correct: 2,
+                explanation: "Schwere Unfälle und Vorfälle, die andere Luftfahrzeuge betreffen, müssen der BFU (Bundesstelle für Flugunfalluntersuchung) gemeldet werden. Das LBA ist für Zeugnisse und Genehmigungen zuständig, nicht für Incident Investigation."
+            },
+            {
+                id: 57,
+                category: "Betriebliche",
+                categoryKey: "betrieb",
+                question: "Welche Anforderungen muss eine Drohnen-Versicherung erfüllen?",
+                options: [
+                    "A) Keine spezifischen Anforderungen",
+                    "B) Haftpflicht-Deckung für Personen- und Sachschäden (min. 250.000€-1.000.000€), gefordert durch Gesetz",
+                    "C) Nur Diebstahlversicherung",
+                    "D) Optional"
+                ],
+                correct: 1,
+                explanation: "Drohnen-Haftpflichtversicherung ist gesetzlich erforderlich. Sie muss Personen- und Sachschäden decken mit Mindestdeckungssummen (typisch 1.000.000€ für Sachschaden)."
+            },
+            {
+                id: 58,
+                category: "Betriebliche",
+                categoryKey: "betrieb",
+                question: "Was ist eine NOTAM und wo findet man diese?",
+                options: [
+                    "A) Ein Versicherungsdokument",
+                    "B) Notice To Airmen - Warnungen vor temporären Flughindernissen, verfügbar auf Behörden-Websites",
+                    "C) Ein Flugplan",
+                    "D) Ein Training-Zertifikat"
+                ],
+                correct: 1,
+                explanation: "NOTAM (Notice to Airmen) sind wichtige Warnungen vor temporären Flughindernissen, Militärübungen, Funkmast-Tests. Abruf via DFS (Deutsche Flugsicherung) oder Luftamt."
+            },
+            {
+                id: 59,
+                category: "Betriebliche",
+                categoryKey: "betrieb",
+                question: "Was beinhaltet eine Einsatznachbereitung (Debriefing)?",
+                options: [
+                    "A) Keine Nachbereitung erforderlich",
+                    "B) Überprüfung der Mission, Analyse von Abweichungen, Lernpunkte, Dokumentation",
+                    "C) Nur Prüfung der Batterie",
+                    "D) Unmittelbare Vorbereitung des nächsten Fluges"
+                ],
+                correct: 1,
+                explanation: "Debriefing: Besprechung nach der Operation mit Überprüfung der Ziele, Analyse von Problemen oder Abweichungen, Dokumentation von Lessons Learned für Prozessverbesserung."
+            },
+            {
+                id: 60,
+                category: "Betriebliche",
+                categoryKey: "betrieb",
+                question: "Welche Dokumentationen müssen aufbewahrt werden und für wie lange?",
+                options: [
+                    "A) Keine Aufbewahrung erforderlich",
+                    "B) Fluglogbuch, Betriebshandbuch, Versicherung mindestens 3-5 Jahre",
+                    "C) Nur für die Dauer der Lizenz",
+                    "D) Unbegrenzt"
+                ],
+                correct: 1,
+                explanation: "Aufbewahrungspflicht: Fluglogbuch, Betriebsdokumentation, Inspektionsberichte, Versicherungsnachweise typisch 3-5 Jahre für mögliche Haftungsfälle und Audits."
+            }
+        ];
+
+        // ===== APP STATE =====
+        let appState = {
+            mode: null,
+            totalQuestions: 0,
+            timeLimit: 0,
+            currentQuestionIndex: 0,
+            answers: {},
+            markedForReview: new Set(),
+            startTime: null,
+            endTime: null,
+            questions: [],
+        };
+
+        // ===== INITIALIZATION =====
+        function initApp() {
+            console.log('App initialized with ' + questionDatabase.length + ' questions');
+        }
+
+        // ===== START QUIZ =====
+        function startQuiz(mode, count, timeLimit) {
+            appState.mode = mode;
+            appState.timeLimit = timeLimit * 60;
+            appState.currentQuestionIndex = 0;
+            appState.answers = {};
+            appState.markedForReview.clear();
+            appState.startTime = Date.now();
+
+            if (mode === 'practice') {
+                appState.questions = [...questionDatabase];
+                appState.totalQuestions = appState.questions.length;
+                document.getElementById('markedCount').style.display = 'flex';
+            } else {
+                const shuffled = [...questionDatabase].sort(() => Math.random() - 0.5);
+                appState.questions = shuffled.slice(0, count);
+                appState.totalQuestions = count;
+            }
+
+            renderQuiz();
+        }
+
+        // ===== QUIZ RENDERING =====
+        function renderQuiz() {
+            switchScreen('quizScreen');
+            const modeTitle = {
+                'a2': '🚁 A2 Prüfung (30 Fragen, 30 Minuten)',
+                'sts': '📋 STS Prüfung (60 Fragen, 60 Minuten)',
+                'practice': '📚 Übungsmodus'
+            };
+
+            document.getElementById('modeTitle').textContent = modeTitle[appState.mode] || 'Quiz';
+            document.getElementById('totalQuestions').textContent = appState.totalQuestions;
+
+            renderCurrentQuestion();
+            updateNavigationButtons();
+            updateProgress();
+
+            if (appState.mode !== 'practice') {
+                startTimer();
+            } else {
+                document.getElementById('timer').textContent = '∞';
+            }
+        }
+
+        function renderCurrentQuestion() {
+            const q = appState.questions[appState.currentQuestionIndex];
+            document.getElementById('questionNumber').textContent = `Frage ${appState.currentQuestionIndex + 1} von ${appState.totalQuestions}`;
+            document.getElementById('categoryBadge').textContent = q.category;
+            document.getElementById('categoryBadge').className = `category-badge ${q.categoryKey}`;
+            document.getElementById('questionText').textContent = q.question;
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((option, index) => {
+                const optionEl = document.createElement('div');
+                optionEl.className = 'option';
+
+                const answered = appState.answers.hasOwnProperty(q.id);
+                if (answered) {
+                    optionEl.classList.add('disabled');
+                    if (appState.answers[q.id] === index) {
+                        optionEl.classList.add(index === q.correct ? 'correct' : 'incorrect');
+                    } else if (index === q.correct) {
+                        optionEl.classList.add('correct');
+                    }
+                }
+
+                if (!answered && appState.answers[q.id] === index) {
+                    optionEl.classList.add('selected');
+                }
+
+                optionEl.onclick = () => selectOption(index);
+
+                optionEl.innerHTML = `
+                    <div class="option-radio"></div>
+                    <span>${option}</span>
+                `;
+
+                optionsContainer.appendChild(optionEl);
+            });
+
+            const explanation = document.getElementById('explanation');
+            if (appState.answers.hasOwnProperty(q.id)) {
+                explanation.textContent = q.explanation;
+                explanation.classList.add('show');
+            } else {
+                explanation.classList.remove('show');
+            }
+
+            updateReviewButton();
+            updateCorrectCount();
+        }
+
+        function selectOption(index) {
+            const q = appState.questions[appState.currentQuestionIndex];
+            if (!appState.answers.hasOwnProperty(q.id)) {
+                appState.answers[q.id] = index;
+                renderCurrentQuestion();
+            }
+        }
+
+        function toggleReview() {
+            const q = appState.questions[appState.currentQuestionIndex];
+            if (appState.markedForReview.has(q.id)) {
+                appState.markedForReview.delete(q.id);
+            } else {
+                appState.markedForReview.add(q.id);
+            }
+            updateReviewButton();
+            updateCorrectCount();
+        }
+
+        function updateReviewButton() {
+            const q = appState.questions[appState.currentQuestionIndex];
+            const button = document.getElementById('reviewButton');
+            if (appState.markedForReview.has(q.id)) {
+                button.classList.add('marked');
+                button.textContent = '⭐ Markiert - Klick zum Entfernen';
+            } else {
+                button.classList.remove('marked');
+                button.textContent = '⭐ Zur Überprüfung markieren';
+            }
+        }
+
+        function nextQuestion() {
+            if (appState.currentQuestionIndex < appState.totalQuestions - 1) {
+                appState.currentQuestionIndex++;
+                renderCurrentQuestion();
+                updateProgress();
+            }
+        }
+
+        function previousQuestion() {
+            if (appState.currentQuestionIndex > 0) {
+                appState.currentQuestionIndex--;
+                renderCurrentQuestion();
+                updateProgress();
+            }
+        }
+
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            if (appState.currentQuestionIndex === 0) {
+                prevBtn.disabled = true;
+                prevBtn.style.opacity = '0.5';
+                prevBtn.style.cursor = 'not-allowed';
+            } else {
+                prevBtn.disabled = false;
+                prevBtn.style.opacity = '1';
+                prevBtn.style.cursor = 'pointer';
+            }
+
+            if (appState.currentQuestionIndex === appState.totalQuestions - 1) {
+                nextBtn.textContent = 'Abschließen →';
+                nextBtn.onclick = () => endQuiz();
+            } else {
+                nextBtn.textContent = 'Weiter →';
+                nextBtn.onclick = () => nextQuestion();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((appState.currentQuestionIndex + 1) / appState.totalQuestions) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = Math.round(progress) + '%';
+            const remaining = appState.totalQuestions - appState.currentQuestionIndex - 1;
+            document.getElementById('remainingQuestions').textContent = remaining + ' Fragen verbleibend';
+            document.getElementById('currentQuestion').textContent = appState.currentQuestionIndex + 1;
+            document.getElementById('totalQuestions').textContent = appState.totalQuestions;
+            updateNavigationButtons();
+        }
+
+        function updateCorrectCount() {
+            let correctCount = 0;
+            appState.questions.forEach(q => {
+                if (appState.answers[q.id] === q.correct) {
+                    correctCount++;
+                }
+            });
+            document.getElementById('correctCount').textContent = correctCount;
+
+            if (appState.mode === 'practice') {
+                document.getElementById('markedValue').textContent = appState.markedForReview.size;
+            }
+        }
+
+        // ===== TIMER =====
+        function startTimer() {
+            const timerEl = document.getElementById('timer');
+            const interval = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - appState.startTime) / 1000);
+                const remaining = appState.timeLimit - elapsed;
+
+                if (remaining <= 0) {
+                    clearInterval(interval);
+                    endQuiz();
+                    return;
+                }
+
+                const minutes = Math.floor(remaining / 60);
+                const seconds = remaining % 60;
+                timerEl.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+                if (remaining <= 300) {
+                    timerEl.classList.add('warning');
+                }
+                if (remaining <= 60) {
+                    timerEl.classList.add('critical');
+                }
+            }, 1000);
+        }
+
+        // ===== RESULTS SCREEN =====
+        function endQuiz() {
+            appState.endTime = Date.now();
+            renderResults();
+        }
+
+        function renderResults() {
+            switchScreen('resultsScreen');
+
+            let correctCount = 0;
+            appState.questions.forEach(q => {
+                if (appState.answers[q.id] === q.correct) {
+                    correctCount++;
+                }
+            });
+
+            const percentage = Math.round((correctCount / appState.totalQuestions) * 100);
+            const passThreshold = Math.ceil(appState.totalQuestions * 0.75);
+
+            document.getElementById('finalScore').textContent = percentage + '%';
+
+            const verdict = document.getElementById('verdict');
+            const verdictMessage = document.getElementById('verdictMessage');
+
+            if (percentage >= 75) {
+                verdict.textContent = '✓ BESTANDEN';
+                verdict.classList.add('pass');
+                verdict.classList.remove('fail');
+                verdictMessage.textContent = `Glückwunsch! Sie haben die Prüfung mit ${correctCount} von ${appState.totalQuestions} Punkten bestanden.`;
+            } else {
+                verdict.textContent = '✗ NICHT BESTANDEN';
+                verdict.classList.add('fail');
+                verdict.classList.remove('pass');
+                verdictMessage.textContent = `Sie haben ${correctCount} von ${appState.totalQuestions} Punkten erreicht. Erforderlich sind ${passThreshold} Punkte (75%).`;
+            }
+
+            document.getElementById('correctAnswers').textContent = correctCount;
+            document.getElementById('wrongAnswers').textContent = appState.totalQuestions - correctCount;
+            document.getElementById('passThreshold').textContent = passThreshold;
+
+            const timeSpent = Math.floor((appState.endTime - appState.startTime) / 1000);
+            const minutes = Math.floor(timeSpent / 60);
+            const seconds = timeSpent % 60;
+            document.getElementById('timeSpent').textContent = `${minutes}:${String(seconds).padStart(2, '0')}`;
+
+            const categoryStats = {};
+            appState.questions.forEach(q => {
+                if (!categoryStats[q.category]) {
+                    categoryStats[q.category] = { correct: 0, total: 0, categoryKey: q.categoryKey };
+                }
+                categoryStats[q.category].total++;
+                if (appState.answers[q.id] === q.correct) {
+                    categoryStats[q.category].correct++;
+                }
+            });
+
+            const breakdownDiv = document.getElementById('categoryBreakdown');
+            let breakdownHTML = '<h3 class="breakdown-title">Ergebnisse nach Kategorie</h3>';
+
+            Object.keys(categoryStats).forEach(category => {
+                const stats = categoryStats[category];
+                const categoryPercentage = Math.round((stats.correct / stats.total) * 100);
+                const barColor = stats.correct === stats.total ? 'var(--success)' :
+                                stats.correct >= Math.ceil(stats.total * 0.75) ? 'var(--primary)' : 'var(--warning)';
+
+                breakdownHTML += `
+                    <div class="category-row">
+                        <div class="category-name">${category}</div>
+                        <div class="category-result">
+                            <div class="category-bar">
+                                <div class="category-bar-fill" style="width: ${categoryPercentage}%; background: ${barColor};"></div>
+                            </div>
+                            <div class="category-score">${stats.correct}/${stats.total}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            breakdownDiv.innerHTML = breakdownHTML;
+
+            renderQuestionReview();
+
+            if (percentage < 75 && appState.mode !== 'practice') {
+                document.getElementById('retryWrongBtn').style.display = 'block';
+            }
+        }
+
+        function renderQuestionReview() {
+            const reviewDiv = document.getElementById('questionReview');
+            let reviewHTML = '<h3 class="breakdown-title" style="margin-top: 30px;">Fragen Überblick</h3>';
+
+            appState.questions.forEach((q, index) => {
+                const answered = appState.answers.hasOwnProperty(q.id);
+                const isCorrect = appState.answers[q.id] === q.correct;
+
+                const statusClass = answered ? (isCorrect ? 'correct' : 'incorrect') : 'missing';
+                const statusText = answered ? (isCorrect ? '✓ Richtig' : '✗ Falsch') : 'Nicht beantwortet';
+
+                const selectedOption = answered ? q.options[appState.answers[q.id]] : 'Nicht beantwortet';
+                const correctOption = q.options[q.correct];
+
+                reviewHTML += `
+                    <div class="question-review">
+                        <div class="review-header">
+                            <div class="review-question-num">Frage ${index + 1}</div>
+                            <div class="review-status ${statusClass}">
+                                ${statusText}
+                            </div>
+                        </div>
+                        <div class="review-question-text">${q.question}</div>
+                        <div class="review-answer ${answered ? (isCorrect ? 'correct' : 'incorrect') : ''}">
+                            <strong>Ihre Antwort:</strong> ${selectedOption}
+                        </div>
+                        ${answered && !isCorrect ? `<div class="review-answer correct"><strong>Richtige Antwort:</strong> ${correctOption}</div>` : ''}
+                        <div class="review-explanation">
+                            <strong>Erklärung:</strong> ${q.explanation}
+                        </div>
+                    </div>
+                `;
+            });
+
+            reviewDiv.innerHTML = reviewHTML;
+        }
+
+        function retryWrongQuestions() {
+            const wrongQuestions = appState.questions.filter(q => appState.answers[q.id] !== q.correct);
+
+            if (wrongQuestions.length === 0) {
+                alert('Alle Fragen wurden korrekt beantwortet!');
+                return;
+            }
+
+            appState.questions = wrongQuestions;
+            appState.totalQuestions = wrongQuestions.length;
+            appState.currentQuestionIndex = 0;
+            appState.answers = {};
+            appState.markedForReview.clear();
+            appState.startTime = Date.now();
+
+            renderQuiz();
+        }
+
+        // ===== UTILITIES =====
+        function switchScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function goToStart() {
+            switchScreen('startScreen');
+            appState = {
+                mode: null,
+                totalQuestions: 0,
+                timeLimit: 0,
+                currentQuestionIndex: 0,
+                answers: {},
+                markedForReview: new Set(),
+                startTime: null,
+                endTime: null,
+                questions: [],
+            };
+        }
+
+        // ===== LOAD & LAUNCH =====
+        window.addEventListener('load', initApp);
+    </script>
+</body>
+</html>

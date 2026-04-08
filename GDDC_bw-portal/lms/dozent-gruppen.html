@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dozent: Gruppen — Trainings BW</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <link rel="stylesheet" href="../shared/layout.css">
+  <link rel="stylesheet" href="../shared/components.css">
+</head>
+<body data-portal="lms" data-page="dozent-gruppen" data-role="Dozent" data-initials="DZ">
+<script src="../shared/shell.js"></script>
+<main class="bw-content">
+  <nav class="bw-breadcrumb"><a href="teilnehmer-dashboard.html">Dashboard</a><span class="bw-breadcrumb-sep">/</span><span>Meine Gruppen</span></nav>
+  <div class="bw-page-header">
+    <div class="bw-page-header-row">
+      <div><h1>Meine Gruppen</h1><p>3 aktive Gruppen · 47 Teilnehmer gesamt</p></div>
+      <button class="bw-btn bw-btn-primary bw-btn-sm" data-modal-open="modal-gruppe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        Gruppe anlegen
+      </button>
+    </div>
+  </div>
+
+  <div class="bw-grid-3" style="margin-bottom:32px;">
+    <!-- Gruppe 1 -->
+    <div class="bw-card">
+      <div class="bw-card-header">
+        <div class="bw-card-title">STS-01 Kurs — April 2026</div>
+        <span class="bw-badge bw-badge-success">Aktiv</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+        <div style="text-align:center;padding:12px;background:var(--bw-surface);border-radius:8px;">
+          <div style="font-size:22px;font-weight:560;color:var(--bw-accent);">18</div>
+          <div style="font-size:11px;color:var(--bw-text-muted);">Teilnehmer</div>
+        </div>
+        <div style="text-align:center;padding:12px;background:var(--bw-surface);border-radius:8px;">
+          <div style="font-size:22px;font-weight:560;color:var(--bw-success);">72 %</div>
+          <div style="font-size:11px;color:var(--bw-text-muted);">Ø Fortschritt</div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--bw-text-muted);margin-bottom:12px;">Kurs: STS-01 Theorie + Praxis · Startdatum: 01.04.2026</div>
+      <div style="height:6px;background:var(--bw-surface-2);border-radius:3px;overflow:hidden;margin-bottom:16px;">
+        <div style="width:72%;height:100%;background:var(--bw-success);border-radius:3px;"></div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="bw-btn bw-btn-outline bw-btn-sm" style="flex:1;">Teilnehmer</button>
+        <button class="bw-btn bw-btn-ghost bw-btn-sm" style="flex:1;">Fortschritt</button>
+      </div>
+    </div>
+
+    <!-- Gruppe 2 -->
+    <div class="bw-card">
+      <div class="bw-card-header">
+        <div class="bw-card-title">A2-Vorbereitung — März 2026</div>
+        <span class="bw-badge bw-badge-success">Aktiv</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+        <div style="text-align:center;padding:12px;background:var(--bw-surface);border-radius:8px;">
+          <div style="font-size:22px;font-weight:560;color:var(--bw-accent);">14</div>
+          <div style="font-size:11px;color:var(--bw-text-muted);">Teilnehmer</div>
+        </div>
+        <div style="text-align:center;padding:12px;background:var(--bw-surface);border-radius:8px;">
+          <div style="font-size:22px;font-weight:560;color:var(--bw-accent);">58 %</div>
+          <div style="font-size:11px;color:var(--bw-text-muted);">Ø Fortschritt</div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--bw-text-muted);margin-bottom:12px;">Kurs: A2 Kompakt · Startdatum: 10.03.2026</div>
+      <div style="height:6px;background:var(--bw-surface-2);border-radius:3px;overflow:hidden;margin-bottom:16px;">
+        <div style="width:58%;height:100%;background:var(--bw-accent);border-radius:3px;"></div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="bw-btn bw-btn-outline bw-btn-sm" style="flex:1;">Teilnehmer</button>
+        <button class="bw-btn bw-btn-ghost bw-btn-sm" style="flex:1;">Fortschritt</button>
+      </div>
+    </div>
+
+    <!-- Gruppe 3 -->
+    <div class="bw-card">
+      <div class="bw-card-header">
+        <div class="bw-card-title">STS-02 Spezial — Bw-Einheit</div>
+        <span class="bw-badge bw-badge-info">Geplant</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+        <div style="text-align:center;padding:12px;background:var(--bw-surface);border-radius:8px;">
+          <div style="font-size:22px;font-weight:560;color:var(--bw-accent);">15</div>
+          <div style="font-size:11px;color:var(--bw-text-muted);">Angemeldet</div>
+        </div>
+        <div style="text-align:center;padding:12px;background:var(--bw-surface);border-radius:8px;">
+          <div style="font-size:22px;font-weight:560;color:var(--bw-text-muted);">—</div>
+          <div style="font-size:11px;color:var(--bw-text-muted);">Start: 15.05.2026</div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--bw-text-muted);margin-bottom:12px;">Kurs: STS-02 Theorie + Praxis · Geplant</div>
+      <div style="height:6px;background:var(--bw-surface-2);border-radius:3px;overflow:hidden;margin-bottom:16px;">
+        <div style="width:0%;height:100%;background:var(--bw-accent);border-radius:3px;"></div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="bw-btn bw-btn-outline bw-btn-sm" style="flex:1;">Teilnehmer</button>
+        <button class="bw-btn bw-btn-ghost bw-btn-sm" style="flex:1;">Bearbeiten</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teilnehmer-Tabelle (expandiert für Gruppe 1) -->
+  <section class="bw-section">
+    <h2 style="font-size:15px;font-weight:560;margin-bottom:16px;">Teilnehmer: STS-01 Kurs — April 2026</h2>
+    <div class="bw-table-wrap">
+      <table class="bw-table">
+        <thead><tr><th>Name</th><th>Fortschritt</th><th>Letzter Test</th><th>Testergebnis</th><th>Zertifikat</th></tr></thead>
+        <tbody>
+          <tr><td>Klaus Müller</td><td><div style="display:flex;align-items:center;gap:10px;"><div style="flex:1;height:6px;background:var(--bw-surface-2);border-radius:3px;"><div style="width:100%;height:100%;background:var(--bw-success);border-radius:3px;"></div></div><span style="font-size:12px;font-family:var(--gddc-font-mono);">100%</span></div></td><td style="font-family:var(--gddc-font-mono);font-size:12px;">08.04.2026</td><td>87 %</td><td><span class="bw-badge bw-badge-success">Ausgestellt</span></td></tr>
+          <tr><td>Sandra Richter</td><td><div style="display:flex;align-items:center;gap:10px;"><div style="flex:1;height:6px;background:var(--bw-surface-2);border-radius:3px;"><div style="width:78%;height:100%;background:var(--bw-accent);border-radius:3px;"></div></div><span style="font-size:12px;font-family:var(--gddc-font-mono);">78%</span></div></td><td style="font-family:var(--gddc-font-mono);font-size:12px;">07.04.2026</td><td>74 %</td><td><span class="bw-badge bw-badge-warning">Nicht bestanden</span></td></tr>
+          <tr><td>Thomas Weber</td><td><div style="display:flex;align-items:center;gap:10px;"><div style="flex:1;height:6px;background:var(--bw-surface-2);border-radius:3px;"><div style="width:55%;height:100%;background:var(--bw-accent);border-radius:3px;"></div></div><span style="font-size:12px;font-family:var(--gddc-font-mono);">55%</span></div></td><td style="font-family:var(--gddc-font-mono);font-size:12px;">05.04.2026</td><td>68 %</td><td><span class="bw-badge bw-badge-neutral">Ausstehend</span></td></tr>
+          <tr><td>Maria Schmidt</td><td><div style="display:flex;align-items:center;gap:10px;"><div style="flex:1;height:6px;background:var(--bw-surface-2);border-radius:3px;"><div style="width:90%;height:100%;background:var(--bw-success);border-radius:3px;"></div></div><span style="font-size:12px;font-family:var(--gddc-font-mono);">90%</span></div></td><td style="font-family:var(--gddc-font-mono);font-size:12px;">08.04.2026</td><td>91 %</td><td><span class="bw-badge bw-badge-success">Ausgestellt</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+<script src="../shared/shell-end.js"></script>
+
+<div class="bw-modal-overlay hidden" id="modal-gruppe">
+  <div class="bw-modal">
+    <div class="bw-modal-header"><div class="bw-modal-title">Neue Gruppe anlegen</div><button class="bw-icon-btn" data-modal-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button></div>
+    <div class="bw-modal-body">
+      <div class="bw-form-group"><label class="bw-label bw-label-required">Gruppenname</label><input type="text" class="bw-input" placeholder="z.B. STS-01 Kurs — Mai 2026"></div>
+      <div class="bw-form-group"><label class="bw-label bw-label-required">Kurs</label><div class="bw-select-wrap"><select class="bw-select" style="padding-right:28px;"><option>STS-01 Theorie</option><option>STS-01 Praxis</option><option>STS-02 Theorie</option><option>A2 Kompakt</option></select></div></div>
+      <div class="bw-form-group"><label class="bw-label">Startdatum</label><input type="date" class="bw-input"></div>
+    </div>
+    <div class="bw-modal-footer"><button class="bw-btn bw-btn-ghost" data-modal-close>Abbrechen</button><button class="bw-btn bw-btn-primary">Anlegen</button></div>
+  </div>
+</div>
+
+<script src="../shared/nav.js"></script>
+</body>
+</html>

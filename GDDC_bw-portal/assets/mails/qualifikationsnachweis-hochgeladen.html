@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mail-Vorschau: Qualifikationsnachweis hochgeladen</title>
+  <style>
+    body { margin: 0; padding: 0; background: #F0F2F5; font-family: Arial, Helvetica, sans-serif; }
+    .preview-bar { background: #1F4FBF; color: #fff; padding: 10px 24px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .preview-bar strong { font-size: 13px; }
+    .email-wrap { max-width: 620px; margin: 32px auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+    .email-header { background: #1F4FBF; padding: 24px 32px; }
+    .email-header-title { color: #fff; font-size: 20px; font-weight: bold; margin-top: 16px; }
+    .email-header-sub { color: rgba(255,255,255,.8); font-size: 13px; margin-top: 4px; }
+    .email-body { padding: 32px; }
+    .email-body p { font-size: 14px; line-height: 1.7; color: #222; margin: 0 0 16px; }
+    .email-detail-box { background: #F7F8FA; border: 1px solid #D9DDE3; border-radius: 8px; padding: 20px; margin: 20px 0; }
+    .email-detail-row { display: flex; gap: 12px; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #EEF0F4; }
+    .email-detail-row:last-child { border-bottom: none; }
+    .email-detail-label { min-width: 160px; color: #5C6370; }
+    .email-detail-value { color: #111318; font-weight: 500; }
+    .hash-box { background: #EEF0F4; border-radius: 4px; padding: 8px 12px; font-family: monospace; font-size: 11px; color: #5C6370; word-break: break-all; margin: 8px 0; }
+    .email-cta { display: inline-block; margin: 8px 0 20px; background: #1F4FBF; color: #fff; text-decoration: none; padding: 12px 24px; border-radius: 6px; font-size: 14px; font-weight: bold; }
+    .email-footer { border-top: 1px solid #EEF0F4; padding: 20px 32px; font-size: 11px; color: #888; line-height: 1.6; }
+    .email-footer a { color: #1F4FBF; text-decoration: none; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: bold; background: #E7EEFB; color: #1F4FBF; }
+  </style>
+</head>
+<body>
+
+<div class="preview-bar">
+  <div><strong>Mail-Vorschau</strong> — Event: Qualifikationsnachweis hochgeladen</div>
+  <div>Trigger: beliebig · Empfänger: BAIUDBw + Dozent</div>
+</div>
+
+<div class="email-wrap">
+  <div class="email-header">
+    <div style="color:#fff;font-size:18px;font-weight:800;letter-spacing:.02em;">TRAININGS BW</div>
+    <div class="email-header-title">Neuer Qualifikationsnachweis</div>
+    <div class="email-header-sub">Informationsportal — automatische Benachrichtigung</div>
+  </div>
+
+  <div class="email-body">
+    <p>Sehr geehrte Damen und Herren,</p>
+    <p>für eine Dozentin wurde ein neuer Qualifikationsnachweis im Informationsportal Trainings BW hochgeladen und steht zur Einsicht bereit.</p>
+
+    <div class="email-detail-box">
+      <div class="email-detail-row">
+        <span class="email-detail-label">Dozent</span>
+        <span class="email-detail-value">Sandra Breitmoser (DOZ-002)</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Dokumenttyp</span>
+        <span class="email-detail-value"><span class="badge">LufABw-Zulassung</span></span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Dateiname</span>
+        <span class="email-detail-value">LufABw-Zulassung-Breitmoser-2026.pdf</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Ausgestellt von</span>
+        <span class="email-detail-value">Luftfahrtamt der Bundeswehr (LufABw)</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Ausstelldatum</span>
+        <span class="email-detail-value">01.04.2026</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Gültig bis</span>
+        <span class="email-detail-value">31.03.2028</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Hochgeladen am</span>
+        <span class="email-detail-value">08.04.2026 · 09:45 Uhr</span>
+      </div>
+      <div class="email-detail-row">
+        <span class="email-detail-label">Hochgeladen von</span>
+        <span class="email-detail-value">S. Breitmoser (Dozentin)</span>
+      </div>
+    </div>
+
+    <p>SHA-256 Integritätsprüfung:</p>
+    <div class="hash-box">sha256:e5f67890abcdef1234567890abcdef1234567890abcdef1234567890a1b2c3d4</div>
+    <p style="font-size:12px;color:#5C6370;">Der Hash ermöglicht die Überprüfung der Dokumentenintegrität. Jede Abweichung deutet auf eine Manipulation hin.</p>
+
+    <a href="https://bw-portal.gddc-sh.de/portal/dozenten-detail.html?id=DOZ-002#nachweise" class="email-cta">Nachweis im Portal prüfen →</a>
+  </div>
+
+  <div class="email-footer">
+    <strong>Trainings BW · German Dynamic Drone Center GmbH</strong><br>
+    Verantwortlicher: GDDC GmbH, Kiel · Datenschutzkontakt: <a href="mailto:datenschutz@gddc-sh.de">datenschutz@gddc-sh.de</a><br>
+    Diese E-Mail wird automatisch versendet. Bitte antworten Sie nicht auf diese Nachricht.<br>
+    Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. Pflichtbenachrichtigung — nicht deaktivierbar.<br>
+    <a href="#">Datenschutzerklärung</a> · <a href="#">Impressum</a> · <a href="#">Portal-Login</a>
+  </div>
+</div>
+
+</body>
+</html>

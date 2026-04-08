@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kurskatalog — Trainings BW</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <link rel="stylesheet" href="../shared/layout.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <style>
+    .course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+    .course-card { background: var(--bw-bg); border: 1px solid var(--bw-border); border-radius: var(--bw-card-radius); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow 150ms; }
+    .course-card:hover { box-shadow: var(--bw-shadow); }
+    .course-card-banner { height: 6px; }
+    .course-card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .course-category { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--bw-text-muted); margin-bottom: 8px; }
+    .course-title { font-size: 17px; font-weight: 560; margin-bottom: 8px; }
+    .course-desc { font-size: 13px; color: var(--bw-text-muted); line-height: 1.55; margin-bottom: 16px; flex: 1; }
+    .course-meta { display: flex; gap: 16px; font-size: 12px; color: var(--bw-text-muted); margin-bottom: 20px; }
+    .course-meta-item { display: flex; align-items: center; gap: 4px; }
+    .course-meta-item svg { width: 14px; height: 14px; }
+    .course-card-footer { padding: 16px 24px; border-top: 1px solid var(--bw-border); display: flex; justify-content: space-between; align-items: center; }
+    .course-progress-label { font-size: 12px; color: var(--bw-text-muted); }
+    .course-progress-bar-sm { height: 4px; background: var(--bw-surface-2); border-radius: 2px; width: 80px; margin-top: 4px; }
+    .course-progress-fill-sm { height: 100%; border-radius: 2px; background: var(--bw-accent); }
+  </style>
+</head>
+<body data-portal="lms" data-page="kurskatalog" data-role="Teilnehmer" data-initials="MM">
+<script src="../shared/shell.js"></script>
+<main class="bw-content">
+      <nav class="bw-breadcrumb"><a href="teilnehmer-dashboard.html">Dashboard</a><span class="bw-breadcrumb-sep">/</span><span>Kurskatalog</span></nav>
+      <div class="bw-page-header">
+        <div class="bw-page-header-row">
+          <div>
+            <h1>Kurskatalog</h1>
+            <p>Verfügbare Ausbildungsmodule für Kleindrohnen-Basisausbildung (STS, A2, C0–C4)</p>
+          </div>
+          <div class="bw-search-wrap" style="width:260px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" class="bw-input" placeholder="Kurs suchen…">
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div style="display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap;">
+        <button class="bw-btn bw-btn-primary bw-btn-sm">Alle Kurse</button>
+        <button class="bw-btn bw-btn-ghost bw-btn-sm">STS-01/02</button>
+        <button class="bw-btn bw-btn-ghost bw-btn-sm">A2-Kompakt</button>
+        <button class="bw-btn bw-btn-ghost bw-btn-sm">C0–C4</button>
+        <button class="bw-btn bw-btn-ghost bw-btn-sm">Eingeschrieben</button>
+      </div>
+
+      <!-- Course Grid -->
+      <div class="course-grid">
+        <!-- STS-01 -->
+        <div class="course-card">
+          <div class="course-card-banner" style="background:var(--bw-accent);"></div>
+          <div class="course-card-body">
+            <div class="course-category">STS-01 · Theorie</div>
+            <div class="course-title">Kleindrohnen Theorie — Grundlagen</div>
+            <div class="course-desc">Luftrecht, Luftraumstruktur, UAS-Kategorien, Risikobewertung, Betriebsgrenzen. Vollständige STS-01-Theorie für die Basisausbildung.</div>
+            <div class="course-meta">
+              <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> 8 Std.</span>
+              <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg> 6 Module</span>
+              <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg> 1 Test</span>
+            </div>
+            <span class="bw-badge bw-badge-success" style="width:fit-content;">Eingeschrieben</span>
+          </div>
+          <div class="course-card-footer">
+            <div>
+              <div class="course-progress-label">Fortschritt: 60 %</div>
+              <div class="course-progress-bar-sm"><div class="course-progress-fill-sm" style="width:60%;"></div></div>
+            </div>
+            <a href="kurs-ansicht.html" class="bw-btn bw-btn-primary bw-btn-sm" style="text-decoration:none;">Weiterlernen</a>
+          </div>
+        </div>
+
+        <!-- STS-02 -->
+        <div class="course-card">
+          <div class="course-card-banner" style="background:var(--bw-accent);"></div>
+          <div class="course-card-body">
+            <div class="course-category">STS-02 · Praxis</div>
+            <div class="course-title">Kleindrohnen Praxis — Bodentraining</div>
+            <div class="course-desc">Praktische Übungen am Boden, Checklisten, Notfallverfahren, sicherer Sichtflug. Aufbaukurs nach STS-01 Theorie.</div>
+            <div class="course-meta">
+              <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> 12 Std.</span>
+              <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg> 8 Module</span>
+              <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg> 2 Tests</span>
+            </div>
+            <span class="bw-badge bw-badge-neutral" style="width:fit-content;">Voraussetzung: STS-01</span>
+          </div>
+          <div class="course-card-footer">
+            <div>
+              <div class="course-progress-label">Nicht begonnen</div>
+              <div class="course-progress-bar-sm"><div class="course-progress-fill-sm" style="width:0%;"></div></div>
+            </div>
+            <button class="bw-btn bw-btn-outline bw-btn-sm">Einschreiben</button>
+          </div>
+        </div>
+
+        <!-- A2 -->
+        <div class="course-card">
+          <div class="course-card-banner" style="background:var(--status-geprueft);"></div>
+          <div class="course-card-body">
+            <div class="course-category">A2 · Kompaktkurs</div>
+            <div class="course-title">A2-Kompakt — Vorbereitung LBA</div>
+            <div class="course-desc">Kompakte Vorbereitung auf die A2-Kompetenznachweispflicht. Rechtliche Grundlagen, Sicherheitsabstände, Zonen. Kurs ersetzt nicht die LBA-Prüfung.</div>
+            <div class="course-meta">
+              <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> 4 Std.</span>
+              <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg> 4 Module</span>
+              <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> LBA-Hinweis</span>
+            </div>
+            <span class="bw-badge bw-badge-neutral" style="width:fit-content;">Verfügbar</span>
+          </div>
+          <div class="course-card-footer">
+            <div>
+              <div class="course-progress-label">Nicht begonnen</div>
+              <div class="course-progress-bar-sm"><div class="course-progress-fill-sm" style="width:0%;"></div></div>
+            </div>
+            <button class="bw-btn bw-btn-outline bw-btn-sm">Einschreiben</button>
+          </div>
+        </div>
+
+        <!-- C0 -->
+        <div class="course-card">
+          <div class="course-card-banner" style="background:var(--bw-success);"></div>
+          <div class="course-card-body">
+            <div class="course-category">C0 · Kategorien</div>
+            <div class="course-title">C0 — Open Category Grundlagen</div>
+            <div class="course-desc">Grundlegende Anforderungen für den Betrieb von UAS in der offenen Kategorie (C0). Registrierung, Versicherungspflicht, Betriebsgrenzen.</div>
+            <div class="course-meta">
+              <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> 2 Std.</span>
+              <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg> 3 Module</span>
+            </div>
+            <span class="bw-badge bw-badge-neutral" style="width:fit-content;">Verfügbar</span>
+          </div>
+          <div class="course-card-footer">
+            <div>
+              <div class="course-progress-label">Nicht begonnen</div>
+              <div class="course-progress-bar-sm"><div class="course-progress-fill-sm" style="width:0%;"></div></div>
+            </div>
+            <button class="bw-btn bw-btn-outline bw-btn-sm">Einschreiben</button>
+          </div>
+        </div>
+
+        <!-- C1-C4 -->
+        <div class="course-card">
+          <div class="course-card-banner" style="background:var(--bw-warning);"></div>
+          <div class="course-card-body">
+            <div class="course-category">C1–C4 · Spezifische Kategorie</div>
+            <div class="course-title">C1–C4 — Spezifische Betriebsgenehmigung</div>
+            <div class="course-desc">Anforderungen für den Betrieb in der spezifischen Kategorie. SORA-Methodik, Risikobewertung, Betriebsgenehmigung durch LBA.</div>
+            <div class="course-meta">
+              <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> 6 Std.</span>
+              <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg> 5 Module</span>
+              <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg> Fortgeschritten</span>
+            </div>
+            <span class="bw-badge bw-badge-warning" style="width:fit-content;">Voraussetzung: A2</span>
+          </div>
+          <div class="course-card-footer">
+            <div>
+              <div class="course-progress-label">Nicht begonnen</div>
+              <div class="course-progress-bar-sm"><div class="course-progress-fill-sm" style="width:0%;"></div></div>
+            </div>
+            <button class="bw-btn bw-btn-ghost bw-btn-sm" disabled style="opacity:.5;">Gesperrt</button>
+          </div>
+        </div>
+
+        <!-- STS Prüfungstrainer -->
+        <div class="course-card" style="border-color:var(--bw-accent);background:var(--bw-accent-soft);">
+          <div class="course-card-banner" style="background:var(--bw-accent);"></div>
+          <div class="course-card-body">
+            <div class="course-category" style="color:var(--bw-accent);">STS-01/02 · Prüfungsvorbereitung</div>
+            <div class="course-title">STS-Prüfungstrainer V2</div>
+            <div class="course-desc">Interaktiver Fragenkatalog mit über 200 Fragen aus der STS-Prüfungsdatenbank. Unmittelbares Feedback, Statistik, adaptives Lernen.</div>
+            <div class="course-meta">
+              <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg> Selbststudium</span>
+              <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg> 200+ Fragen</span>
+            </div>
+            <span class="bw-badge bw-badge-success" style="width:fit-content;">Immer verfügbar</span>
+          </div>
+          <div class="course-card-footer" style="background:transparent;">
+            <div>
+              <div class="course-progress-label">Letzte Session: 85 % richtig</div>
+              <div class="course-progress-bar-sm"><div class="course-progress-fill-sm" style="width:85%;"></div></div>
+            </div>
+            <a href="pruefungstrainer.html" class="bw-btn bw-btn-primary bw-btn-sm" style="text-decoration:none;">Starten</a>
+          </div>
+        </div>
+      </div>
+    </main>
+<script src="../shared/shell-end.js"></script>
+<script src="../shared/nav.js"></script>
+</body>
+</html>

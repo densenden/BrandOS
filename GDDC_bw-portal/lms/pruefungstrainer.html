@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STS-Prüfungstrainer — Trainings BW</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <link rel="stylesheet" href="../shared/layout.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <style>
+    .trainer-wrap { border: 1px solid var(--bw-border); border-radius: var(--bw-card-radius); overflow: hidden; background: var(--bw-bg); }
+    .trainer-header { padding: 16px 24px; border-bottom: 1px solid var(--bw-border); display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .trainer-stats { display: flex; gap: 24px; margin-left: auto; }
+    .trainer-stat { text-align: center; }
+    .trainer-stat-val { font-size: 22px; font-weight: 560; color: var(--bw-accent); font-family: var(--gddc-font-mono); }
+    .trainer-stat-label { font-size: 11px; color: var(--bw-text-muted); text-transform: uppercase; letter-spacing: .05em; }
+    .trainer-frame { width: 100%; height: 680px; border: none; display: block; background: var(--bw-surface); }
+    .trainer-frame-placeholder { width: 100%; height: 680px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--bw-surface); }
+  </style>
+</head>
+<body data-portal="lms" data-page="pruefungstrainer" data-role="Teilnehmer" data-initials="MM">
+<script src="../shared/shell.js"></script>
+<main class="bw-content">
+  <nav class="bw-breadcrumb"><a href="teilnehmer-dashboard.html">Dashboard</a><span class="bw-breadcrumb-sep">/</span><span>STS-Prüfungstrainer</span></nav>
+
+  <!-- LBA-Hinweis (Pflicht auf allen Test-Views, §11 CLAUDE.md) -->
+  <div class="bw-alert bw-alert-lba" style="margin-bottom:20px;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+    <div>
+      <strong>Hinweis zur A2-Prüfung:</strong> Diese Lernumgebung bereitet auf die A2-Prüfung vor. Die eigentliche behördliche A2-Prüfung erfolgt ausschließlich über das Tool des Luftfahrt-Bundesamtes (LBA). Trainings BW ersetzt die LBA-Prüfung nicht. <a href="a2-pruefung-lba-hinweis.html" style="color:inherit;text-decoration:underline;">Mehr Informationen</a>
+    </div>
+  </div>
+
+  <div class="bw-page-header" style="margin-bottom:20px;">
+    <div class="bw-page-header-row">
+      <div>
+        <h1>STS-Prüfungstrainer V2</h1>
+        <p>Originaltrainer des GDDC-Ausbildungsprogramms · 120 Fragen · STS-01 &amp; STS-02</p>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="bw-btn bw-btn-ghost bw-btn-sm" onclick="document.getElementById('trainer-iframe').src=document.getElementById('trainer-iframe').src">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Neu starten
+        </button>
+        <a href="abschlusstest.html" class="bw-btn bw-btn-primary bw-btn-sm">Zum Abschlusstest</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="trainer-wrap">
+    <div class="trainer-header">
+      <div>
+        <div style="font-size:14px;font-weight:520;">Trainings-Session</div>
+        <div style="font-size:12px;color:var(--bw-text-muted);">Unbegrenzter Modus · Sofortiges Feedback</div>
+      </div>
+      <div class="trainer-stats">
+        <div class="trainer-stat"><div class="trainer-stat-val" id="stat-richtig">0</div><div class="trainer-stat-label">Richtig</div></div>
+        <div class="trainer-stat"><div class="trainer-stat-val" id="stat-falsch">0</div><div class="trainer-stat-label">Falsch</div></div>
+        <div class="trainer-stat"><div class="trainer-stat-val" id="stat-pct">—</div><div class="trainer-stat-label">Quote</div></div>
+      </div>
+    </div>
+
+    <!-- Vendor-Trainer iframe -->
+    <div id="trainer-content">
+      <div class="trainer-frame-placeholder">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--bw-accent)" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+        <div style="font-size:16px;font-weight:520;">STS-Prüfungstrainer V2</div>
+        <div style="font-size:13px;color:var(--bw-text-muted);text-align:center;max-width:360px;">Der Prüfungstrainer wird als lokale HTML-Datei eingebunden. In der Demo-Version wird hier der Inhalt von <code>../vendor/STS-Pruefungstrainer-V2.html</code> angezeigt.</div>
+        <a href="../vendor/STS-Pruefungstrainer-V2.html" class="bw-btn bw-btn-primary" target="_blank">Prüfungstrainer direkt öffnen</a>
+        <div style="font-size:12px;color:var(--bw-text-muted);">Öffnet in einem neuen Tab mit angepasstem Theme</div>
+      </div>
+    </div>
+    <!-- In Produktion: <iframe id="trainer-iframe" src="../vendor/STS-Pruefungstrainer-V2.html" class="trainer-frame" title="STS-Prüfungstrainer V2"></iframe> -->
+  </div>
+
+  <div style="margin-top:20px;padding:16px 20px;background:var(--bw-surface);border-radius:12px;font-size:13px;color:var(--bw-text-muted);">
+    <strong>Über diesen Trainer:</strong> Der STS-Prüfungstrainer V2 ist ein eigens entwickeltes GDDC-Asset (seit 2023 in Betrieb), das auf den offiziellen Fragenkatalogen der EASA und des LBA aufbaut. Er läuft vollständig lokal (keine Cloud-Abhängigkeit) und ist damit auch in luftfahrttechnisch beschränkten Netzwerkumgebungen nutzbar.
+  </div>
+
+</main>
+<script src="../shared/shell-end.js"></script>
+<script src="../shared/nav.js"></script>
+</body>
+</html>

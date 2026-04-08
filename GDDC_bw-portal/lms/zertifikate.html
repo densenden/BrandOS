@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meine Zertifikate — Trainings BW</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <link rel="stylesheet" href="../shared/layout.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <style>
+    .cert-card { background: var(--bw-bg); border: 1px solid var(--bw-border); border-radius: var(--bw-card-radius); overflow: hidden; margin-bottom: 20px; }
+    .cert-banner { height: 8px; background: linear-gradient(90deg, var(--bw-accent) 0%, #3a70df 100%); }
+    .cert-banner.success { background: linear-gradient(90deg, var(--bw-success) 0%, #2daa5a 100%); }
+    .cert-banner.muted { background: var(--bw-surface-2); }
+    .cert-body { padding: 24px; display: flex; gap: 20px; align-items: center; }
+    .cert-icon { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .cert-info { flex: 1; }
+    .cert-title { font-size: 16px; font-weight: 560; margin-bottom: 4px; }
+    .cert-meta { font-size: 13px; color: var(--bw-text-muted); margin-bottom: 8px; }
+    .cert-footer { padding: 14px 24px; background: var(--bw-surface); border-top: 1px solid var(--bw-border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    /* Cert Preview */
+    .cert-preview-wrap { background: linear-gradient(135deg, #E7EEFB 0%, #F7F8FA 100%); border: 2px solid var(--bw-accent); border-radius: 16px; padding: 36px 40px; max-width: 640px; margin: 0 auto; text-align: center; position: relative; }
+    .cert-seal { width: 64px; height: 64px; border-radius: 50%; background: var(--bw-accent); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+    .cert-issuer { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--bw-accent); margin-bottom: 8px; }
+    .cert-recipient-label { font-size: 13px; color: var(--bw-text-muted); margin-bottom: 4px; }
+    .cert-recipient { font-size: 26px; font-weight: 560; margin-bottom: 8px; }
+    .cert-course-label { font-size: 13px; color: var(--bw-text-muted); margin-bottom: 4px; }
+    .cert-course { font-size: 18px; font-weight: 540; color: var(--bw-accent); margin-bottom: 16px; }
+    .cert-divider { width: 80px; height: 2px; background: var(--bw-accent); margin: 0 auto 16px; opacity: .4; }
+    .cert-detail-row { display: flex; justify-content: center; gap: 32px; font-size: 12px; color: var(--bw-text-muted); font-family: var(--gddc-font-mono); }
+    .cert-signature { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--bw-border); font-size: 12px; color: var(--bw-text-muted); }
+  </style>
+</head>
+<body data-portal="lms" data-page="zertifikate" data-role="Teilnehmer" data-initials="MM">
+<script src="../shared/shell.js"></script>
+<main class="bw-content">
+  <nav class="bw-breadcrumb"><a href="teilnehmer-dashboard.html">Dashboard</a><span class="bw-breadcrumb-sep">/</span><span>Meine Zertifikate</span></nav>
+  <div class="bw-page-header">
+    <h1>Meine Zertifikate</h1>
+    <p>1 ausgestellt · 3 Kurse offen</p>
+  </div>
+
+  <!-- Ausgestelltes Zertifikat -->
+  <div class="cert-card">
+    <div class="cert-banner success"></div>
+    <div class="cert-body">
+      <div class="cert-icon" style="background:#E6F7ED;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--bw-success)" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+      </div>
+      <div class="cert-info">
+        <div class="cert-title">STS-01 Theorie — Abschluss</div>
+        <div class="cert-meta">Ausgestellt am 08.04.2026 · Kurs vollständig abgeschlossen · Testergebnis: 87 %</div>
+        <div style="display:flex;gap:8px;">
+          <span class="bw-badge bw-badge-success">Ausgestellt</span>
+          <span class="bw-badge bw-badge-neutral" style="font-family:var(--gddc-font-mono);font-size:11px;">ID: CERT-2026-0041</span>
+        </div>
+      </div>
+    </div>
+    <div class="cert-footer">
+      <div style="font-size:12px;color:var(--bw-text-muted);">SHA-256: a3f8…e91c · GDDC GmbH, Kiel · Verifikation: trainings-bw.gddc-sh.de</div>
+      <div style="display:flex;gap:8px;">
+        <button class="bw-btn bw-btn-outline bw-btn-sm" onclick="document.getElementById('cert-modal').classList.remove('hidden')">Vorschau</button>
+        <button class="bw-btn bw-btn-primary bw-btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="14" height="14"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          PDF Download
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offene Kurse -->
+  <h2 style="font-size:15px;font-weight:560;margin-bottom:16px;">Noch nicht abgeschlossen</h2>
+
+  <div class="cert-card">
+    <div class="cert-banner"></div>
+    <div class="cert-body">
+      <div class="cert-icon" style="background:var(--bw-surface-2);">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--bw-text-muted)" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <div class="cert-info">
+        <div class="cert-title">STS-01 Praxis</div>
+        <div class="cert-meta">Fortschritt: 50 % · Zwischentest bestanden</div>
+        <div class="bw-kpi-progress" style="height:6px;background:var(--bw-surface-2);border-radius:3px;overflow:hidden;margin-top:8px;">
+          <div style="width:50%;height:100%;background:var(--bw-accent);border-radius:3px;"></div>
+        </div>
+      </div>
+      <a href="kurs-ansicht.html" class="bw-btn bw-btn-outline bw-btn-sm">Fortsetzen</a>
+    </div>
+  </div>
+
+  <div class="cert-card">
+    <div class="cert-banner muted"></div>
+    <div class="cert-body">
+      <div class="cert-icon" style="background:var(--bw-surface-2);">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--bw-text-muted)" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <div class="cert-info">
+        <div class="cert-title">A2 Kompakt</div>
+        <div class="cert-meta">Fortschritt: 17 % · Noch kein Test absolviert</div>
+        <div style="height:6px;background:var(--bw-surface-2);border-radius:3px;overflow:hidden;margin-top:8px;">
+          <div style="width:17%;height:100%;background:var(--bw-accent);border-radius:3px;"></div>
+        </div>
+      </div>
+      <a href="kurskatalog.html" class="bw-btn bw-btn-outline bw-btn-sm">Zum Kurs</a>
+    </div>
+  </div>
+
+  <!-- Hinweis A2 LBA -->
+  <div class="bw-alert bw-alert-lba" style="margin-top:8px;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+    <div>Diese Plattform stellt Trainings-Zertifikate aus. Diese ersetzen <strong>nicht</strong> das offizielle A2-Fernpiloten-Zeugnis des Luftfahrt-Bundesamtes (LBA). <a href="a2-pruefung-lba-hinweis.html" style="color:inherit;text-decoration:underline;">Mehr zur A2-Prüfung beim LBA</a></div>
+  </div>
+
+</main>
+<script src="../shared/shell-end.js"></script>
+
+<!-- Cert Preview Modal -->
+<div class="bw-modal-overlay hidden" id="cert-modal">
+  <div class="bw-modal" style="max-width:700px;">
+    <div class="bw-modal-header">
+      <div class="bw-modal-title">Zertifikat-Vorschau</div>
+      <button class="bw-icon-btn" onclick="document.getElementById('cert-modal').classList.add('hidden')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+    </div>
+    <div class="bw-modal-body" style="padding:24px;">
+      <div class="cert-preview-wrap">
+        <div class="cert-seal">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+        </div>
+        <div class="cert-issuer">Trainings BW · GDDC GmbH</div>
+        <div class="cert-issuer" style="font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;margin-bottom:20px;">bescheinigt hiermit, dass</div>
+        <div class="cert-recipient-label">Name der teilnehmenden Person</div>
+        <div class="cert-recipient">Klaus Müller</div>
+        <div class="cert-course-label">den folgenden Kurs erfolgreich abgeschlossen hat:</div>
+        <div class="cert-course">STS-01 Theorie — Basisausbildung Kleindrohnen</div>
+        <div class="cert-divider"></div>
+        <div class="cert-detail-row">
+          <span>Datum: 08.04.2026</span>
+          <span>Ergebnis: 87 %</span>
+          <span>ID: CERT-2026-0041</span>
+        </div>
+        <div class="cert-signature">GDDC GmbH · Kiel · datenschutz@gddc-sh.de · Dieses Zertifikat ist kein behördliches Dokument gemäß LuftVO.</div>
+      </div>
+    </div>
+    <div class="bw-modal-footer">
+      <button class="bw-btn bw-btn-ghost" onclick="document.getElementById('cert-modal').classList.add('hidden')">Schließen</button>
+      <button class="bw-btn bw-btn-primary">PDF herunterladen</button>
+    </div>
+  </div>
+</div>
+
+<script src="../shared/nav.js"></script>
+</body>
+</html>

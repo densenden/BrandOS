@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de" class="light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mein Fortschritt — Trainings BW</title>
+  <link rel="stylesheet" href="../shared/gddc-tokens.css">
+  <link rel="stylesheet" href="../shared/bw-theme.css">
+  <link rel="stylesheet" href="../shared/layout.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <style>
+    .progress-ring { width: 80px; height: 80px; flex-shrink: 0; }
+    .progress-ring circle { fill: none; stroke-width: 6; stroke-linecap: round; }
+    .progress-ring .bg { stroke: var(--bw-surface-2); }
+    .progress-ring .fg { stroke: var(--bw-accent); stroke-dasharray: 226; stroke-dashoffset: 226; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 600ms ease; }
+    .progress-ring .fg.success { stroke: var(--bw-success); }
+    .kurs-row { display: flex; align-items: center; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--bw-border); }
+    .kurs-row:last-child { border-bottom: none; }
+    .kurs-info { flex: 1; }
+    .kurs-name { font-size: 15px; font-weight: 520; margin-bottom: 4px; }
+    .kurs-meta-row { font-size: 12px; color: var(--bw-text-muted); margin-bottom: 8px; }
+    .inline-bar { height: 6px; background: var(--bw-surface-2); border-radius: 3px; overflow: hidden; }
+    .inline-bar-fill { height: 100%; border-radius: 3px; background: var(--bw-accent); transition: width 500ms; }
+    .inline-bar-fill.done { background: var(--bw-success); }
+    .activity-item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--bw-border); }
+    .activity-item:last-child { border-bottom: none; }
+    .activity-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bw-accent); flex-shrink: 0; margin-top: 5px; }
+    .activity-dot.success { background: var(--bw-success); }
+    .activity-dot.warning { background: var(--bw-warning); }
+  </style>
+</head>
+<body data-portal="lms" data-page="mein-fortschritt" data-role="Teilnehmer" data-initials="MM">
+<script src="../shared/shell.js"></script>
+<main class="bw-content">
+  <nav class="bw-breadcrumb"><a href="teilnehmer-dashboard.html">Dashboard</a><span class="bw-breadcrumb-sep">/</span><span>Mein Fortschritt</span></nav>
+  <div class="bw-page-header">
+    <h1>Mein Lernfortschritt</h1>
+    <p>Klaus Müller · Angemeldet seit 12.03.2026 · 3 aktive Kurse</p>
+  </div>
+
+  <!-- Übersichts-KPIs -->
+  <div class="bw-kpi-grid" style="margin-bottom:32px;">
+    <div class="bw-kpi-card">
+      <div class="bw-kpi-label">Abgeschlossene Module</div>
+      <div class="bw-kpi-value">7</div>
+      <div class="bw-kpi-sub">von 22 gesamt</div>
+    </div>
+    <div class="bw-kpi-card">
+      <div class="bw-kpi-label">Ø Testergebnis</div>
+      <div class="bw-kpi-value" style="color:var(--bw-success);">82 %</div>
+      <div class="bw-kpi-sub">Letzten 30 Tage</div>
+    </div>
+    <div class="bw-kpi-card">
+      <div class="bw-kpi-label">Lernzeit (gesamt)</div>
+      <div class="bw-kpi-value">4,5 h</div>
+      <div class="bw-kpi-sub">Alle Kurse</div>
+    </div>
+    <div class="bw-kpi-card">
+      <div class="bw-kpi-label">Zertifikate erworben</div>
+      <div class="bw-kpi-value" style="color:var(--bw-accent);">1</div>
+      <div class="bw-kpi-sub">STS-01 Theorie</div>
+    </div>
+  </div>
+
+  <div class="bw-grid-2" style="align-items:start;">
+    <!-- Kursfortschritt -->
+    <section class="bw-section">
+      <h2 style="font-size:15px;font-weight:560;margin-bottom:16px;">Kursfortschritt</h2>
+      <div class="bw-card">
+        <div class="kurs-row">
+          <svg class="progress-ring" viewBox="0 0 80 80">
+            <circle class="bg" cx="40" cy="40" r="34"/>
+            <circle class="fg done" cx="40" cy="40" r="34" style="stroke-dashoffset:0;"/>
+          </svg>
+          <div class="kurs-info">
+            <div class="kurs-name">STS-01 Theorie</div>
+            <div class="kurs-meta-row">9 von 9 Modulen · Abschlusstest bestanden</div>
+            <div class="inline-bar"><div class="inline-bar-fill done" style="width:100%;"></div></div>
+          </div>
+          <span class="bw-badge bw-badge-success">100 %</span>
+        </div>
+        <div class="kurs-row">
+          <svg class="progress-ring" viewBox="0 0 80 80">
+            <circle class="bg" cx="40" cy="40" r="34"/>
+            <circle class="fg" cx="40" cy="40" r="34" style="stroke-dashoffset:113;"/>
+          </svg>
+          <div class="kurs-info">
+            <div class="kurs-name">STS-01 Praxis</div>
+            <div class="kurs-meta-row">4 von 8 Modulen · Zwischentest: 76 %</div>
+            <div class="inline-bar"><div class="inline-bar-fill" style="width:50%;"></div></div>
+          </div>
+          <span class="bw-badge bw-badge-info">50 %</span>
+        </div>
+        <div class="kurs-row">
+          <svg class="progress-ring" viewBox="0 0 80 80">
+            <circle class="bg" cx="40" cy="40" r="34"/>
+            <circle class="fg" cx="40" cy="40" r="34" style="stroke-dashoffset:193;"/>
+          </svg>
+          <div class="kurs-info">
+            <div class="kurs-name">A2 Kompakt</div>
+            <div class="kurs-meta-row">1 von 6 Modulen · Noch kein Test</div>
+            <div class="inline-bar"><div class="inline-bar-fill" style="width:17%;"></div></div>
+          </div>
+          <span class="bw-badge bw-badge-neutral">17 %</span>
+        </div>
+        <div class="kurs-row" style="border-bottom:none;">
+          <svg class="progress-ring" viewBox="0 0 80 80">
+            <circle class="bg" cx="40" cy="40" r="34"/>
+            <circle class="fg" cx="40" cy="40" r="34" style="stroke-dashoffset:226;"/>
+          </svg>
+          <div class="kurs-info">
+            <div class="kurs-name">STS-02 Theorie</div>
+            <div class="kurs-meta-row">Noch nicht begonnen</div>
+            <div class="inline-bar"><div class="inline-bar-fill" style="width:0%;"></div></div>
+          </div>
+          <span class="bw-badge bw-badge-neutral">0 %</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aktivitäts-Log -->
+    <section class="bw-section">
+      <h2 style="font-size:15px;font-weight:560;margin-bottom:16px;">Aktivitäten</h2>
+      <div class="bw-card">
+        <div class="activity-item">
+          <div class="activity-dot success"></div>
+          <div>
+            <div style="font-size:14px;font-weight:520;">Abschlusstest STS-01 Theorie — Bestanden (87 %)</div>
+            <div style="font-size:12px;color:var(--bw-text-muted);">08.04.2026 · 14:32 Uhr</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot"></div>
+          <div>
+            <div style="font-size:14px;font-weight:520;">Lerneinheit: Human Factors — abgeschlossen</div>
+            <div style="font-size:12px;color:var(--bw-text-muted);">07.04.2026 · 10:12 Uhr</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot success"></div>
+          <div>
+            <div style="font-size:14px;font-weight:520;">Zwischentest Module 1–5 — Bestanden (80 %)</div>
+            <div style="font-size:12px;color:var(--bw-text-muted);">05.04.2026 · 16:44 Uhr</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot warning"></div>
+          <div>
+            <div style="font-size:14px;font-weight:520;">Interaktive Übung: Luftraum — 3 von 4 Hotspots korrekt</div>
+            <div style="font-size:12px;color:var(--bw-text-muted);">04.04.2026 · 11:05 Uhr</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot"></div>
+          <div>
+            <div style="font-size:14px;font-weight:520;">Kurs A2 Kompakt — eingeschrieben</div>
+            <div style="font-size:12px;color:var(--bw-text-muted);">03.04.2026 · 09:00 Uhr</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Testscore-Übersicht -->
+  <section class="bw-section">
+    <h2 style="font-size:15px;font-weight:560;margin-bottom:16px;">Test-Ergebnisse</h2>
+    <div class="bw-table-wrap">
+      <table class="bw-table">
+        <thead><tr><th>Test</th><th>Kurs</th><th>Datum</th><th>Ergebnis</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Abschlusstest</td><td>STS-01 Theorie</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">08.04.2026</td><td><strong>87 %</strong></td><td><span class="bw-badge bw-badge-success">Bestanden</span></td></tr>
+          <tr><td>Zwischentest (Modul 1–5)</td><td>STS-01 Theorie</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">05.04.2026</td><td>80 %</td><td><span class="bw-badge bw-badge-success">Bestanden</span></td></tr>
+          <tr><td>Prüfungstrainer (Session)</td><td>STS-01</td><td style="font-family:var(--gddc-font-mono);font-size:12px;">02.04.2026</td><td>72 %</td><td><span class="bw-badge bw-badge-warning">Nicht bewertet</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+<script src="../shared/shell-end.js"></script>
+<script src="../shared/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Ebene_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 716.8 218.7">
+  <!-- Generator: Adobe Illustrator 29.8.1, SVG Export Plug-In . SVG Version: 2.1.1 Build 2)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: none;
+        stroke: #000;
+        stroke-linecap: round;
+        stroke-miterlimit: 10;
+        stroke-width: 25px;
+      }
+    </style>
+  </defs>
+  <path class="st0" d="M223.5,174.6h62.5c34.5,0,62.5-29,62.5-63.5s-28-61.5-62.5-61.5h-62.5v61.5"/>
+  <path class="st0" d="M173.5,111.1v63.5h-62.5c-34.5,0-62.5-28-62.5-62.5s28-62.5,62.5-62.5h62.5"/>
+  <path class="st0" d="M561,49.6h62.5c34.5,0,62.5,28,62.5,62.5s-28,62.5-62.5,62.5h-62.5"/>
+  <path class="st0" d="M517.5,173.6h-62.5c-34.5,0-62.5-28-62.5-62.5s28-62.5,62.5-62.5h62.5v62.5"/>
+</svg>
