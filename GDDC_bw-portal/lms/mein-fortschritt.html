@@ -3,28 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mein Fortschritt — Trainings BW</title>
+  <title>Mein Fortschritt — GDDC Ausbildungsportal</title>
   <link rel="stylesheet" href="../shared/gddc-tokens.css">
   <link rel="stylesheet" href="../shared/bw-theme.css">
   <link rel="stylesheet" href="../shared/layout.css">
   <link rel="stylesheet" href="../shared/components.css">
   <style>
-    .progress-ring { width: 80px; height: 80px; flex-shrink: 0; }
-    .progress-ring circle { fill: none; stroke-width: 6; stroke-linecap: round; }
+    /* Override KPI cards: smaller numbers, white surface */
+    .bw-kpi-card { background: var(--bw-bg) !important; border: 1px solid var(--bw-border) !important; border-radius: var(--bw-card-radius); padding: 20px !important; }
+    .bw-kpi-value { font-size: 22px !important; font-weight: 580; line-height: 1.1; margin: 4px 0 2px; }
+    .bw-kpi-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--bw-text-muted); }
+    .bw-kpi-sub { font-size: 12px; color: var(--bw-text-muted); }
+    /* Cards white on gray backdrop */
+    .bw-card { background: var(--bw-bg) !important; }
+    .progress-ring { width: 60px; height: 60px; flex-shrink: 0; }
+    .progress-ring circle { fill: none; stroke-width: 5; stroke-linecap: round; }
     .progress-ring .bg { stroke: var(--bw-surface-2); }
-    .progress-ring .fg { stroke: var(--bw-accent); stroke-dasharray: 226; stroke-dashoffset: 226; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 600ms ease; }
+    .progress-ring .fg { stroke: var(--bw-accent); stroke-dasharray: 170; stroke-dashoffset: 170; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 600ms ease; }
     .progress-ring .fg.success { stroke: var(--bw-success); }
-    .kurs-row { display: flex; align-items: center; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--bw-border); }
+    .kurs-row { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--bw-border); }
     .kurs-row:last-child { border-bottom: none; }
-    .kurs-info { flex: 1; }
-    .kurs-name { font-size: 15px; font-weight: 520; margin-bottom: 4px; }
-    .kurs-meta-row { font-size: 12px; color: var(--bw-text-muted); margin-bottom: 8px; }
-    .inline-bar { height: 6px; background: var(--bw-surface-2); border-radius: 3px; overflow: hidden; }
+    .kurs-info { flex: 1; min-width: 0; }
+    .kurs-name { font-size: 14px; font-weight: 520; margin-bottom: 3px; }
+    .kurs-meta-row { font-size: 12px; color: var(--bw-text-muted); margin-bottom: 6px; font-family: var(--gddc-font-mono); }
+    .inline-bar { height: 5px; background: var(--bw-surface-2); border-radius: 3px; overflow: hidden; }
     .inline-bar-fill { height: 100%; border-radius: 3px; background: var(--bw-accent); transition: width 500ms; }
     .inline-bar-fill.done { background: var(--bw-success); }
-    .activity-item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--bw-border); }
+    .activity-item { display: flex; gap: 12px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--bw-border); }
     .activity-item:last-child { border-bottom: none; }
-    .activity-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bw-accent); flex-shrink: 0; margin-top: 5px; }
+    .activity-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--bw-accent); flex-shrink: 0; margin-top: 5px; }
     .activity-dot.success { background: var(--bw-success); }
     .activity-dot.warning { background: var(--bw-warning); }
   </style>
@@ -68,9 +75,9 @@
       <h2 style="font-size:15px;font-weight:560;margin-bottom:16px;">Kursfortschritt</h2>
       <div class="bw-card">
         <div class="kurs-row">
-          <svg class="progress-ring" viewBox="0 0 80 80">
-            <circle class="bg" cx="40" cy="40" r="34"/>
-            <circle class="fg done" cx="40" cy="40" r="34" style="stroke-dashoffset:0;"/>
+          <svg class="progress-ring" viewBox="0 0 60 60">
+            <circle class="bg" cx="30" cy="30" r="27"/>
+            <circle class="fg done" cx="30" cy="30" r="27" style="stroke-dashoffset:0;"/>
           </svg>
           <div class="kurs-info">
             <div class="kurs-name">STS-01 Theorie</div>
@@ -80,9 +87,9 @@
           <span class="bw-badge bw-badge-success">100 %</span>
         </div>
         <div class="kurs-row">
-          <svg class="progress-ring" viewBox="0 0 80 80">
-            <circle class="bg" cx="40" cy="40" r="34"/>
-            <circle class="fg" cx="40" cy="40" r="34" style="stroke-dashoffset:113;"/>
+          <svg class="progress-ring" viewBox="0 0 60 60">
+            <circle class="bg" cx="30" cy="30" r="27"/>
+            <circle class="fg" cx="30" cy="30" r="27" style="stroke-dashoffset:85;"/>
           </svg>
           <div class="kurs-info">
             <div class="kurs-name">STS-01 Praxis</div>
@@ -92,9 +99,9 @@
           <span class="bw-badge bw-badge-info">50 %</span>
         </div>
         <div class="kurs-row">
-          <svg class="progress-ring" viewBox="0 0 80 80">
-            <circle class="bg" cx="40" cy="40" r="34"/>
-            <circle class="fg" cx="40" cy="40" r="34" style="stroke-dashoffset:193;"/>
+          <svg class="progress-ring" viewBox="0 0 60 60">
+            <circle class="bg" cx="30" cy="30" r="27"/>
+            <circle class="fg" cx="30" cy="30" r="27" style="stroke-dashoffset:141;"/>
           </svg>
           <div class="kurs-info">
             <div class="kurs-name">A2 Kompakt</div>
@@ -104,9 +111,9 @@
           <span class="bw-badge bw-badge-neutral">17 %</span>
         </div>
         <div class="kurs-row" style="border-bottom:none;">
-          <svg class="progress-ring" viewBox="0 0 80 80">
-            <circle class="bg" cx="40" cy="40" r="34"/>
-            <circle class="fg" cx="40" cy="40" r="34" style="stroke-dashoffset:226;"/>
+          <svg class="progress-ring" viewBox="0 0 60 60">
+            <circle class="bg" cx="30" cy="30" r="27"/>
+            <circle class="fg" cx="30" cy="30" r="27" style="stroke-dashoffset:170;"/>
           </svg>
           <div class="kurs-info">
             <div class="kurs-name">STS-02 Theorie</div>

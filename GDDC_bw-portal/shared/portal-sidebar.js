@@ -40,7 +40,7 @@
   <a href="dashboard.html" class="bw-topbar-brand">
     <img src="../shared/logos/Schengen_C.svg" alt="GDDC Logo" class="bw-topbar-logo">
     <div class="bw-topbar-divider"></div>
-    <div><div class="bw-topbar-title">Trainings BW</div><div class="bw-topbar-subtitle">Informationsportal</div></div>
+    <div><div class="bw-topbar-title">GDDC</div><div class="bw-topbar-subtitle">Informationsportal</div></div>
   </a>
   <div class="bw-topbar-spacer"></div>
   <div class="bw-topbar-actions">

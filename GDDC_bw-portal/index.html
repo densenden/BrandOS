@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trainings BW — Demo-Hub | GDDC</title>
+  <title>GDDC Ausbildungsportal — Demo-Hub</title>
   <link rel="stylesheet" href="shared/gddc-tokens.css">
   <link rel="stylesheet" href="shared/bw-theme.css">
   <style>
@@ -30,8 +30,9 @@
     }
 
     .hub-logo {
-      height: 28px;
+      height: 20px;
       width: auto;
+      filter: brightness(0) saturate(100%) invert(22%) sepia(73%) saturate(900%) hue-rotate(198deg) brightness(90%) contrast(105%);
     }
 
     .hub-header-divider {
@@ -40,12 +41,14 @@
       background: var(--bw-border);
     }
 
+    .hub-header-brand { display: flex; flex-direction: column; line-height: 1.2; }
     .hub-header-title {
-      font-size: 14px;
-      font-weight: 550;
-      color: var(--bw-text);
-      letter-spacing: -0.01em;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--bw-text-muted);
+      letter-spacing: .04em;
     }
+    .hub-header-sub { font-size: 10px; font-weight: 600; color: var(--bw-accent); text-transform: uppercase; letter-spacing: .08em; }
 
     .hub-header-tag {
       background: var(--bw-accent-soft);
@@ -370,15 +373,19 @@
 <header class="hub-header">
   <img src="shared/logos/Schengen_C.svg" alt="GDDC Logo" class="hub-logo">
   <div class="hub-header-divider"></div>
-  <span class="hub-header-title">Trainings BW</span>
+  <div class="hub-header-brand">
+    <span class="hub-header-title">German Dynamic Drone Center</span>
+    <span class="hub-header-sub">Ausbildungsportal</span>
+  </div>
   <span class="hub-header-tag">Demo</span>
 </header>
 
 <!-- Hero -->
 <section class="hub-hero">
   <div class="hub-overline">Ausschreibung 6003003515 · BAIUDBw</div>
-  <h1>Trainings<span>BW</span><br>Portal-Demo</h1>
-  <p>Klickbare Demonstration des digitalen Ausbildungsinfrastruktur-Konzepts der German Dynamic Drone Center GmbH für die Bundeswehr-Ausschreibung "Basisausbildung an marktverfügbaren Kleindrohnen".</p>
+  <p style="font-size:13px;font-weight:500;color:var(--bw-text-muted);margin-bottom:6px;letter-spacing:.02em;">German Dynamic Drone Center</p>
+  <h1><span>Ausbildungs-</span><br>portal</h1>
+  <p>Klickbare Demonstration des digitalen Ausbildungsinfrastruktur-Konzepts für die Bundeswehr-Ausschreibung "Basisausbildung an marktverfügbaren Kleindrohnen".</p>
   <div class="hub-meta-tags">
     <span class="hub-meta-tag">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -386,7 +393,7 @@
     </span>
     <span class="hub-meta-tag">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-      A 1.1.1.9 — LMS / E-Learning
+      A 1.1.1.9 — E-Learning-Plattform
     </span>
     <span class="hub-meta-tag">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
@@ -427,14 +434,14 @@
     </span>
   </a>
 
-  <!-- LMS -->
+  <!-- Lernportal -->
   <a href="lms/login.html" class="hub-card">
     <div class="hub-card-icon">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
     </div>
     <div class="hub-card-tag">A 1.1.1.9 — Pflichtnachweis</div>
-    <h2>LMS / E-Learning</h2>
-    <p>Lernmanagementsystem für STS-01, STS-02, A2 und C0–C4 mit interaktiven Übungen, Prüfungstrainer V2 und zertifiziertem Lernfortschritt.</p>
+    <h2>Lernportal</h2>
+    <p>E-Learning-Plattform für STS-01, STS-02, A2 und C0–C4 mit interaktiven Übungen, Prüfungstrainer V2 und zertifiziertem Lernfortschritt.</p>
     <ul class="hub-card-features">
       <li>Kurskatalog: STS-01, STS-02, A2, C0–C4</li>
       <li>Interaktive Übungen (Hotspot, Drag&Drop)</li>
@@ -443,7 +450,7 @@
       <li>Klare Abgrenzung zur LBA-A2-Prüfung</li>
     </ul>
     <span class="hub-card-cta">
-      Zum LMS-Demo
+      Zum Lernportal-Demo
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
     </span>
   </a>

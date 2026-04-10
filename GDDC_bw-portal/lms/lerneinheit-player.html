@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lerneinheit: Luftraumstruktur — Trainings BW</title>
+  <title>Lerneinheit: Luftraumstruktur — GDDC Ausbildungsportal</title>
   <link rel="stylesheet" href="../shared/gddc-tokens.css">
   <link rel="stylesheet" href="../shared/bw-theme.css">
   <link rel="stylesheet" href="../shared/layout.css">
   <link rel="stylesheet" href="../shared/components.css">
   <style>
-    .player-layout { display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: start; }
-    .player-toc { background: var(--bw-surface); border: 1px solid var(--bw-border); border-radius: var(--bw-card-radius); position: sticky; top: 88px; overflow: hidden; }
-    .player-toc-header { padding: 14px 18px; border-bottom: 1px solid var(--bw-border); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--bw-text-muted); }
-    .player-toc-item { display: flex; align-items: center; gap: 10px; padding: 9px 18px; font-size: 13px; color: var(--bw-text); text-decoration: none; transition: background 150ms; }
-    .player-toc-item:hover { background: var(--bw-surface-2); }
+    .bw-content { max-width: none !important; padding: 24px 32px; }
+    .player-layout { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: start; }
+    .player-toc { background: var(--bw-bg); border: 1px solid var(--bw-border); border-radius: var(--bw-card-radius); position: sticky; top: 88px; overflow: hidden; box-shadow: var(--bw-shadow); }
+    .player-toc-header { padding: 12px 16px; border-bottom: 1px solid var(--bw-border); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--bw-text-muted); display: flex; align-items: center; gap: 8px; }
+    .player-toc-logo { height: 16px; filter: brightness(0) saturate(100%) invert(22%) sepia(73%) saturate(900%) hue-rotate(198deg) brightness(90%) contrast(105%); }
+    .player-toc-item { display: flex; align-items: center; gap: 10px; padding: 8px 16px; font-size: 13px; color: var(--bw-text); text-decoration: none; transition: background 150ms; }
+    .player-toc-item:hover { background: var(--bw-surface); }
     .player-toc-item.active { background: var(--bw-accent-soft); color: var(--bw-accent); font-weight: 520; border-left: 3px solid var(--bw-accent); }
     .player-toc-item.done { color: var(--bw-text-muted); }
     .le-dot { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--bw-border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
@@ -22,21 +24,28 @@
     .le-dot.current { border-color: var(--bw-accent); }
     .le-dot.current::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--bw-accent); }
 
-    .player-card { background: var(--bw-bg); border: 1px solid var(--bw-border); border-radius: var(--bw-card-radius); overflow: hidden; }
-    .player-banner { background: linear-gradient(135deg, var(--bw-accent) 0%, #1a3f9f 100%); padding: 28px 32px; color: #fff; }
-    .player-banner-overline { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .75; margin-bottom: 6px; }
-    .player-banner-title { font-size: 22px; font-weight: 560; margin-bottom: 6px; }
-    .player-banner-meta { font-size: 13px; opacity: .8; }
-    .player-body { padding: 32px; }
-    .player-body p { font-size: 15px; line-height: 1.65; margin-bottom: 16px; color: var(--bw-text); }
-    .player-body h3 { font-size: 17px; font-weight: 560; margin: 24px 0 10px; color: var(--bw-text); }
-    .player-body ul { margin: 0 0 16px 20px; }
-    .player-body ul li { font-size: 15px; line-height: 1.6; color: var(--bw-text); margin-bottom: 6px; }
-    .player-highlight { background: var(--bw-accent-soft); border-left: 3px solid var(--bw-accent); border-radius: 4px; padding: 14px 16px; margin: 20px 0; font-size: 14px; line-height: 1.55; }
-    .player-info-box { background: var(--bw-surface); border: 1px solid var(--bw-border); border-radius: 8px; padding: 16px; margin: 20px 0; }
-    .player-info-box-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--bw-text-muted); margin-bottom: 8px; }
-    .player-nav { padding: 20px 32px; border-top: 1px solid var(--bw-border); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .progress-pill { font-size: 12px; color: var(--bw-text-muted); background: var(--bw-surface); border: 1px solid var(--bw-border); border-radius: 999px; padding: 4px 12px; }
+    .player-card { background: var(--bw-bg); border: 1px solid var(--bw-border); border-radius: var(--bw-card-radius); overflow: hidden; box-shadow: var(--bw-shadow); }
+    .player-banner { background: linear-gradient(135deg, var(--bw-accent) 0%, #1a3f9f 100%); padding: 32px 40px 32px; color: #fff; position: relative; overflow: hidden; }
+    .player-banner::after { content: ''; position: absolute; right: -20px; top: -20px; width: 160px; height: 160px; background: url('../shared/images/Drohne_Alt.svg') center/contain no-repeat; opacity: .12; }
+    .player-banner-overline { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .75; margin-bottom: 8px; font-family: var(--gddc-font-mono); }
+    .player-banner-title { font-size: 26px; font-weight: 580; margin-bottom: 8px; letter-spacing: -.01em; }
+    .player-banner-meta { font-size: 13px; opacity: .75; font-family: var(--gddc-font-mono); }
+    .player-body { padding: 36px 40px; }
+    .player-body p { font-size: 15px; line-height: 1.7; margin-bottom: 18px; color: var(--bw-text); }
+    .player-body h3 { font-size: 17px; font-weight: 560; margin: 28px 0 12px; color: var(--bw-text); border-bottom: 1px solid var(--bw-border); padding-bottom: 8px; }
+    .player-body ul { margin: 0 0 18px 20px; }
+    .player-body ul li { font-size: 15px; line-height: 1.65; color: var(--bw-text); margin-bottom: 8px; }
+    .player-img { width: 100%; border-radius: 10px; margin: 20px 0; object-fit: cover; border: 1px solid var(--bw-border); display: block; }
+    .player-img-caption { font-size: 12px; color: var(--bw-text-muted); font-family: var(--gddc-font-mono); margin-top: -12px; margin-bottom: 20px; padding-left: 4px; }
+    .player-highlight { background: var(--bw-accent-soft); border-left: 3px solid var(--bw-accent); border-radius: 0 6px 6px 0; padding: 14px 18px; margin: 24px 0; font-size: 14px; line-height: 1.6; }
+    .player-info-box { background: var(--bw-surface); border: 1px solid var(--bw-border); border-radius: 10px; padding: 18px 20px; margin: 24px 0; }
+    .player-info-box-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--bw-text-muted); margin-bottom: 10px; font-family: var(--gddc-font-mono); }
+    .player-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px; }
+    .player-table th { background: var(--bw-surface-2); padding: 8px 12px; text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--bw-text-muted); border-bottom: 2px solid var(--bw-border); }
+    .player-table td { padding: 9px 12px; border-bottom: 1px solid var(--bw-border); color: var(--bw-text); }
+    .player-table tr:last-child td { border-bottom: none; }
+    .player-nav { padding: 20px 40px; border-top: 1px solid var(--bw-border); display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--bw-surface); }
+    .progress-pill { font-size: 12px; color: var(--bw-text-muted); background: var(--bw-bg); border: 1px solid var(--bw-border); border-radius: 999px; padding: 4px 14px; font-family: var(--gddc-font-mono); }
   </style>
 </head>
 <body data-portal="lms" data-page="kurskatalog" data-role="Teilnehmer" data-initials="MM">
@@ -48,7 +57,10 @@
 
     <!-- TOC -->
     <aside class="player-toc">
-      <div class="player-toc-header">STS-01 Theorie</div>
+      <div class="player-toc-header">
+        <img src="../shared/logos/Schengen_C.svg" alt="GDDC" class="player-toc-logo">
+        STS-01 Theorie
+      </div>
       <a href="#" class="player-toc-item done"><div class="le-dot done"></div>Einführung Kleindrohnen</a>
       <a href="#" class="player-toc-item done"><div class="le-dot done"></div>Rechtliche Grundlagen STS</a>
       <a href="#" class="player-toc-item active"><div class="le-dot current"></div>Luftraumstruktur DE</a>
@@ -76,19 +88,29 @@
           <strong>Kernsatz:</strong> Jede Drohne über 250 g muss in der jeweiligen Luftraumklasse registriert und betrieben werden. Verstöße gelten als Ordnungswidrigkeit nach §§ 21g ff. LuftVO.
         </div>
 
+        <img src="../shared/images/compact_drone_resembling_DJI_Mavic_3_Pro_flying_near_wind_tur_062a7428-7709-4ae5-8cb4-278509b125e0_0.png" alt="UAS im Flug — Luftraumübung" class="player-img" style="max-height:240px;">
+        <div class="player-img-caption">Abb. 1 — UAS der Klasse C2 im Betrieb (Demonstrationsbild, GDDC)</div>
+
         <h3>Luftraumklassen nach ICAO</h3>
         <p>In Deutschland existieren die Klassen A, C, D, E, F und G. Für UAS-Betreiber relevant sind vor allem:</p>
-        <ul>
-          <li><strong>Klasse G (unkontrolliert)</strong> — Unterhalb von 700 ft AGL, bedingt freier Betrieb für UAS in der offenen Kategorie bis zu den geltenden Beschränkungen</li>
-          <li><strong>Klasse E (kontrolliert ab 1000 ft)</strong> — IFR-kontrolliert, VFR unkontrolliert; UAS-Betrieb bedarf einer Genehmigung, wenn die Klasse berührt wird</li>
-          <li><strong>Klasse D/C</strong> — ATC-Freigabe erforderlich; kein autonomer UAS-Betrieb ohne Koordination</li>
-          <li><strong>Klasse A</strong> — Nur IFR, kein UAS-Betrieb</li>
-        </ul>
+
+        <table class="player-table">
+          <thead><tr><th>Klasse</th><th>Typ</th><th>UAS-Betrieb</th><th>Höhe (AGL)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>G</strong></td><td>Unkontrolliert</td><td>Bedingt frei (offene Kategorie)</td><td>0–700 ft</td></tr>
+            <tr><td><strong>E</strong></td><td>Kontrolliert (IFR)</td><td>Genehmigung erforderlich</td><td>&gt; 1000 ft</td></tr>
+            <tr><td><strong>D / C</strong></td><td>Kontrolliert (IFR/VFR)</td><td>ATC-Freigabe erforderlich</td><td>lokal variabel</td></tr>
+            <tr><td><strong>A</strong></td><td>Nur IFR</td><td>Kein UAS-Betrieb</td><td>Hoher Luftraum</td></tr>
+          </tbody>
+        </table>
 
         <div class="player-info-box">
           <div class="player-info-box-title">Praxishinweis: DFS-Karte und NOTAM</div>
           <p style="font-size:14px;margin-bottom:0;">Vor jedem Flug: DFS-AIM-Portal prüfen (aktive NOTAMs, TFRs, Sonderlufträume). App-Empfehlung für STS-Betrieb: DFS-Aviation + lokale Genehmigungsportale der Länder.</p>
         </div>
+
+        <img src="../shared/images/drone_resembling_DJI_Mavic_3_Pro_monitoring_industrial_site_a_686a64ad-7bed-4d07-8160-30e3958f64f5_0.png" alt="Inspektionsflug BVLOS" class="player-img" style="max-height:200px;">
+        <div class="player-img-caption">Abb. 2 — Industrieinspektion durch UAS (STS-Betrieb, Quelle: GDDC Schulungsunterlagen)</div>
 
         <h3>Sonderlufträume und Flugbeschränkungsgebiete</h3>
         <p>Neben den ICAO-Klassen existieren in Deutschland mehrere Kategorien von Sonderlufträumen:</p>
