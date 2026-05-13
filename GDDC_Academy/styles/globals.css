@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gddc-accent: #C4A418;
+  --gddc-accent-soft: #FDF6E3;
+  --gddc-ink: #111318;
+  --gddc-mute: #5C6370;
+  --gddc-line: #D9DDE3;
+  --gddc-bg: #FFFFFF;
+  --gddc-surface: #F7F8FA;
+  --gddc-bw: #1F4FBF;
+}
+
+html, body {
+  background: var(--gddc-bg);
+  color: var(--gddc-ink);
+  font-family: "ABC Schengen", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* BW-Subskin: aktiviert durch [data-skin="bw"] auf <html> via middleware */
+html[data-skin="bw"] {
+  --gddc-accent: #1F4FBF;
+  --gddc-accent-soft: #E7EEFB;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+.gddc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: var(--gddc-accent);
+  border-radius: 999px;
+  color: white;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
