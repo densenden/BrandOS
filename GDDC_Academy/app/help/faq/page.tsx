@@ -11,15 +11,15 @@ const sections = [
     items: [
       {
         q: "Wie melde ich mich für einen Kurs an?",
-        a: "Auf der jeweiligen Programm-Detailseite siehst du alle aktiven Termine. Über den Termin-Button gelangst du zum Anmeldeformular. Nach Absenden erhältst du eine Bestätigungs-Mail mit Magic-Link.",
+        a: "Auf der jeweiligen Programm-Detailseite siehst Sie alle aktiven Termine. Über den Termin-Button gelangen Sie zum Anmeldeformular. Nach Absenden erhältst Sie eine Bestätigungs-Mail mit Magic-Link.",
       },
       {
         q: "Brauche ich Vorkenntnisse?",
-        a: "Für STS-01 sind keine Vorkenntnisse Pflicht, A1/A3-Kompetenznachweis wird aber empfohlen. STS-02 setzt STS-01 voraus. Für KRITIS-Spezialist brauchst du STS-02 und Sachverständigen-Profil.",
+        a: "Für STS-01 sind keine Vorkenntnisse Pflicht, A1/A3-Kompetenznachweis wird aber empfohlen. STS-02 setzt STS-01 voraus. Für KRITIS-Spezialist brauchst Sie STS-02 und Sachverständigen-Profil.",
       },
       {
         q: "Können Firmen Mehrplatzlizenzen buchen?",
-        a: "Ja. Über das Kontaktformular kannst du eine Firmen-Lizenz anfragen. Wir richten dir einen Admin-Zugang ein, über den du Mitarbeiter zuweisen kannst.",
+        a: "Ja. Über das Kontaktformular können Sie eine Firmen-Lizenz anfragen. Wir richten Ihnen einen Admin-Zugang ein, über den Sie Mitarbeiter zuweisen kannst.",
       },
     ],
   },
@@ -28,7 +28,7 @@ const sections = [
     items: [
       {
         q: "Wie viel Zeit muss ich pro Woche einplanen?",
-        a: "Für STS-01 etwa 8–10 Stunden über zwei Wochen. Für STS-02 etwa 6–8 Stunden. Du lernst im eigenen Tempo, Praxis-Termine sind verbindlich.",
+        a: "Für STS-01 etwa 8–10 Stunden über zwei Wochen. Für STS-02 etwa 6–8 Stunden. Sie lernen im eigenen Tempo, Praxis-Termine sind verbindlich.",
       },
       {
         q: "Funktioniert die Plattform auf dem Handy?",
@@ -36,7 +36,7 @@ const sections = [
       },
       {
         q: "Kann ich Notizen machen?",
-        a: "Ja. Im Slide-Player kannst du persönliche Notizen anlegen, die ausschließlich dir gehören. Notizen werden nicht mit Dozenten geteilt.",
+        a: "Ja. Im Slide-Player können Sie persönliche Notizen anlegen, die ausschließlich Ihnen gehören. Notizen werden nicht mit Dozenten geteilt.",
       },
     ],
   },
@@ -70,7 +70,7 @@ const sections = [
       },
       {
         q: "Werden zivile und BW-Inhalte gemischt?",
-        a: "Nein. BW-Inhalte sind strikt getrennt, eigener Bucket mit Server-Side-Encryption, eigene MFA-Pflicht. Auf der zivilen Site findest du keine BW-Materialien.",
+        a: "Nein. BW-Inhalte sind strikt getrennt, eigener Bucket mit Server-Side-Encryption, eigene MFA-Pflicht. Auf der zivilen Site findest Sie keine BW-Materialien.",
       },
     ],
   },
@@ -82,7 +82,7 @@ export default function FaqPage() {
       <span className="text-xs uppercase tracking-widest text-mute">FAQ</span>
       <h1 className="text-4xl font-semibold tracking-tight mt-2">Häufige Fragen</h1>
       <p className="mt-3 text-mute">
-        Wenn deine Frage hier nicht steht: schreib uns über{" "}
+        Wenn Ihre Frage hier nicht steht: schreib uns über{" "}
         <a href="/help/kontakt" className="underline">das Kontaktformular</a>.
       </p>
 

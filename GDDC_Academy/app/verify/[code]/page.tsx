@@ -78,7 +78,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ code: s
       ) : (
         <div className="mt-8 rounded-xl border border-warning/40 bg-warning/5 p-8">
           <div className="text-warning font-semibold text-lg">Kein gültiges Zertifikat gefunden</div>
-          <p className="mt-3 text-mute">Bitte prüfe den Code. Bei Rückfragen wende dich an academy-support@gddc-sh.de.</p>
+          <p className="mt-3 text-mute">Bitte prüfe den Code. Bei Rückfragen wende dich an academy@gddc-sh.de.</p>
         </div>
       )}
 

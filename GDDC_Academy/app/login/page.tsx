@@ -18,13 +18,13 @@ export default async function LoginPage({ searchParams }: PageProps) {
     <section className="mx-auto max-w-md px-6 py-20">
       <h1 className="text-3xl font-semibold tracking-tight">Anmelden</h1>
       <p className="mt-3 text-mute text-sm">
-        Gib deine E-Mail-Adresse ein. Wir senden dir einen Magic-Link, mit dem du dich ohne Passwort
+        Geben Sie Ihre E-Mail-Adresse ein. Wir senden Ihnen einen Magic-Link, mit dem Sie Sie ohne Passwort
         einloggen kannst.
       </p>
 
       {sp.sent && (
         <div className="mt-6 rounded border border-success/40 bg-success/5 p-4 text-sm text-success">
-          {sp.msg ?? "Magic-Link versendet. Bitte prüfe dein E-Mail-Postfach."}
+          {sp.msg ?? "Magic-Link versendet. Bitte prüfe Ihr E-Mail-Postfach."}
         </div>
       )}
       {sp.error && (
@@ -55,7 +55,7 @@ export default async function LoginPage({ searchParams }: PageProps) {
       </form>
 
       <p className="mt-6 text-xs text-mute">
-        Mit dem Login akzeptierst du die{" "}
+        Mit dem Login akzeptierst Sie die{" "}
         <Link href="/help/agb" className="underline">AGB</Link> und unsere{" "}
         <Link href="/help/datenschutz" className="underline">Datenschutzhinweise</Link>.
       </p>

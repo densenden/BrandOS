@@ -37,7 +37,7 @@ export default function LbaVsA2Page() {
 
       <h2 className="text-2xl font-semibold tracking-tight mt-12 mb-3">Was wir nicht leisten</h2>
       <ul className="list-disc pl-6 space-y-2 text-mute leading-relaxed">
-        <li>Die offizielle behördliche A2-Prüfung. Die musst du beim LBA absolvieren.</li>
+        <li>Die offizielle behördliche A2-Prüfung. Die müssen Sie beim LBA absolvieren.</li>
         <li>Das offizielle A2-Fernpiloten-Zeugnis. Das stellt das LBA aus.</li>
         <li>Eine Rückzahlung der LBA-Prüfungsgebühr.</li>
       </ul>
@@ -47,16 +47,16 @@ export default function LbaVsA2Page() {
         <li>Absolviere den Kurs A2 Kompakt auf unserer Plattform.</li>
         <li>Bestehe den Abschlusstest mit mindestens 75 Prozent.</li>
         <li>Trainiere zusätzlich mit dem STS-Prüfungstrainer.</li>
-        <li>Melde dich beim LBA-Tool zur offiziellen A2-Prüfung an.</li>
-        <li>Lege die behördliche Prüfung beim LBA ab und erhalte dein Fernpiloten-Zeugnis.</li>
+        <li>Melden Sie sich beim LBA-Tool zur offiziellen A2-Prüfung an.</li>
+        <li>Lege die behördliche Prüfung beim LBA ab und erhalte Ihr Fernpiloten-Zeugnis.</li>
       </ol>
 
       <h2 className="text-2xl font-semibold tracking-tight mt-12 mb-3">Häufige Rückfragen</h2>
       <details className="rounded-lg border border-line p-5 bg-bg mb-3 open:bg-surface">
         <summary className="cursor-pointer font-medium list-none">Brauche ich euren Kurs überhaupt, wenn die LBA-Prüfung am Ende verpflichtend ist?</summary>
         <p className="mt-3 text-mute leading-relaxed">
-          Du musst die LBA-Prüfung ablegen — du musst es aber nicht ungeübt tun. Unser Kurs
-          bereitet dich systematisch vor, mit Material, das genau auf die LBA-Themenfelder
+          Sie müssen die LBA-Prüfung ablegen — Sie müssen es aber nicht ungeübt tun. Unser Kurs
+          bereitet Sie systematisch vor, mit Material, das genau auf die LBA-Themenfelder
           ausgerichtet ist. Die Durchfallquote bei A2 ist mit guter Vorbereitung niedriger.
         </p>
       </details>
@@ -64,13 +64,13 @@ export default function LbaVsA2Page() {
         <summary className="cursor-pointer font-medium list-none">Wo melde ich mich für die LBA-Prüfung an?</summary>
         <p className="mt-3 text-mute leading-relaxed">
           Direkt beim Luftfahrt-Bundesamt unter <a href="https://www.lba.de" className="underline">lba.de</a>.
-          Im Vorbereitungskurs zeigen wir dir Schritt für Schritt, wie die Anmeldung läuft.
+          Im Vorbereitungskurs zeigen wir Ihnen Schritt für Schritt, wie die Anmeldung läuft.
         </p>
       </details>
       <details className="rounded-lg border border-line p-5 bg-bg open:bg-surface">
         <summary className="cursor-pointer font-medium list-none">Was kostet die LBA-Prüfung?</summary>
         <p className="mt-3 text-mute leading-relaxed">
-          Die aktuelle LBA-Gebühr findest du auf der LBA-Website. Sie ist unabhängig von
+          Die aktuelle LBA-Gebühr findest Sie auf der LBA-Website. Sie ist unabhängig von
           unserem Kurspreis.
         </p>
       </details>

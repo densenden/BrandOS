@@ -2,20 +2,20 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Kontakt",
-  description: "So erreichst du uns: Mail, Telefon, Anlaufstellen.",
+  description: "So erreichst Sie uns: Mail, Telefon, Anlaufstellen.",
 };
 
 export default function KontaktPage() {
   return (
     <section className="mx-auto max-w-3xl px-6 py-16">
       <span className="text-xs uppercase tracking-widest text-mute">Kontakt</span>
-      <h1 className="text-4xl font-semibold tracking-tight mt-2">So erreichst du uns</h1>
+      <h1 className="text-4xl font-semibold tracking-tight mt-2">So erreichst Sie uns</h1>
 
       <div className="mt-10 grid gap-6 md:grid-cols-2">
         <div className="rounded-xl border border-line p-6 bg-bg">
           <div className="font-semibold mb-1">Allgemeine Fragen</div>
           <p className="text-mute mb-2">Kursfragen, Anmeldung, Termine.</p>
-          <a className="underline" href="mailto:academy-support@gddc-sh.de">academy-support@gddc-sh.de</a>
+          <a className="underline" href="mailto:academy@gddc-sh.de">academy@gddc-sh.de</a>
           <p className="text-xs text-mute mt-2">Antwort werktags binnen 24 Stunden.</p>
         </div>
 

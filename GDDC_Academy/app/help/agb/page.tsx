@@ -39,7 +39,7 @@ export default function AgbPage() {
       <h2 className="text-2xl font-semibold tracking-tight mt-10 mb-3">§5 Widerruf</h2>
       <p className="text-mute leading-relaxed">
         Verbrauchern steht ein 14-tägiges Widerrufsrecht zu (§ 312g BGB), sofern der Kurs noch
-        nicht begonnen hat. Widerruf formfrei an academy-support@gddc-sh.de.
+        nicht begonnen hat. Widerruf formfrei an academy@gddc-sh.de.
       </p>
 
       <h2 className="text-2xl font-semibold tracking-tight mt-10 mb-3">§6 Stornierung / Umbuchung</h2>

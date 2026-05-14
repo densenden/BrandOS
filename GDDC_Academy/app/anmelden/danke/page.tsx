@@ -17,7 +17,7 @@ export default async function DankePage({ searchParams }: PageProps) {
       <span className="text-xs uppercase tracking-widest text-mute">Anmeldung erhalten</span>
       <h1 className="mt-3 text-3xl font-semibold tracking-tight">Danke!</h1>
       <p className="mt-4 text-mute leading-relaxed">
-        {msg ?? "Wir haben deine Anmeldung erhalten und melden uns mit den nächsten Schritten."}
+        {msg ?? "Wir haben Ihre Anmeldung erhalten und melden uns mit den nächsten Schritten."}
       </p>
       <div className="mt-8 flex justify-center gap-3">
         <Link href="/" className="px-5 py-2.5 rounded border border-line hover:bg-surface">Zur Startseite</Link>

@@ -152,7 +152,7 @@ export async function POST(req: NextRequest) {
 
 async function notifyAdmin(data: z.infer<typeof schema>, participantId: string | null) {
   if (!process.env.RESEND_API_KEY) return;
-  const adminTo = process.env.ACADEMY_ADMIN_INBOX ?? "academy-support@gddc-sh.de";
+  const adminTo = process.env.ACADEMY_ADMIN_INBOX ?? "academy@gddc-sh.de";
   const html = brandedEmailWrapper({
     title: "Neue Academy-Anmeldung",
     preheader: `${data.first_name} ${data.last_name} — ${data.program_code}`,
@@ -180,7 +180,7 @@ async function sendParticipantAck(data: z.infer<typeof schema>) {
       Wir prüfen die Anmeldung und melden uns mit den nächsten Schritten — in der Regel
       innerhalb eines Werktags.</p>
       <p>Bei Rückfragen erreichst du uns unter
-        <a href="mailto:academy-support@gddc-sh.de">academy-support@gddc-sh.de</a>.</p>`,
+        <a href="mailto:academy@gddc-sh.de">academy@gddc-sh.de</a>.</p>`,
   });
   await sendTransactionalMail({
     to: data.email,

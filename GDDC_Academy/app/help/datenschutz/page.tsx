@@ -21,7 +21,7 @@ export default function DatenschutzPage() {
 
       <h2 className="text-2xl font-semibold tracking-tight mt-10 mb-3">Zwecke und Rechtsgrundlagen</h2>
       <p className="text-mute leading-relaxed">
-        Wir verarbeiten deine personenbezogenen Daten zur Erfüllung des Schulungs-Vertrags
+        Wir verarbeiten Ihre personenbezogenen Daten zur Erfüllung des Schulungs-Vertrags
         (Art. 6 Abs. 1 lit. b DSGVO) und zur Erfüllung rechtlicher Pflichten aus der LuftVO
         und EU 2019/947 (Art. 6 Abs. 1 lit. c DSGVO).
       </p>
@@ -56,14 +56,14 @@ export default function DatenschutzPage() {
         <li>Bei BW-Kursen: BAIUDBw und durch den Vertrag definierte Stellen</li>
       </ul>
 
-      <h2 className="text-2xl font-semibold tracking-tight mt-10 mb-3">Deine Rechte</h2>
+      <h2 className="text-2xl font-semibold tracking-tight mt-10 mb-3">Ihre Rechte</h2>
       <p className="text-mute leading-relaxed">
-        Du hast jederzeit das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung
+        Sie haben jederzeit das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung
         (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20)
-        und Widerspruch (Art. 21). Wende dich dazu an datenschutz@gddc-sh.de.
+        und Widerspruch (Art. 21). Wende Sie dazu an datenschutz@gddc-sh.de.
       </p>
       <p className="text-mute leading-relaxed mt-3">
-        Außerdem hast du das Recht auf Beschwerde bei einer Aufsichtsbehörde — in Deutschland
+        Außerdem haben Sie das Recht auf Beschwerde bei einer Aufsichtsbehörde — in Deutschland
         in der Regel das Unabhängige Landeszentrum für Datenschutz Schleswig-Holstein (ULD).
       </p>
 

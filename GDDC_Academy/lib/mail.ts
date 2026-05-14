@@ -18,7 +18,7 @@ export function getResend() {
 export const DEFAULT_FROM =
   process.env.RESEND_DEFAULT_FROM ?? "GDDC Academy <academy@link.gddc-sh.de>";
 export const REPLY_TO =
-  process.env.RESEND_REPLY_TO ?? "academy-support@gddc-sh.de";
+  process.env.RESEND_REPLY_TO ?? "academy@gddc-sh.de";
 
 /**
  * Branded base wrapper for transactional emails.
@@ -59,7 +59,7 @@ ${opts.preheader ? `<div style="display:none;font-size:1px;line-height:1px;color
         ${opts.showLbaNotice ? `<p style="font-size:12px;color:${mute};margin:24px 0 0;border-left:3px solid ${accent};padding:8px 12px;background:#fdf6e3;">Hinweis: Diese Lernumgebung bereitet auf die A2-Prüfung vor. Die behördliche A2-Prüfung erfolgt ausschließlich beim Luftfahrt-Bundesamt (LBA). Diese Plattform ersetzt die LBA-Prüfung nicht.</p>` : ""}
       </td></tr>
       <tr><td style="border-top:1px solid ${line};padding:18px 28px;font-size:11px;color:${mute};line-height:1.6;">
-        GDDC GmbH · 24340 Eckernförde · <a href="mailto:academy-support@gddc-sh.de" style="color:${accent};text-decoration:none;">academy-support@gddc-sh.de</a><br>
+        GDDC GmbH · 24340 Eckernförde · <a href="mailto:academy@gddc-sh.de" style="color:${accent};text-decoration:none;">academy@gddc-sh.de</a><br>
         Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung)<br>
         <a href="https://academy.gddc-sh.de/help/datenschutz" style="color:${accent};text-decoration:none;">Datenschutz</a> ·
         <a href="https://academy.gddc-sh.de/help/impressum" style="color:${accent};text-decoration:none;">Impressum</a>

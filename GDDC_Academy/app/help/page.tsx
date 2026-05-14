@@ -10,8 +10,8 @@ const cards = [
   { href: "/help/faq", title: "Häufige Fragen", desc: "Anmeldung, Lernen, Tests, Zertifikate." },
   { href: "/help/glossar", title: "Glossar", desc: "A1/A2/A3, STS, BVLOS, LUC, SORA, GRB und mehr." },
   { href: "/help/lba-vs-a2", title: "LBA-Abgrenzung A2", desc: "Was unsere Plattform tut — und was nicht." },
-  { href: "/help/kontakt", title: "Kontakt", desc: "So erreichst du uns für Fragen und Buchungen." },
-  { href: "/help/datenschutz", title: "Datenschutz", desc: "Verantwortlicher, Rechtsgrundlagen, deine Rechte." },
+  { href: "/help/kontakt", title: "Kontakt", desc: "So erreichst Sie uns für Fragen und Buchungen." },
+  { href: "/help/datenschutz", title: "Datenschutz", desc: "Verantwortlicher, Rechtsgrundlagen, Ihre Rechte." },
   { href: "/help/impressum", title: "Impressum", desc: "Anbieterkennzeichnung nach TMG §5." },
   { href: "/help/agb", title: "AGB", desc: "Vertragsbedingungen für Schulungen." },
 ];

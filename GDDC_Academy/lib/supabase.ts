@@ -25,7 +25,7 @@ export async function getServerSupabase() {
     {
       cookies: {
         getAll: () => cookieStore.getAll(),
-        setAll: (entries) => {
+        setAll: (entries: { name: string; value: string; options: Record<string, unknown> }[]) => {
           try {
             for (const { name, value, options } of entries) {
               cookieStore.set(name, value, options);

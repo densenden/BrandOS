@@ -45,7 +45,7 @@ export default async function AnmeldenPage({ params }: PageProps) {
       <p className="mt-3 text-mute">
         {channel
           ? `Durchlauf ${channel.slug} · Beginn ${channel.starts_on} · ${channel.location}`
-          : "Wir nehmen deine Anmeldung auf und melden uns mit Termin-Optionen zurück."}
+          : "Wir nehmen Ihre Anmeldung auf und melden uns mit Termin-Optionen zurück."}
       </p>
 
       <form action="/api/anmelden" method="post" className="mt-10 space-y-5">

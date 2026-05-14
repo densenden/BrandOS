@@ -31,7 +31,7 @@ export default function ImpressumPage() {
 
       <h2 className="text-2xl font-semibold tracking-tight mt-10 mb-3">Kontakt</h2>
       <p className="text-mute leading-relaxed">
-        E-Mail: <a className="underline" href="mailto:academy-support@gddc-sh.de">academy-support@gddc-sh.de</a><br />
+        E-Mail: <a className="underline" href="mailto:academy@gddc-sh.de">academy@gddc-sh.de</a><br />
         Datenschutz: <a className="underline" href="mailto:datenschutz@gddc-sh.de">datenschutz@gddc-sh.de</a>
       </p>
 
